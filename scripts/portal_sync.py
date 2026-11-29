@@ -1435,7 +1435,7 @@ def apply(root: Path, p: dict, lang: str, geocoder=geocode) -> None:
         tmp.parent.mkdir(exist_ok=True)
         tmp.write_text(json.dumps({k: {"state": v, "sold_on": date.today().isoformat()} for k, v in sold.items()}))
         try:
-            sold_policy.apply_site(root, tmp)
+            sold_policy.apply_site(root, tmp, lang=lang)
         finally:
             tmp.unlink()
     if gone:

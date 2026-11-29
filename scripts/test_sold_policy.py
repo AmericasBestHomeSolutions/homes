@@ -212,9 +212,119 @@ const SOLD_CARDS = [];
             page = (root / "springfield-il-9-oak.html").read_text(encoding="utf-8")
             self.assertIn('content="0;url=/"', page)
             self.assertNotIn("9 Oak", page)
+            self.assertEqual(page, policy.sold_redirect_html())
+            self.assertIn('lang="en"', page)
+            self.assertIn("This home has sold", page)
+            self.assertIn("https://getownerfinancedhomes.com/", page)
+            self.assertNotIn("vendió", page)
+
+
+
+    def test_sold_redirect_html_spanish_matches_existing_casas_stub(self):
+        # Gold copy: casasconfinanciamiento.com/granitecity-il-2317-grand.html
+        page = policy.sold_redirect_html("es")
+        self.assertIn('<html lang="es">', page)
+        self.assertIn("Esta casa ya se vendió", page)
+        self.assertIn("Vea las casas disponibles hoy", page)
+        self.assertIn('href="https://casasconfinanciamiento.com/"', page)
+        self.assertIn('content="0;url=/"', page)
+        self.assertIn('location.replace("/")', page)
+        self.assertNotIn("This home has sold", page)
+        self.assertNotIn("getownerfinancedhomes.com", page)
+        self.assertNotIn("tú", page)
+        self.assertEqual(page, (
+            "<!DOCTYPE html>\n"
+            '<html lang="es">\n'
+            "<head>\n"
+            '<meta charset="utf-8"/>\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1.0"/>\n'
+            '<meta name="robots" content="noindex, nofollow"/>\n'
+            "<title>Esta casa ya se vendió | Americas Best Home Solutions</title>\n"
+            '<link rel="canonical" href="https://casasconfinanciamiento.com/"/>\n'
+            '<meta http-equiv="refresh" content="0;url=/"/>\n'
+            '<script>location.replace("/");</script>\n'
+            "</head>\n"
+            "<body>\n"
+            '<p>Esta casa ya se vendió. <a href="/">Vea las casas disponibles hoy</a>.</p>\n'
+            "</body>\n"
+            "</html>\n"
+        ))
+
+    def test_sold_redirect_html_unknown_lang_stays_english(self):
+        page = policy.sold_redirect_html("fr")
+        self.assertEqual(page, policy.sold_redirect_html())
+        self.assertEqual(page, policy.sold_redirect_html("en"))
+        self.assertIn("This home has sold", page)
+        self.assertIn("https://getownerfinancedhomes.com/", page)
+
+    def test_apply_site_spanish_stub_when_lang_es(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "images").mkdir()
+            (root / "images" / "springfield-il-9-oak-1.jpg").write_bytes(_real_jpeg())
+            (root / "homes.js").write_text(
+                """const HOMES = [
+  {
+    id: "springfield-il-9-oak",
+    address: "9 Oak St",
+    city: "Springfield",
+    state: "IL",
+    status: "Sold",
+    photos: ["images/springfield-il-9-oak-1.jpg"],
+  },
+];
+const SOLD_CARDS = [];
+""",
+                encoding="utf-8",
+            )
+            (root / "springfield-il-9-oak.html").write_text("<p>9 Oak St</p>", encoding="utf-8")
+            report = policy.apply_site(root, lang="es")
+            self.assertEqual(report["retired"], ["springfield-il-9-oak"])
+            page = (root / "springfield-il-9-oak.html").read_text(encoding="utf-8")
+            self.assertEqual(page, policy.sold_redirect_html("es"))
+            self.assertIn("Esta casa ya se vendió", page)
+            self.assertIn("Vea las casas disponibles hoy", page)
+            self.assertNotIn("9 Oak", page)
+            self.assertNotIn("This home has sold", page)
+
+    def test_apply_site_infers_spanish_from_casas_cname(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "images").mkdir()
+            (root / "images" / "springfield-il-9-oak-1.jpg").write_bytes(_real_jpeg())
+            (root / "CNAME").write_text("casasconfinanciamiento.com\n", encoding="utf-8")
+            (root / "homes.js").write_text(
+                """const HOMES = [
+  {
+    id: "springfield-il-9-oak",
+    address: "9 Oak St",
+    city: "Springfield",
+    state: "IL",
+    status: "Sold",
+    photos: ["images/springfield-il-9-oak-1.jpg"],
+  },
+];
+const SOLD_CARDS = [];
+""",
+                encoding="utf-8",
+            )
+            (root / "springfield-il-9-oak.html").write_text("<p>9 Oak St</p>", encoding="utf-8")
+            report = policy.apply_site(root)  # lang omitted; CNAME should win
+            self.assertEqual(report["retired"], ["springfield-il-9-oak"])
+            page = (root / "springfield-il-9-oak.html").read_text(encoding="utf-8")
+            self.assertEqual(page, policy.sold_redirect_html("es"))
+            self.assertEqual(policy.site_lang(root), "es")
+
+    def test_site_lang_english_cname_or_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(policy.site_lang(root), "en")
+            (root / "CNAME").write_text("getownerfinancedhomes.com\n", encoding="utf-8")
+            self.assertEqual(policy.site_lang(root), "en")
 
 
 class RenderTests(unittest.TestCase):
+
     def test_page_renderer_omits_house_numbers(self):
         script = r"""
 const fs = require("fs");

@@ -221,24 +221,58 @@ def build_sold_card(home: dict, *, override=None, image_root: Path, dest_dir: Pa
     return card
 
 
-def sold_redirect_html() -> str:
-    """Listing stub. Intentionally takes no address arguments."""
-    return """<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="robots" content="noindex, nofollow"/>
-<title>This home has sold | Americas Best Home Solutions</title>
-<link rel="canonical" href="https://getownerfinancedhomes.com/"/>
-<meta http-equiv="refresh" content="0;url=/"/>
-<script>location.replace("/");</script>
-</head>
-<body>
-<p>This home has sold. <a href="/">See the homes available now</a>.</p>
-</body>
-</html>
-"""
+# Sold listing stubs. No address in the file body. English is the default;
+# Spanish (usted) matches the existing casas stub at granitecity-il-2317-grand.html.
+_SOLD_STUB = {
+    "en": {
+        "lang": "en",
+        "domain": "https://getownerfinancedhomes.com",
+        "title": "This home has sold",
+        "link": "See the homes available now",
+    },
+    "es": {
+        "lang": "es",
+        "domain": "https://casasconfinanciamiento.com",
+        "title": "Esta casa ya se vendió",
+        "link": "Vea las casas disponibles hoy",
+    },
+}
+
+
+def site_lang(root: Path) -> str:
+    """'es' when the checkout is the Spanish site (CNAME), otherwise 'en'."""
+    cname = root / "CNAME"
+    if cname.is_file() and "casasconfinanciamiento.com" in cname.read_text(encoding="utf-8"):
+        return "es"
+    return "en"
+
+
+def sold_redirect_html(lang: str = "en") -> str:
+    """Listing stub. Intentionally takes no address arguments.
+
+    lang 'es' writes the Spanish stub (usted, casas canonical). Anything else
+    keeps the English stub and the English-site canonical, so the homes site
+    is unchanged.
+    """
+    s = _SOLD_STUB["es" if lang == "es" else "en"]
+    return (
+        "<!DOCTYPE html>\n"
+        f'<html lang="{s["lang"]}">\n'
+        "<head>\n"
+        '<meta charset="utf-8"/>\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0"/>\n'
+        '<meta name="robots" content="noindex, nofollow"/>\n'
+        f"<title>{s['title']} | Americas Best Home Solutions</title>\n"
+        f'<link rel="canonical" href="{s["domain"]}/"/>\n'
+        '<meta http-equiv="refresh" content="0;url=/"/>\n'
+        '<script>location.replace("/");</script>\n'
+        "</head>\n"
+        "<body>\n"
+        f'<p>{s["title"]}. <a href="/">{s["link"]}</a>.</p>\n'
+        "</body>\n"
+        "</html>\n"
+    )
+
 
 
 def _match_brace(text: str, open_at: int) -> int:
@@ -385,13 +419,17 @@ def _merge_cards(existing: list[dict], fresh: list[dict]) -> list[dict]:
     return merged
 
 
-def apply_site(root: Path, overrides_path: Path | None = None) -> dict:
+def apply_site(root: Path, overrides_path: Path | None = None, lang: str | None = None) -> dict:
     """Retire publicly sold homes in one checkout. Returns a small report.
 
     Hold homes are left as they are. Running again does not drop cards that
     were already published and does not rebuild listing pages that are gone.
+    lang is 'en' or 'es'; when omitted, site_lang(root) reads the checkout CNAME
+    so a casas run still gets Spanish stubs if the caller forgets to pass lang.
     """
     root = root.resolve()
+    if lang is None:
+        lang = site_lang(root)
     homes_js = root / "homes.js"
     catalog = read_catalog(homes_js)
     overrides = load_overrides(overrides_path or (root / "data" / "sold-overrides.json"))
@@ -421,7 +459,7 @@ def apply_site(root: Path, overrides_path: Path | None = None) -> dict:
             fresh.append(card)
         page = root / f"{home['id']}.html"
         if page.is_file():
-            page.write_text(sold_redirect_html(), encoding="utf-8")
+            page.write_text(sold_redirect_html(lang), encoding="utf-8")
         retired.append(home["id"])
     if not retired:
         return {"retired": [], "cards": len(catalog.get("SOLD_CARDS") or [])}
@@ -448,10 +486,12 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Apply the public sold-home policy to a site checkout.")
     parser.add_argument("--apply", type=Path, help="Site root that contains homes.js")
     parser.add_argument("--overrides", type=Path, default=None)
+    parser.add_argument("--lang", choices=("en", "es"), default=None,
+                        help="Stub language. Default: es when CNAME is the Spanish site, else en.")
     args = parser.parse_args(argv)
     if not args.apply:
         parser.error("pass --apply ROOT (tests import the functions directly)")
-    report = apply_site(args.apply, args.overrides)
+    report = apply_site(args.apply, args.overrides, lang=args.lang)
     print(json.dumps(report))
 
 

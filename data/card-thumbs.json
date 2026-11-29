@@ -266,8 +266,8 @@
       "w": 480,
       "w320": 320
     },
-    "images/decatur-il-1305-whitmer.jpg": {
-      "fp": "115309:00369ff991c3bd5b0caa5a2906408b4ab0086cdc",
+    "images/decatur-il-1305-whitmer-1.jpg": {
+      "fp": "120899:11af9c7b306f786ae9e79dff4e2bac43cc7409a8",
       "h": 640,
       "out": "images/cards/decatur-il-1305-whitmer-480.webp",
       "w": 480,
@@ -966,6 +966,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/nokomis-il-435-cedar.jpg": {
+      "fp": "138527:41815bbcdf17764ee522aac54c8671174e00fac2",
+      "h": 640,
+      "out": "images/cards/nokomis-il-435-cedar-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/nokomis-il-524-albert.jpg": {
       "fp": "123102:318fcb27c26c1532a16a4d1f5d21d06f264d85ab",
       "h": 348,
@@ -1187,13 +1194,6 @@
       "fp": "165216:ded87fce932e603a15176e77da6614704425bb41",
       "h": 640,
       "out": "images/cards/stlouis-mo-2125-68th-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/stlouis-mo-2154-68th.jpg": {
-      "fp": "457717:626b025c65c9b2ab0828378b2c791ae3cb1670a9",
-      "h": 640,
-      "out": "images/cards/stlouis-mo-2154-68th-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1421,13 +1421,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/stlouis-mo-8800-jordan.jpg": {
-      "fp": "252833:7f036b6928dde4db3b7678181b4377667556be93",
-      "h": 640,
-      "out": "images/cards/stlouis-mo-8800-jordan-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/sv/belleville-il-304-revere.jpg": {
       "fp": "133132:ed5adae4f08a364e6fa9e84e485d75785946c63a",
       "h": 480,
@@ -1526,13 +1519,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/sv/harrisburg-il-210-park.jpg": {
-      "fp": "85751:03a73481ea8a3e433df9ce26ac4c6e78aa879c3a",
-      "h": 480,
-      "out": "images/cards/harrisburg-il-210-park-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/sv/jackson-ms-2112-paden.jpg": {
       "fp": "123593:cec49510ce473c85d652d613f12052c6e9eb5ff0",
       "h": 480,
@@ -1614,13 +1600,6 @@
       "fp": "100156:5bbe1dc38b7392d32e9e256857a4848552a7f8e5",
       "h": 480,
       "out": "images/cards/toledo-oh-2-riverside-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/toledo-oh-1428-ave.jpg": {
-      "fp": "302524:d95f09ed803f114403db1544d1cded87cd51a27d",
-      "h": 472,
-      "out": "images/cards/toledo-oh-1428-ave-480.webp",
       "w": 480,
       "w320": 320
     },

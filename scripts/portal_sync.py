@@ -15,6 +15,12 @@ and on its own each morning after the 7 AM portal backup. For one site checkout 
 * retires a home the portal marks Sold (sold card + redirect, via
   scripts/sold_policy.py) or Not in portal (redirect, no sold card).
 
+When several Portal Backup rows share one home, the row that is still live wins:
+Available or Pending beats a leftover Not in portal or blank status. Two live rows
+that disagree (status or terms) keep the newer Last checked, or Date listed when
+Last checked is empty, and that choice is named in the summary. A Sold row still
+retires the home. The CRM's Sold / Pending / Deposit still beats portal Available.
+
 Direct listings (homes a seller gave us directly, entered by staff on the CRM's /direct page) come from the CRM's
 public feed, GET https://owner.getownerfinancedhomes.com/api/public/direct-homes (DIRECT_FEED_URL to override,
 --direct-json offline). They go through the same add / update / photo steps as portal homes. Only staff retire one
@@ -32,7 +38,9 @@ relists it, and that home's "recently sold" card is taken down (only when no oth
 street and city). It never adds a home with no price or monthly payment; those are listed under "check by hand".
 
 Columns: only Portal Backup A:M (Portal PROP id .. Date listed), its 'Photos link' column (found by
-header name; Grok Bot's daily portal backup copies the portal's per-home photos link there), the photo links in R,
+header name; Grok Bot's daily portal backup copies the portal's per-home photos link there), its
+'Last checked' column when that header exists (a date, used only to pick between two live rows),
+the photo links in R,
 CRM_Properties A:F (Unique ID .. Property Status), and WhatsApp Intel B:D (address) plus the
 album links in J (Photos) are requested from Google, so lockbox, seller and phone columns are
 never downloaded, let alone written.
@@ -181,24 +189,37 @@ def read_sheets() -> tuple[list[dict], list[dict], list[dict]]:
         with urllib.request.urlopen(req, timeout=60) as resp:
             return [r.get("values") or [] for r in json.load(resp)["valueRanges"]]
 
-    # Find 'Photos link' by its header name, then request that one column (never the lockbox/seller ones).
+    # Find 'Photos link' and 'Last checked' by header name, then request those columns
+    # (never the lockbox/seller ones). Last checked is a date, used only when two live rows share a home.
     header = (batch([HEADER_RANGE])[0] or [[]])[0]
     photos_range = photos_column_range(header)
-    ranges = [PORTAL_RANGE, CRM_RANGE, NOTE_RANGE, WA_ADDR_RANGE, WA_PHOTO_RANGE] + ([photos_range] if photos_range else [])
+    checked_range = named_column_range(header, "last checked")
+    ranges = [PORTAL_RANGE, CRM_RANGE, NOTE_RANGE, WA_ADDR_RANGE, WA_PHOTO_RANGE]
+    if photos_range:
+        ranges.append(photos_range)
+    if checked_range:
+        ranges.append(checked_range)
     got = batch(ranges)
     portal_v, crm_v, note_v, wa_addr_v, wa_photo_v = got[:5]
-    photo_v = got[5] if photos_range else []
+    extra = got[5:]
+    photo_v = extra.pop(0) if photos_range else []
+    checked_v = extra.pop(0) if checked_range else []
     portal, crm = _rows(portal_v), _rows(crm_v)
     # Same row order as A:M (all ranges start at row 1); keep only the links from each cell.
     notes = [(row[0] if row else "") for row in note_v[1:]]
     plinks = [(row[0] if row else "") for row in photo_v[1:]]
+    checked = [(row[0] if row else "") for row in checked_v[1:]]
     by_row = {}
     for i, v in enumerate(portal_v[1:]):
         if any(str(c).strip() for c in v):
             by_row[len(by_row)] = (" ".join(album_links(plinks[i] if i < len(plinks) else "")),
-                                   " ".join(photo_links(notes[i] if i < len(notes) else "")))
+                                   " ".join(photo_links(notes[i] if i < len(notes) else "")),
+                                   str(checked[i]).strip() if i < len(checked) else "")
     for i, row in enumerate(portal):
-        row["Portal photos"], row["Photo links"] = by_row.get(i, ("", ""))
+        photos, links, seen = by_row.get(i, ("", "", ""))
+        row["Portal photos"], row["Photo links"] = photos, links
+        if seen:
+            row["Last checked"] = seen
     return portal, crm, wa_rows(wa_addr_v, wa_photo_v)
 
 
@@ -211,12 +232,22 @@ def col_letter(i: int) -> str:
     return out
 
 
-def photos_column_range(header: list) -> str | None:
-    """'Portal Backup'!V:V (or wherever the 'Photos link' header is), or None before the column exists."""
+def named_column_range(header: list, name: str) -> str | None:
+    """'Portal Backup'!V:V for a header past column M, or None when that header is absent.
+
+    Column M is Date listed. Anything in A:M is already in PORTAL_RANGE, and a match
+    inside A:M is refused so a reused name can never pull Lockbox or seller columns.
+    """
+    want = name.strip().lower()
     for i, h in enumerate(header):
-        if str(h).strip().lower() == PHOTOS_HEADER and i > 12:   # never one of A:M's own columns
+        if str(h).strip().lower() == want and i > 12:
             return f"'Portal Backup'!{col_letter(i)}:{col_letter(i)}"
     return None
+
+
+def photos_column_range(header: list) -> str | None:
+    """'Portal Backup'!V:V (or wherever the 'Photos link' header is), or None before the column exists."""
+    return named_column_range(header, PHOTOS_HEADER)
 
 
 def wa_rows(addr_v, photo_v) -> list[dict]:
@@ -334,6 +365,9 @@ def whitelist(rows: list[dict]) -> list[dict]:
         cond = condition_of(src)
         if cond:
             r["Condition"] = cond
+        checked = str(src.get("Last checked") or "").strip()
+        if checked:
+            r["Last checked"] = checked
     return out
 
 
@@ -819,15 +853,174 @@ def reprice_text(text: str, swaps: dict[int, int]) -> str:
     return pattern.sub(lambda m: money(lookup[m.group(1)]), text)
 
 
-def portal_index(rows: list[dict]) -> dict[str, dict]:
-    out: dict[str, dict] = {}
+_LIVE = {"available", "pending"}
+_LEFTOVER = {"", "not in portal"}
+_DATE_FORMATS = (
+    "%Y-%m-%d", "%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S",
+    "%m/%d/%Y", "%m/%d/%Y %H:%M", "%m/%d/%Y %H:%M:%S", "%m/%d/%Y %I:%M %p", "%m/%d/%Y %I:%M:%S %p",
+    "%m/%d/%y", "%m/%d/%y %H:%M", "%m-%d-%Y",
+    "%b %d, %Y", "%B %d, %Y", "%b %d %Y", "%B %d %Y",
+)
+
+
+def _status(row: dict) -> str:
+    return str(row.get("Status") or "").strip().lower()
+
+
+def _is_live(row: dict) -> bool:
+    return _status(row) in _LIVE
+
+
+def _is_leftover(row: dict) -> bool:
+    return _status(row) in _LEFTOVER
+
+
+def _is_direct(row: dict) -> bool:
+    return str(row.get("Portal PROP id") or "").strip() == "DIRECT"
+
+
+def parse_when(value) -> datetime | None:
+    """A backup date, or None. Sheet cells arrive as text (11/29/2026, 2026-11-29, with or without a time)."""
+    text = str(value or "").strip()
+    if not text:
+        return None
+    iso = text[:-1] + "+00:00" if text.endswith(("Z", "z")) else text
+    try:
+        dt = datetime.fromisoformat(iso)
+        return dt.replace(tzinfo=None)
+    except ValueError:
+        pass
+    candidates = [text]
+    head = text.split()[0]
+    if head != text:
+        candidates.append(head)
+    for candidate in candidates:
+        for fmt in _DATE_FORMATS:
+            try:
+                return datetime.strptime(candidate, fmt)
+            except ValueError:
+                continue
+    return None
+
+
+def _row_when(row: dict) -> tuple[datetime | None, str]:
+    """Freshness of one backup row: Last checked when it is set, otherwise Date listed."""
+    for key, kind in (("Last checked", "checked"), ("Date listed", "listed")):
+        found = parse_when(row.get(key))
+        if found:
+            return found, kind
+    return None, ""
+
+
+def _live_conflict(a: dict, b: dict) -> bool:
+    """Two live rows disagree on status or on a term the site would publish."""
+    if _status(a) != _status(b):
+        return True
+    for key in ("Price", "Down payment", "Monthly payment", "Beds", "Baths", "Sqft"):
+        if num(a.get(key)) != num(b.get(key)):
+            return True
+    return False
+
+
+def _live_rank(row: dict, index: int) -> tuple:
+    """Newer Last checked / Date listed first; then Available; then the earlier row. Missing dates sort last."""
+    when, _kind = _row_when(row)
+    return (1 if when else 0, when.timestamp() if when else 0.0, 1 if _status(row) == "available" else 0, -index)
+
+
+def _row_label(row: dict) -> str:
+    prop = str(row.get("Portal PROP id") or "").strip() or "no id"
+    when, kind = _row_when(row)
+    stamp = f"{kind} {when.date().isoformat()}" if when else "no date"
+    status = _status(row).title() or "blank"
+    return f"{status} ({prop}, {stamp})"
+
+
+def index_portal_rows(rows: list[dict]) -> tuple[dict[str, dict], list[str]]:
+    """One backup row per home, plus a summary line for each live-row disagreement.
+
+    Available or Pending beats a leftover Not in portal or blank row, in either order.
+    Two live rows from the same source (both portal, or both direct) that disagree keep
+    the newer one. Portal versus direct is unchanged: the portal row stays unless the
+    direct row is Available and the portal row is not. Sold still retires; it is not
+    treated as a leftover and it is not treated as live.
+    """
+    groups: dict[str, list[dict]] = {}
+    order: list[str] = []
     for row in rows:
         hid = home_id(row["Address"], row["City"], row["State"])
         if not hid:
             continue
-        if hid not in out or (row["Status"].lower() == "available" and out[hid]["Status"].lower() != "available"):
-            out[hid] = row
-    return out
+        if hid not in groups:
+            order.append(hid)
+            groups[hid] = []
+        groups[hid].append(row)
+    out: dict[str, dict] = {}
+    notes: list[str] = []
+    for hid in order:
+        chosen, note = _choose_portal_row(hid, groups[hid])
+        out[hid] = chosen
+        if note:
+            notes.append(note)
+    return out, notes
+
+
+def _choose_portal_row(hid: str, rows: list[dict]) -> tuple[dict, str | None]:
+    if len(rows) == 1:
+        return rows[0], None
+    # A leftover must not sit in front of a live row and hide it. Sold and any other
+    # real status stay in their original order so the old first-row / Available rule
+    # still decides Sold versus Pending.
+    if any(_is_live(row) for row in rows):
+        pool = [row for row in rows if not _is_leftover(row)]
+    else:
+        pool = list(rows)
+    skip: set[int] = set()
+    notes: list[str] = []
+    # Dates apply only when Sold (or another non-live status) is not in the pool.
+    if pool and all(_is_live(row) or _is_leftover(row) for row in pool):
+        for want_direct in (False, True):
+            live = [(i, row) for i, row in enumerate(pool) if _is_direct(row) == want_direct and _is_live(row)]
+            bodies = [row for _i, row in live]
+            if len(live) < 2 or not _rows_conflict(bodies):
+                continue
+            best_i, best = max(live, key=lambda item: _live_rank(item[1], item[0]))
+            losers = [row for i, row in live if i != best_i and _live_conflict(row, best)]
+            for i, _row in live:
+                if i != best_i:
+                    skip.add(i)
+            if losers:
+                over = "; ".join(_row_label(row) for row in losers)
+                notes.append(f"{hid}  kept {_row_label(best)} over {over}")
+    chosen = None
+    for i, row in enumerate(pool):
+        if i in skip:
+            continue
+        chosen = row if chosen is None else _prefer_portal_row(chosen, row)
+    if chosen is None:
+        chosen = pool[0]
+    return chosen, " | ".join(notes) if notes else None
+
+
+def _rows_conflict(rows: list[dict]) -> bool:
+    return any(_live_conflict(rows[i], rows[j]) for i in range(len(rows)) for j in range(i + 1, len(rows)))
+
+
+def _prefer_portal_row(kept: dict, new: dict) -> dict:
+    """The pre-existing rule, plus live-over-leftover. Live-versus-live dates are already collapsed."""
+    if _is_live(new) and _is_leftover(kept):
+        return new
+    if _is_live(kept) and _is_leftover(new):
+        return kept
+    if _status(new) == "available" and _status(kept) != "available":
+        return new
+    return kept
+
+
+def portal_index(rows: list[dict]) -> dict[str, dict]:
+    """One row per home id. See index_portal_rows for which duplicate wins."""
+    chosen, _notes = index_portal_rows(rows)
+    return chosen
 
 
 def match_site_id(hid: str, row: dict, site_keys: dict) -> str:
@@ -1010,9 +1203,10 @@ def plan(root: Path, portal_rows: list[dict], crm_rows: list[dict], wa: list[dic
     crm_closed = {str(r.get("Unique ID") or "").strip().lower(): r.get("Property Status", "")
                   for r in crm_rows if CLOSED.search(str(r.get("Property Status") or ""))}
     crm_wins = {k: v for k, v in crm_closed.items() if CRM_WINS.search(str(v))}
-    portal = portal_index(portal_rows)
+    portal, duplicates = index_portal_rows(portal_rows)
     excluded = excluded_homes.load(root, Path(__file__).resolve().parents[1])
     out = {"add": [], "update": [], "retire": [], "pending": [], "hand": [], "photos": [], "relist": [], "held": [],
+           "duplicates": duplicates,
            "closed_streets": closed_streets(portal_rows, crm_rows),
            "status_feed": {"read": None if status_feed is None else len(status_feed), "closed": 0, "refused": False}}
     portal_sids, pending_sids = set(), set()
@@ -1345,6 +1539,8 @@ def summary(p: dict) -> str:
                   + (" (REFUSED: too many at once)" if sf["refused"] else "")]
     if p.get("relist"):
         lines += ["", "Relisted (CRM_Properties says Not listed, portal says Available; fix whichever is wrong):"] + [f"  {h}" for h in p["relist"]]
+    if p.get("duplicates"):
+        lines += ["", "Duplicate backup rows (two live rows disagreed; kept the newer one):"] + [f"  {h}" for h in p["duplicates"]]
     if p.get("held"):
         lines += ["", "Held by the CRM (CRM Sold / Pending beats the portal's Available; fix the CRM_Properties row if it is wrong):"] + [f"  {h}" for h in p["held"]]
     if p.get("cards_dropped"):
@@ -1404,7 +1600,8 @@ def main(argv=None) -> int:
     direct = direct_rows(feed)
     print(f"Direct listings: {len(direct)} from the CRM feed" if feed is not None
           else "Direct listings: feed not read; direct homes left as they are")
-    # After the portal rows, so a home on both keeps the portal's row (portal_index prefers an Available row).
+    # After the portal rows, so a home on both keeps the portal's row unless the direct row is
+    # Available and the portal row is not. Two live portal rows are picked by date inside index_portal_rows.
     portal = portal + direct
     if a.status_json:
         status = read_status_feed(data=json.loads(Path(a.status_json).read_text(encoding="utf-8")))

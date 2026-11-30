@@ -13,7 +13,7 @@ const CONTACT = {
   makeWebhook: "https://hook.us2.make.com/h9jsckkipxxm4ngezfzldtflx4y2efo9",
 };
 
-/* --- the homes (262 live, rebuilt from master published 2026-11-14) --- */
+/* --- the homes (261 live, rebuilt from master published 2026-11-14) --- */
 const HOMES = [
   {
     id: "eaststlouis-il-2008-61st",
@@ -5109,36 +5109,6 @@ const HOMES = [
     cardW320: 320,
   },
   {
-    id: "decatur-il-1509-william",
-    address:     "1509 E William St",
-    description: "Cleaned out, newer furnace, newer roof, stack looks good, newer hot water heater, electric good, vacant",
-    copy:        "$625 a month and $1,500 to move in: that's what stands between you and this two-bedroom, one-bath home in Decatur. The big-ticket items have already been taken care of, with a newer roof overhead, a newer furnace for Illinois winters, a newer water heater, and electrical that's in good shape. Your monthly payment is written into the agreement from the start, so there's no bracing each year to find out whether someone else has decided you'll pay more to live where you live. The purchase price is $69,000, agreed on the day you sign, with owner financing and no bank anywhere in the picture. The home is sold as-is, and the best way to size it up is to walk through the rooms yourself. Book a Tour now and grab a showing time before another buyer claims this one.",
-    city:  "Decatur",
-    state: "IL",
-    beds:  2,
-    baths: 1,
-    sqft:  "",
-    lat:   39.844058,
-    lng:   -88.936296,
-    geo:   "exact",
-    status: "Pending",
-    featured: "top",
-
-    monthlyPayment: 625,
-    moveIn:         1500,
-    lockedPrice:    69000,
-    termText:       "30-year owner financing (contract for deed)",
-
-    heroPhoto: "",
-    photos:    ["images/decatur-il-1509-william-1.jpg", "images/decatur-il-1509-william-2.jpg", "images/decatur-il-1509-william-3.jpg", "images/decatur-il-1509-william-4.jpg", "images/decatur-il-1509-william-5.jpg", "images/decatur-il-1509-william-6.jpg", "images/decatur-il-1509-william-7.jpg", "images/decatur-il-1509-william-8.jpg", "images/decatur-il-1509-william-9.jpg", "images/decatur-il-1509-william-10.jpg", "images/decatur-il-1509-william-11.jpg", "images/decatur-il-1509-william-12.jpg", "images/decatur-il-1509-william-13.jpg", "images/decatur-il-1509-william-14.jpg", "images/decatur-il-1509-william-15.jpg", "images/decatur-il-1509-william-16.jpg", "images/decatur-il-1509-william-17.jpg", "images/decatur-il-1509-william-18.jpg", "images/decatur-il-1509-william-19.jpg", "images/decatur-il-1509-william-20.jpg", "images/decatur-il-1509-william-21.jpg", "images/decatur-il-1509-william-22.jpg", "images/decatur-il-1509-william-23.jpg", "images/decatur-il-1509-william-24.jpg"],
-    hasPhoto: true,
-    photoCount: 25,
-    cardPhoto: "images/cards/decatur-il-1509-william-480.webp",
-    cardWidth: 480,
-    cardHeight: 640,
-    cardW320: 320,
-  },
-  {
     id: "decatur-il-345-18th",
     address:     "345 N. 18th St.",
     zip:         "62521",
@@ -7697,6 +7667,7 @@ const SOLD_CARDS = [
   {"street": "Prairie St", "city": "Decatur", "state": "IL", "soldOn": "2026-11-25", "photo": "images/sold/tddcwsznzwepurkn.jpg"},
   {"street": "Walnut St", "city": "Decatur", "state": "IL", "photo": "images/sold/mkdexqrgapspbkkg.jpg"},
   {"street": "Whitmer St", "city": "Decatur", "state": "IL", "soldOn": "2026-10-31", "photo": "images/sold/cmjvdrujqkbppmvq.jpg"},
+  {"street": "William St", "city": "Decatur", "state": "IL", "soldOn": "2026-11-30", "photo": "images/sold/rsvehkhbrgwpentg.jpg"},
   {"street": "Woodford St", "city": "Decatur", "state": "IL", "photo": "images/sold/cmrjggxuhvgwwdsz.jpg"},
   {"street": "Blackstone St", "city": "Detroit", "state": "MI", "soldOn": "2026-11-25", "photo": "images/sold/jkxnqfjxaeefxrta.jpg"},
   {"street": "Cedarlawn Street", "city": "Detroit", "state": "MI", "soldOn": "2026-11-19", "photo": "images/sold/nhuzqegbznzhatap.jpg"},

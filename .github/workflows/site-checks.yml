@@ -29,3 +29,4 @@ jobs:
           python3 scripts/test_banned_copy.py
           python3 scripts/test_shared_checksums.py
           python3 scripts/test_sold_policy.py
+          python3 scripts/test_portal_sync_streetview.py

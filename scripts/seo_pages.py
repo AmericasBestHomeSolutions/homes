@@ -30,6 +30,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 
+import card_photos
+
 # Keep these in step with scripts/portal_sync.py SITES.
 DOMAINS = {
     "en": "https://getownerfinancedhomes.com",
@@ -519,6 +521,11 @@ def write_listing(root: Path, home: dict, lang: str, template: str | None = None
                  f' data-seo-down="{esc(money(home.get("moveIn")))}"'
                  f' data-seo-price="{esc(money(home.get("lockedPrice")))}"')
     page = _replace_once(template, r'<html lang="[^"]*"', lambda _m: html_open)
+    badge, link = card_photos.street_view_badge(lang), card_photos.street_view_link(lang)
+    for value in card_photos.SV_BADGE.values():
+        page = page.replace(value, badge)
+    for value in card_photos.SV_LINK.values():
+        page = page.replace(value, link)
     page = _replace_once(page, r"<title>.*?</title>", lambda _m: f"<title>{esc(title)}</title>", re.S)
     page = _replace_once(page, r'<meta name="description" content="[^"]*"/>',
                          lambda _m: f'<meta name="description" content="{esc(desc)}"/>')
@@ -655,7 +662,8 @@ def write_listing(root: Path, home: dict, lang: str, template: str | None = None
             width = 480
         if height <= 0:
             height = 360
-        alt = esc(f"Home for sale in {home.get('city') or ''}, {home.get('state') or ''}")
+        is_street = photo_flag in {"false", "0"} and (root / "images" / "sv" / f"{hid}.jpg").is_file()
+        alt = esc(card_photos.card_photo_alt(lang, home.get("city") or "", home.get("state") or "", street=is_street))
         chosen = webp_parts or jpg_parts
         srcset = f' srcset="{esc(", ".join(chosen))}" sizes="{sizes}"' if chosen else ""
         source = ""

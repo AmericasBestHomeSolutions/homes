@@ -43,6 +43,41 @@ FEAT_LABELS = {
     "central_air": "Central air", "attic": "Attic", "storage_shed": "Storage", "off_street_parking": "Parking",
 }
 
+# Shown on card and listing faces when the image is a Google Street View curb shot,
+# never as a seller photo. Spanish homepage cards must use the Spanish badge.
+SV_BADGE = {
+    "en": "Street view · © Google",
+    "es": "Vista de la calle · © Google",
+}
+SV_LINK = {
+    "en": "See the street in Google Street View →",
+    "es": "Ver la calle en Google Street View →",
+}
+# Homepage JS cardHTML interpolates city/state itself; keep these exact.
+JS_CARD_ALT = {
+    "en": 'alt="Home in ${h.city}, ${h.state}"',
+    "es": 'alt="Casa en ${h.city}, ${h.state}"',
+}
+
+
+def street_view_badge(lang: str) -> str:
+    return SV_BADGE["es" if lang == "es" else "en"]
+
+
+def street_view_link(lang: str) -> str:
+    return SV_LINK["es" if lang == "es" else "en"]
+
+
+def card_photo_alt(lang: str, city: str, state: str, street: bool = False) -> str:
+    city, state = city or "", state or ""
+    if lang == "es":
+        if street:
+            return f"Vista de la calle de una casa en {city}, {state}"
+        return f"Casa en {city}, {state}"
+    if street:
+        return f"Street view of a home in {city}, {state}"
+    return f"Home in {city}, {state}"
+
 
 def truthy_flag(value) -> bool:
     if isinstance(value, bool):
@@ -514,15 +549,17 @@ def _card_html(home: dict, index: int, listed: dict[str, str], today: date, lang
     eager = index < EAGER_CARDS and webp
     attrs = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     picture = ""
+    street = bool(webp and jpg and fallback) and not has_real_photo(home)
     if webp and jpg and fallback:
+        alt = html.escape(card_photo_alt(lang, city, state, street=street), quote=True)
         picture = (
             f'<picture><source type="image/webp" srcset="{html.escape(webp, quote=True)}" sizes="{CARD_SIZES}">'
             f'<img src="{html.escape(fallback, quote=True)}" srcset="{html.escape(jpg, quote=True)}" sizes="{CARD_SIZES}" '
-            f'alt="Home in {html.escape(city, quote=True)}, {html.escape(state, quote=True)}" '
+            f'alt="{alt}" '
             f'width="{int(home.get("cardWidth") or 480)}" height="{int(home.get("cardHeight") or 360)}" {attrs}></picture>'
         )
-    street = picture and not has_real_photo(home)
-    badge = '<span class="sv-badge">Street view · © Google</span>' if street else '<span class="sv-badge" hidden>Street view · © Google</span>'
+    badge_text = html.escape(street_view_badge(lang))
+    badge = f'<span class="sv-badge">{badge_text}</span>' if street else f'<span class="sv-badge" hidden>{badge_text}</span>'
     dots = ""
     count = min(6, len(home.get("photos") or []))
     if count > 1:
@@ -622,4 +659,30 @@ def stamp_first_screen(root: Path, limit: int = FIRST_SCREEN, today: date | None
     )
     if text != index.read_text(encoding="utf-8"):
         index.write_text(text, encoding="utf-8")
+    apply_street_view_copy(root, lang)
     return len(homes)
+
+
+def apply_street_view_copy(root: Path, lang: str | None = None) -> list[str]:
+    """Write the site-language Street View badge, link, and JS card alt into index.html and home.html."""
+    lang = lang or _page_lang(root)
+    badge = street_view_badge(lang)
+    link = street_view_link(lang)
+    js_alt = JS_CARD_ALT["es" if lang == "es" else "en"]
+    changed: list[str] = []
+    for name in ("index.html", "home.html"):
+        path = Path(root) / name
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        new = text
+        for value in SV_BADGE.values():
+            new = new.replace(value, badge)
+        for value in SV_LINK.values():
+            new = new.replace(value, link)
+        for value in JS_CARD_ALT.values():
+            new = new.replace(value, js_alt)
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+            changed.append(name)
+    return changed

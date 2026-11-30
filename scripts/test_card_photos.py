@@ -246,5 +246,75 @@ class Templates(unittest.TestCase):
         self.assertIn("--go:#d43333", text)
 
 
+class StreetViewCopy(unittest.TestCase):
+    def _homes(self, root: Path) -> dict:
+        text = (root / "homes.js").read_text(encoding="utf-8")
+        out = {}
+        for hid, match in ps.blocks(text).items():
+            block = match.group(0)
+            out[hid] = {
+                "id": hid,
+                "city": ps.field(block, "city") or "Decatur",
+                "state": ps.field(block, "state") or "IL",
+                "address": ps.field(block, "address") or "",
+                "hasPhoto": ps.field(block, "hasPhoto"),
+                "cardPhoto": ps.field(block, "cardPhoto"),
+                "cardWidth": ps.field(block, "cardWidth") or 480,
+                "cardHeight": ps.field(block, "cardHeight") or 360,
+                "cardW320": ps.field(block, "cardW320"),
+                "photos": [],
+                "status": "Available",
+            }
+        return out
+
+    def test_spanish_street_view_badge_and_alt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            site(root)
+            card_photos.sync(root)
+            homes = self._homes(root)
+            today = __import__("datetime").date.today()
+            es_street = card_photos._card_html(homes["decatur-il-1-apple"], 0, {}, today, "es")
+            self.assertIn("Vista de la calle · © Google", es_street)
+            self.assertNotIn("Street view · © Google", es_street)
+            self.assertIn('alt="Vista de la calle de una casa en Decatur, IL"', es_street)
+            self.assertNotIn("sv-badge hidden", es_street.replace('class="sv-badge"', "sv-badge"))
+            self.assertIn('<span class="sv-badge">Vista de la calle · © Google</span>', es_street)
+            es_real = card_photos._card_html(homes["decatur-il-9-zebra"], 0, {}, today, "es")
+            self.assertIn('<span class="sv-badge" hidden>Vista de la calle · © Google</span>', es_real)
+            self.assertIn('alt="Casa en Decatur, IL"', es_real)
+            en_street = card_photos._card_html(homes["decatur-il-1-apple"], 0, {}, today, "en")
+            self.assertIn('<span class="sv-badge">Street view · © Google</span>', en_street)
+            self.assertIn('alt="Street view of a home in Decatur, IL"', en_street)
+
+    def test_apply_street_view_copy_rewrites_index_js_badge(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "como-funciona.html").write_text("<html></html>", encoding="utf-8")
+            (root / "index.html").write_text(
+                '<html><body>'
+                '<span class="sv-badge" hidden>Street view · © Google</span>'
+                '<img alt="Home in ${h.city}, ${h.state}">'
+                "</body></html>",
+                encoding="utf-8",
+            )
+            (root / "home.html").write_text(
+                '<span class="sv-badge" id="heroSvBadge" hidden>Street view · © Google</span>'
+                '<a class="sv-link" id="heroSvLink">See the street in Google Street View →</a>',
+                encoding="utf-8",
+            )
+            changed = card_photos.apply_street_view_copy(root)
+            self.assertEqual(set(changed), {"index.html", "home.html"})
+            index = (root / "index.html").read_text(encoding="utf-8")
+            home = (root / "home.html").read_text(encoding="utf-8")
+            self.assertIn("Vista de la calle · © Google", index)
+            self.assertNotIn("Street view · © Google", index)
+            self.assertIn('alt="Casa en ${h.city}, ${h.state}"', index)
+            self.assertIn("Vista de la calle · © Google", home)
+            self.assertIn("Ver la calle en Google Street View →", home)
+            self.assertNotIn("See the street in Google Street View →", home)
+            self.assertEqual(card_photos.apply_street_view_copy(root), [])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -3515,8 +3515,8 @@ const HOMES = [
     id: "lewistown-il-714-adams",
     address:     "714 S Adams St",
     zip:         "61542",
-    description: "Property Details:. Location: Lewistown, Illinois 61542. 2 bedrooms. 1 bathroom. The property was occupied by tenants until a few weeks ago.. The property has undergone a thorough cleaning.. Pest control treatment has been completed.. Deal Structure:. This is my first property in Illinois... BTW, I don't have a picture link- I just had to put there something",
-    copy:        "$690 a month. $1,500 to move in. A two-bedroom, one-bath home in Lewistown, Illinois, with your name heading toward the deed. The house has just had a thorough cleaning, so the first time you open the door, it greets you fresh and waiting for your own things and your own routines. Your monthly amount is written into the agreement in black and white, a steady number that won't climb when a lease comes due, and that steadiness is what finally makes planning ahead feel possible. The purchase price is $69,000, fixed on paper when you sign, with owner financing and no bank in the middle. The home is sold as-is, and we'd be glad to walk you through it in person so you can judge it with your own eyes. Book a Tour now, and let's get you inside before someone else claims it first.",
+    description: "A two-bedroom, one-bath home in Lewistown, Illinois, sold with owner financing. The home was recently cleaned and treated for pests. It is sold as-is, so tour it in person and judge it with your own eyes before you decide.",
+    copy:        "$690 a month. $1,000 to move in. A two-bedroom, one-bath home in Lewistown, Illinois, with your name heading toward the deed. The house has just had a thorough cleaning, so the first time you open the door, it greets you fresh and waiting for your own things and your own routines. Your monthly amount is written into the agreement in black and white, a steady number that won't climb when a lease comes due, and that steadiness is what finally makes planning ahead feel possible. The purchase price is $69,000, fixed on paper when you sign, with owner financing and no bank in the middle. The home is sold as-is, and we'd be glad to walk you through it in person so you can judge it with your own eyes. Book a Tour now, and let's get you inside before someone else claims it first.",
     city:  "Lewistown",
     state: "IL",
     beds:  2,
@@ -3528,7 +3528,7 @@ const HOMES = [
     status: "Available",
 
     monthlyPayment: 690,
-    moveIn:         1500,
+    moveIn:         1000,
     lockedPrice:    69000,
     termText:       "30-year owner financing (contract for deed)",
 

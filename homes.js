@@ -13,7 +13,7 @@ const CONTACT = {
   makeWebhook: "https://hook.us2.make.com/h9jsckkipxxm4ngezfzldtflx4y2efo9",
 };
 
-/* --- the homes (261 live, rebuilt from master published 2026-11-14) --- */
+/* --- the homes (260 live, rebuilt from master published 2026-11-14) --- */
 const HOMES = [
   {
     id: "eaststlouis-il-2008-61st",
@@ -716,37 +716,6 @@ const HOMES = [
     cardPhoto: "images/cards/decatur-il-835-whitmer-480.webp",
     cardWidth: 480,
     cardHeight: 360,
-    cardW320: 320,
-  },
-  {
-    id: "jackson-ms-1546-david",
-    address:     "1546 David Drive",
-    zip:         "39209",
-    description: "984 sqft, large yard, shed, above ground pool in backyard",
-    copy:        "$925 a month and $1,700 to move in. That's what stands between you and a three-bedroom home in Jackson with a big backyard. This 984-square-foot house has three bedrooms, one bath, a storage shed for the mower and tools, and an above-ground pool out back. That large yard is where a warm evening can stretch out on your own terms, with nobody else deciding whether you get to stay another year. The purchase price is $76,000, fixed in writing when you sign, with owner financing and no bank anywhere in the picture. The home is sold as-is, so come walk through every room and around the yard before you decide. Homes at this payment don't sit empty for long. Book a Tour now to get on the showing schedule.",
-    city:  "Jackson",
-    state: "MS",
-    beds:  3,
-    baths: 1,
-    sqft:  "984",
-    lat:   32.306686,
-    lng:   -90.271214,
-    geo:   "exact",
-    status: "Pending",
-
-    monthlyPayment: 925,
-    moveIn:         1700,
-    lockedPrice:    76000,
-    termText:       "30-year owner financing (contract for deed)",
-
-    features: { backyard: "yes", storage_shed: "yes" },
-    heroPhoto: "",
-    photos:    ["images/jackson-ms-1546-david-1.jpg", "images/jackson-ms-1546-david-2.jpg", "images/jackson-ms-1546-david-3.jpg", "images/jackson-ms-1546-david-4.jpg", "images/jackson-ms-1546-david-5.jpg", "images/jackson-ms-1546-david-6.jpg", "images/jackson-ms-1546-david-7.jpg", "images/jackson-ms-1546-david-8.jpg", "images/jackson-ms-1546-david-9.jpg", "images/jackson-ms-1546-david-10.jpg", "images/jackson-ms-1546-david-11.jpg", "images/jackson-ms-1546-david-12.jpg", "images/jackson-ms-1546-david-13.jpg", "images/jackson-ms-1546-david-14.jpg", "images/jackson-ms-1546-david-15.jpg", "images/jackson-ms-1546-david-16.jpg", "images/jackson-ms-1546-david-17.jpg", "images/jackson-ms-1546-david-18.jpg", "images/jackson-ms-1546-david-19.jpg", "images/jackson-ms-1546-david-20.jpg", "images/jackson-ms-1546-david-21.jpg"],
-    hasPhoto: true,
-    photoCount: 22,
-    cardPhoto: "images/cards/jackson-ms-1546-david-480.webp",
-    cardWidth: 480,
-    cardHeight: 640,
     cardW320: 320,
   },
   {
@@ -7692,6 +7661,7 @@ const SOLD_CARDS = [
   {"street": "Don Ryan Street", "city": "Hammond", "state": "IL", "soldOn": "2026-11-14", "photo": "images/sold/wcesuruzprpyrzph.jpg"},
   {"street": "Cameron St", "city": "Jackson", "state": "MS", "soldOn": "2026-11-25", "photo": "images/sold/zrwgtvfxvtjhmwcj.jpg"},
   {"street": "Casteel Dr", "city": "Jackson", "state": "MS", "photo": "images/sold/ejgwrkybjwgcrret.jpg"},
+  {"street": "David Drive", "city": "Jackson", "state": "MS", "soldOn": "2026-12-03", "photo": "images/sold/rjvgfytydrwqcnmw.jpg"},
   {"street": "Wabash Ave", "city": "Jackson", "state": "MS", "soldOn": "2026-11-04", "photo": "images/sold/xwxjdsvecatyakhy.jpg"},
   {"street": "4th St", "city": "Madison", "state": "IL", "soldOn": "2026-10-30", "photo": "images/sold/kfpkshvhktjbexhd.jpg"},
   {"street": "Edwardsville", "city": "Madison", "state": "IL", "photo": "images/sold/hrbryfarfbezcmub.jpg"},

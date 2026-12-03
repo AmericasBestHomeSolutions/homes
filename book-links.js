@@ -249,7 +249,7 @@ const BOOK_HREF = {
   "witt-il-529-2nd": "/book/529-2nd",
   "woodriver-il-46-eckhard": "/book/46-eckhard"
 };
-const BOOK_CLOSED = ["belleville-il-621-bernard", "cahokia-il-5-denovion", "carbondale-il-303-sycamore", "decatur-il-1012-wood", "decatur-il-1042-pine", "jackson-ms-1546-david", "nokomis-il-524-albert", "peoria-il-2807-nevada", "rossville-il-304-gilbert", "springfield-il-1132-oak", "stlouis-mo-4121-clara", "stlouis-mo-5152-maffitt", "stlouis-mo-7534-blanding"];
+const BOOK_CLOSED = ["belleville-il-621-bernard", "cahokia-il-5-denovion", "carbondale-il-303-sycamore", "decatur-il-1012-wood", "decatur-il-1042-pine", "nokomis-il-524-albert", "peoria-il-2807-nevada", "rossville-il-304-gilbert", "springfield-il-1132-oak", "stlouis-mo-4121-clara", "stlouis-mo-5152-maffitt", "stlouis-mo-7534-blanding"];
 const BOOK_CRM = "https://owner.getownerfinancedhomes.com/book";
 function bookHref(homeId){
   if(BOOK_CLOSED.indexOf(homeId) !== -1) return encodeURIComponent(homeId) + '.html';

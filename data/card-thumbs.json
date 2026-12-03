@@ -861,13 +861,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/jackson-ms-1546-david.jpg": {
-      "fp": "302293:ed216def1cd36230f93eb414a0af06a47328307c",
-      "h": 640,
-      "out": "images/cards/jackson-ms-1546-david-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/jackson-ms-1753-mcgee.jpg": {
       "fp": "289704:d89783f55b55b51b6d04c1d1ac77cfab9adcf251",
       "h": 360,

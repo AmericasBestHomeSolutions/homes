@@ -586,6 +586,8 @@ def _card_html(home: dict, index: int, listed: dict[str, str], today: date, lang
     price_html = f'<div class="card-ask">{purchase} {price_word}</div>' if purchase else ""
     avail_html = f'<div class="card-avail">{pending_word if pending else avail}</div>'
     book_html = ""
+    if book:
+        book_html = f'<a class="card-book" href="{html.escape(book[0], quote=True)}">{html.escape(("Book now" if lang != "es" else "Reservar ahora") if not pending else book[1])}</a>'
     return (
         f'<article class="{classes}" data-hid="{html.escape(home["id"], quote=True)}" data-static="1">'
         f'<a class="card-open" href="{html.escape(home["id"], quote=True)}.html">'

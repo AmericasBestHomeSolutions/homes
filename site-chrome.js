@@ -150,3 +150,27 @@
     menu.append(acct);
   }
 })();
+
+/* Quiet "talk to us" line + bigger footer tap targets. Booking a tour is the main path;
+   call/text stays small on purpose (Joe, Dec 5). Number comes from CONTACT in homes.js. */
+(function footerHelp() {
+  var tries = 0;
+  function run() {
+  var foot = document.querySelector("footer.foot");
+  if (!foot || foot.querySelector(".fhelp")) return;
+  var es = (document.documentElement.lang || "en").slice(0, 2) === "es";
+  var st = document.createElement("style");
+  st.textContent = "footer.foot .flinks a,footer.foot .fcontact a{display:inline-block;padding:10px 4px;min-height:24px}footer.foot .fhelp{font-size:13px;opacity:.85;margin-top:10px}";
+  document.head.appendChild(st);
+  var c = (typeof CONTACT !== "undefined" && CONTACT) || window.CONTACT || {};
+  var d = String(c.phone || "").replace(/\D/g, "");
+  if (d.length !== 10) { if (++tries < 20) setTimeout(run, 250); return; }
+  var shown = "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6);
+  var p = document.createElement("p");
+  p.className = "fcontact fhelp";
+  p.innerHTML = (es ? "¿Prefiere hablar? Reservar una visita es lo más rápido. Si no, llame o escriba al " : "Prefer to talk? Booking a tour is fastest. Otherwise call or text ") + '<a href="tel:+1' + d + '">' + shown + "</a>.";
+  var legal = foot.querySelector(".legal");
+  foot.insertBefore(p, legal || null);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();

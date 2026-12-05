@@ -171,6 +171,12 @@
   p.innerHTML = (es ? "¿Prefiere hablar? Reservar una visita es lo más rápido. Si no, llame o escriba al " : "Prefer to talk? Booking a tour is fastest. Otherwise call or text ") + '<a href="tel:+1' + d + '">' + shown + "</a>.";
   var legal = foot.querySelector(".legal");
   foot.insertBefore(p, legal || null);
+  var soc = document.createElement("p");
+  soc.className = "fcontact fsocial";
+  soc.innerHTML = (es ? "Síganos: " : "Follow us: ") +
+    '<a href="https://www.instagram.com/getownerfinancedhomes/" rel="noopener" target="_blank">Instagram</a> · ' +
+    '<a href="https://www.tiktok.com/@getownerfinancedhomes" rel="noopener" target="_blank">TikTok</a>';
+  foot.insertBefore(soc, legal || null);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();

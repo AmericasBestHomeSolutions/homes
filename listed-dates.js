@@ -95,14 +95,9 @@ const LISTED_ON = {
   "ashland-pa-1516-spruce": "2026-12-07",
   "decatur-il-1015-monroe": "2026-12-07",
   "stlouis-mo-6013-lucille": "2026-12-07",
-  "westfrankfort-il-1310-poplar": "2026-12-07",
-  "david-il-209-central": "2026-12-07",
-  "stlouis-mo-7028-dawson": "2026-12-07",
-  "stlouis-mo-3422-lucas": "2026-12-07",
   "decatur-il-1822-decatur": "2026-12-07",
   "stlouis-mo-4519-june": "2026-12-07",
   "stlouis-mo-4627-maffitt": "2026-12-07",
-  "stlouis-mo-6331-windham": "2026-12-07",
   "urbana-il-2002-country": "2026-12-07",
   "decatur-il-1760-edward": "2026-12-07",
   "decatur-il-1830-lowber": "2026-12-07",
@@ -110,5 +105,12 @@ const LISTED_ON = {
   "eaststlouis-il-431-21st": "2026-12-07",
   "flint-mi-1545-oklahoma": "2026-12-07",
   "flint-mi-521-marengo": "2026-12-07",
-  "mountvernon-il-718-harrison": "2026-12-07"
+  "mountvernon-il-718-harrison": "2026-12-07",
+  "barling-ar-2207-k": "2026-12-07",
+  "decatur-il-1755-monroe": "2026-12-07",
+  "eaststlouis-il-2120-st": "2026-12-07",
+  "hammond-il-809-don": "2026-12-07",
+  "peoria-il-2313-wiswall": "2026-12-07",
+  "stlouis-mo-4323-obear": "2026-12-07",
+  "stlouis-mo-5461-hamilton": "2026-12-07"
 };

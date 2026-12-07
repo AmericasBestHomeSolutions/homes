@@ -42,13 +42,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/bethalto-il-319-corbin.jpg": {
-      "fp": "264616:19ab662ea322175be77240c137c1f7e9d6a443da",
-      "h": 640,
-      "out": "images/cards/bethalto-il-319-corbin-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/bethany-il-120-crowder.jpg": {
       "fp": "138484:8631037c9a511bfe0959a16ca25765b06ac42607",
       "h": 640,
@@ -245,13 +238,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/decatur-il-1263-green.jpg": {
-      "fp": "227577:c95efbe83e98fe94507e141bdd025e923934e088",
-      "h": 640,
-      "out": "images/cards/decatur-il-1263-green-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/decatur-il-1286-vanderhoof.jpg": {
       "fp": "240688:9b3b2f793ecb704a1fcb8862065ee8cad2b9d8f0",
       "h": 640,
@@ -263,13 +249,6 @@
       "fp": "331796:fdffa2f19fb222481933d3b8490402471f63d9a2",
       "h": 360,
       "out": "images/cards/decatur-il-1303-whitmer-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/decatur-il-1305-whitmer.jpg": {
-      "fp": "115309:00369ff991c3bd5b0caa5a2906408b4ab0086cdc",
-      "h": 640,
-      "out": "images/cards/decatur-il-1305-whitmer-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -441,6 +420,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/decatur-il-1830-lowber.jpg": {
+      "fp": "77382:a698f6b4e24b518bc9b683233b336562edf54da6",
+      "h": 640,
+      "out": "images/cards/decatur-il-1830-lowber-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/decatur-il-1908-union.jpg": {
       "fp": "319583:0a9ccfbb91d15c42d6dc914ca15ac235221734f3",
       "h": 640,
@@ -567,13 +553,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/decatur-il-660-van.jpg": {
-      "fp": "98089:9c822cce3bf396630656b3fd9b6f56c68751c570",
-      "h": 360,
-      "out": "images/cards/decatur-il-660-van-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/decatur-il-752-miller.jpg": {
       "fp": "377483:dc6ebe9a4a660cb5d0b9e96b5911e2d3d3e46888",
       "h": 640,
@@ -592,6 +571,13 @@
       "fp": "82804:45f1c2ff3e8972391d4756226ec0b1980951735a",
       "h": 640,
       "out": "images/cards/decatur-il-785-cantrell-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/decatur-il-825-elm.jpg": {
+      "fp": "173564:dfb2fb6585b603c7fe94aef88cb0216e72e085ea",
+      "h": 272,
+      "out": "images/cards/decatur-il-825-elm-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -868,13 +854,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/jackson-ms-1753-mcgee.jpg": {
-      "fp": "289704:d89783f55b55b51b6d04c1d1ac77cfab9adcf251",
-      "h": 360,
-      "out": "images/cards/jackson-ms-1753-mcgee-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/jackson-ms-35223524-martin.jpg": {
       "fp": "180129:dbf1d660fcf792cf5b42cdae2b3ad89195b29438",
       "h": 360,
@@ -966,20 +945,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/nokomis-il-623-spruce.jpg": {
-      "fp": "15689:5af966769e9ed0a2ad7140153e0c1fd1116812b4",
-      "h": 216,
-      "out": "images/cards/nokomis-il-623-spruce-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/oblong-il-807-illinois.jpg": {
-      "fp": "112346:2199a55dd33826b79d2ae31267c3b5e7d60657a3",
-      "h": 360,
-      "out": "images/cards/oblong-il-807-illinois-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/peoria-il-1205-sheridan.jpg": {
       "fp": "244931:da3ac9813597f90b7b1d5e8309c408b7b147b1e0",
       "h": 637,
@@ -1064,13 +1029,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/peoria-il-2315-ann.jpg": {
-      "fp": "140585:0cb3a8388c96e0cd277b2bd1621535f1f6277dc2",
-      "h": 640,
-      "out": "images/cards/peoria-il-2315-ann-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/peoria-il-2421-lincoln.jpg": {
       "fp": "248649:22a0a290b2979efc1ed3b3f0b4d31addaae6c677",
       "h": 640,
@@ -1141,13 +1099,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/stlouis-mo-19-harvey.jpg": {
-      "fp": "247656:4e08d672510c5560b33b2877f2527ccf47f7d1bd",
-      "h": 361,
-      "out": "images/cards/stlouis-mo-19-harvey-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/stlouis-mo-1924-belt.jpg": {
       "fp": "282193:a92ff06338d2426369fa88176491975a33297132",
       "h": 640,
@@ -1187,20 +1138,6 @@
       "fp": "126786:878a11537b6f0d29e566f077fd9f0231abcc2894",
       "h": 360,
       "out": "images/cards/stlouis-mo-2207-oakdale-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/stlouis-mo-2525-tyrell.jpg": {
-      "fp": "267225:4c48ceef3deb1f2c4e5901ca1e56fa9b16284e07",
-      "h": 640,
-      "out": "images/cards/stlouis-mo-2525-tyrell-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/stlouis-mo-32-connolly.jpg": {
-      "fp": "195302:4cd6e4eda223a9797802d1e2409fca04baa0bf57",
-      "h": 658,
-      "out": "images/cards/stlouis-mo-32-connolly-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1344,13 +1281,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/stlouis-mo-5811-helen.jpg": {
-      "fp": "261272:e1972a0fdc1bf9e7b62ba5013045f8975f05bf23",
-      "h": 640,
-      "out": "images/cards/stlouis-mo-5811-helen-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/stlouis-mo-6041-harney.jpg": {
       "fp": "335765:afba86d8ed4aa4c72a9fd3f4e429a939074ae889",
       "h": 640,
@@ -1372,13 +1302,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/stlouis-mo-6580-saint.jpg": {
-      "fp": "288399:1b8ead0d793d90c7ae9a4ad18b227704e42fc6c8",
-      "h": 640,
-      "out": "images/cards/stlouis-mo-6580-saint-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/stlouis-mo-6582-saint.jpg": {
       "fp": "311169:2537bacf79ecb36833cb4ced679ab12c70aae3c2",
       "h": 640,
@@ -1390,13 +1313,6 @@
       "fp": "336959:2635298496c78b326be45e65d34f122ec73e95bc",
       "h": 639,
       "out": "images/cards/stlouis-mo-7028-dawson-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/stlouis-mo-8401-broadway.jpg": {
-      "fp": "102419:d7423e44547d8c423c54c560a433f7733fd02350",
-      "h": 640,
-      "out": "images/cards/stlouis-mo-8401-broadway-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1533,6 +1449,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/sv/decatur-il-1760-edward.jpg": {
+      "fp": "138520:703134f6706ed57b54ac22b3a270f97f4cacefda",
+      "h": 480,
+      "out": "images/cards/decatur-il-1760-edward-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/sv/decatur-il-1926-monroe.jpg": {
       "fp": "130549:bd90283c44d83f1f1d1a34154158dbe3221b294d",
       "h": 480,
@@ -1596,6 +1519,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/sv/eaststlouis-il-431-21st.jpg": {
+      "fp": "83311:f010f7ecb0d9d1aa085b0eb5aa4f0d02de9155c8",
+      "h": 480,
+      "out": "images/cards/eaststlouis-il-431-21st-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/sv/eaststlouis-il-4416-state.jpg": {
       "fp": "98001:245538625206811660128ac28308658a100a4651",
       "h": 480,
@@ -1631,6 +1561,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/sv/flint-mi-1545-oklahoma.jpg": {
+      "fp": "111347:56393a2dc46d31810a3b49061ef9b34be993e024",
+      "h": 480,
+      "out": "images/cards/flint-mi-1545-oklahoma-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/sv/flint-mi-1733-polly.jpg": {
       "fp": "130174:80abcde55d4852a815c88054bbfe430879a5d4c9",
       "h": 480,
@@ -1656,6 +1593,13 @@
       "fp": "112365:5d0a3915e03a92b3a008de632a403ef19fa3ddef",
       "h": 480,
       "out": "images/cards/flint-mi-4306-berger-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/flint-mi-521-marengo.jpg": {
+      "fp": "100183:1f11fc7b8dddf1ea244ec6e571c6ff9fc74954e3",
+      "h": 480,
+      "out": "images/cards/flint-mi-521-marengo-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1726,6 +1670,13 @@
       "fp": "115955:0cb14e0d8e45e31653f02e5674bd8dd5de4089ae",
       "h": 480,
       "out": "images/cards/marion-in-1523-marion-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/mountvernon-il-718-harrison.jpg": {
+      "fp": "134623:9f2b36fda045b919167a07cec75681969474c740",
+      "h": 480,
+      "out": "images/cards/mountvernon-il-718-harrison-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1894,13 +1845,6 @@
       "fp": "103767:034a8794af84f988269914d5d6fa66d0f5973137",
       "h": 357,
       "out": "images/cards/winchester-in-542-wall-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/witt-il-529-2nd.jpg": {
-      "fp": "311892:b5e7f366e96090307017fcf72ee5dbb663727da1",
-      "h": 640,
-      "out": "images/cards/witt-il-529-2nd-480.webp",
       "w": 480,
       "w320": 320
     },

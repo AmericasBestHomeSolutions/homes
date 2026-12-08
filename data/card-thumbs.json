@@ -322,6 +322,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/decatur-il-1505-walnut.jpg": {
+      "fp": "164651:daf64cfc21c99e2b5d69a9c48cf3c635eb86a8dc",
+      "h": 644,
+      "out": "images/cards/decatur-il-1505-walnut-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/decatur-il-1527-decatur.jpg": {
       "fp": "187121:5977fd9cfbc46448a4aaff498793d4149f4cb290",
       "h": 637,
@@ -385,10 +392,24 @@
       "w": 480,
       "w320": 320
     },
+    "images/decatur-il-1755-monroe.jpg": {
+      "fp": "99192:fb4882483170d7d2fb3d303c088b1f4052cecf4f",
+      "h": 248,
+      "out": "images/cards/decatur-il-1755-monroe-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/decatur-il-1771-union.jpg": {
       "fp": "407798:21642b853b987e1b16130cff70e9d28248934289",
       "h": 640,
       "out": "images/cards/decatur-il-1771-union-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/decatur-il-1811-morgan.jpg": {
+      "fp": "281648:581dc5e11bdeaae6dc56ce019da89c90d372e62a",
+      "h": 640,
+      "out": "images/cards/decatur-il-1811-morgan-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1281,6 +1302,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/stlouis-mo-8401-broadway.jpg": {
+      "fp": "102419:d7423e44547d8c423c54c560a433f7733fd02350",
+      "h": 640,
+      "out": "images/cards/stlouis-mo-8401-broadway-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/stlouis-mo-8521-clifton.jpg": {
       "fp": "447141:e6b124d27db086251316e3fccf6a7df5057b3e7e",
       "h": 640,
@@ -1796,6 +1824,13 @@
       "fp": "103767:034a8794af84f988269914d5d6fa66d0f5973137",
       "h": 357,
       "out": "images/cards/winchester-in-542-wall-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/witt-il-529-2nd.jpg": {
+      "fp": "311892:b5e7f366e96090307017fcf72ee5dbb663727da1",
+      "h": 640,
+      "out": "images/cards/witt-il-529-2nd-480.webp",
       "w": 480,
       "w320": 320
     },

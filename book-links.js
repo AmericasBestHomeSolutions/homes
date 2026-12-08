@@ -251,7 +251,7 @@ const BOOK_HREF = {
   "woodriver-il-46-eckhard": "/book/46-eckhard",
   "zeigler-il-105-baggott": "/book/105-baggott"
 };
-const BOOK_CLOSED = ["decatur-il-1444-clay", "decatur-il-1822-decatur", "decatur-il-1926-monroe", "decatur-il-1947-sir", "madison-il-1532-5th", "rossville-il-304-gilbert", "saginaw-mi-2128-fordney", "stlouis-mo-4627-maffitt", "urbana-il-2002-country"];
+const BOOK_CLOSED = ["decatur-il-1444-clay", "decatur-il-1926-monroe", "decatur-il-1947-sir", "madison-il-1532-5th", "rossville-il-304-gilbert", "saginaw-mi-2128-fordney", "stlouis-mo-4627-maffitt", "urbana-il-2002-country"];
 const BOOK_CRM = "https://owner.getownerfinancedhomes.com/book";
 function bookHref(homeId){
   if(BOOK_CLOSED.indexOf(homeId) !== -1) return encodeURIComponent(homeId) + '.html';

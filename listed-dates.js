@@ -95,7 +95,6 @@ const LISTED_ON = {
   "ashland-pa-1516-spruce": "2026-12-07",
   "decatur-il-1015-monroe": "2026-12-07",
   "stlouis-mo-6013-lucille": "2026-12-07",
-  "decatur-il-1822-decatur": "2026-12-07",
   "stlouis-mo-4519-june": "2026-12-07",
   "stlouis-mo-4627-maffitt": "2026-12-07",
   "urbana-il-2002-country": "2026-12-07",

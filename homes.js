@@ -13,7 +13,7 @@ const CONTACT = {
   makeWebhook: "https://hook.us2.make.com/h9jsckkipxxm4ngezfzldtflx4y2efo9",
 };
 
-/* --- the homes (259 live, rebuilt from master published 2026-12-06) --- */
+/* --- the homes (258 live, rebuilt from master published 2026-12-06) --- */
 const HOMES = [
   {
     id: "eaststlouis-il-2008-61st",
@@ -7239,35 +7239,6 @@ const HOMES = [
     cardW320: 320,
   },
   {
-    id: "decatur-il-1822-decatur",
-    address:     "1822 E. Decatur St.",
-    zip:         "62521",
-    copy:        "$850 a month and $2,000 to move in. This 2-bedroom, 1-bath home in Decatur, IL with about 880 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $75,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
-    city:  "Decatur",
-    state: "IL",
-    beds:  2,
-    baths: 1,
-    sqft:  "880",
-    lat:   39.837611,
-    lng:   -88.932013,
-    geo:   "exact",
-    status: "Pending",
-
-    monthlyPayment: 850,
-    moveIn:         2000,
-    lockedPrice:    75000,
-    termText:       "30-year owner financing (contract for deed)",
-
-    heroPhoto: "",
-    photos:    ["images/decatur-il-1822-decatur-1.jpg", "images/decatur-il-1822-decatur-2.jpg", "images/decatur-il-1822-decatur-3.jpg", "images/decatur-il-1822-decatur-4.jpg", "images/decatur-il-1822-decatur-5.jpg", "images/decatur-il-1822-decatur-6.jpg", "images/decatur-il-1822-decatur-7.jpg", "images/decatur-il-1822-decatur-8.jpg", "images/decatur-il-1822-decatur-9.jpg", "images/decatur-il-1822-decatur-10.jpg", "images/decatur-il-1822-decatur-11.jpg", "images/decatur-il-1822-decatur-12.jpg", "images/decatur-il-1822-decatur-13.jpg", "images/decatur-il-1822-decatur-14.jpg", "images/decatur-il-1822-decatur-15.jpg", "images/decatur-il-1822-decatur-16.jpg", "images/decatur-il-1822-decatur-17.jpg", "images/decatur-il-1822-decatur-18.jpg", "images/decatur-il-1822-decatur-19.jpg", "images/decatur-il-1822-decatur-20.jpg", "images/decatur-il-1822-decatur-21.jpg", "images/decatur-il-1822-decatur-22.jpg", "images/decatur-il-1822-decatur-23.jpg", "images/decatur-il-1822-decatur-24.jpg", "images/decatur-il-1822-decatur-25.jpg", "images/decatur-il-1822-decatur-26.jpg", "images/decatur-il-1822-decatur-27.jpg", "images/decatur-il-1822-decatur-28.jpg", "images/decatur-il-1822-decatur-29.jpg", "images/decatur-il-1822-decatur-30.jpg"],
-    hasPhoto: true,
-    photoCount: 31,
-    cardPhoto: "images/cards/decatur-il-1822-decatur-480.webp",
-    cardWidth: 480,
-    cardHeight: 853,
-    cardW320: 320,
-  },
-  {
     id: "stlouis-mo-4519-june",
     address:     "4519 June Ave",
     zip:         "63121",
@@ -7574,6 +7545,7 @@ const SOLD_CARDS = [
   {"street": "Church", "city": "Decatur", "state": "IL", "soldOn": "2026-11-25", "photo": "images/sold/nysvvrfgtxujvtpp.jpg"},
   {"street": "Church St", "city": "Decatur", "state": "IL", "soldOn": "2026-11-13", "photo": "images/sold/adwdxwqrcxdnyzpj.jpg"},
   {"street": "College St", "city": "Decatur", "state": "IL", "soldOn": "2026-11-25", "photo": "images/sold/kkpmrtugsjfbfbvx.jpg"},
+  {"street": "Decatur St", "city": "Decatur", "state": "IL", "soldOn": "2026-12-08", "photo": "images/sold/kqghxaaqpqwtwrpm.jpg"},
   {"street": "Division St", "city": "Decatur", "state": "IL", "soldOn": "2026-11-01", "photo": "images/sold/abbhxkyauvesbxfv.jpg"},
   {"street": "Grand Ave", "city": "Decatur", "state": "IL", "photo": "images/sold/wvmqbmbexwfhgwyq.jpg"},
   {"street": "Grand St", "city": "Decatur", "state": "IL", "photo": "images/sold/wvmqbmbexwfhgwyq.jpg"},

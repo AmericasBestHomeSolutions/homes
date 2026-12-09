@@ -109,5 +109,10 @@ const LISTED_ON = {
   "decatur-il-1755-monroe": "2026-12-08",
   "decatur-il-1811-morgan": "2026-12-08",
   "stlouis-mo-8401-broadway": "2026-12-08",
-  "witt-il-529-2nd": "2026-12-08"
+  "witt-il-529-2nd": "2026-12-08",
+  "decatur-il-1061-decatur": "2026-12-09",
+  "hurst-il-211-seba": "2026-12-09",
+  "peoria-il-2107-wiswall": "2026-12-09",
+  "saginaw-mi-657-14th": "2026-12-09",
+  "stlouis-mo-5516-acme": "2026-12-09"
 };

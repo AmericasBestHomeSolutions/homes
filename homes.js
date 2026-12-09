@@ -13,7 +13,7 @@ const CONTACT = {
   makeWebhook: "https://hook.us2.make.com/h9jsckkipxxm4ngezfzldtflx4y2efo9",
 };
 
-/* --- the homes (263 live, rebuilt from master published 2026-12-06) --- */
+/* --- the homes (268 live, rebuilt from master published 2026-12-06) --- */
 const HOMES = [
   {
     id: "eaststlouis-il-2008-61st",
@@ -262,9 +262,9 @@ const HOMES = [
     geo:   "exact",
     status: "Available",
 
-    monthlyPayment: 365,
+    monthlyPayment: 350,
     moveIn:         1000,
-    lockedPrice:    24000,
+    lockedPrice:    22000,
     termText:       "30-year owner financing (contract for deed)",
 
     heroPhoto: "",
@@ -396,7 +396,7 @@ const HOMES = [
     address:     "1829 S Stanley St.",
     zip:         "61605",
     description: "800 sqft. Back door screwed shut. Front door access. Tenant just moved out",
-    copy:        "$645 a month. $1,000 to move in. Two bedrooms in Peoria, IL that start becoming yours from day one. This 800-square-foot home has two bedrooms and one bathroom, a manageable size you can arrange however you like without asking anyone's permission. Your monthly payment is written into the contract from the beginning, so there's no bracing each year to find out what someone else has decided you'll owe next. The purchase price is $54,000, agreed on the day you sign, with owner financing and no bank anywhere in the process. The home is sold as-is, so come walk through every room in person and make your own call. A home at this price won't wait around for long, so book a Tour now and let's get your showing on the calendar.",
+    copy:        "$630 a month. $1,000 to move in. Two bedrooms in Peoria, IL that start becoming yours from day one. This 800-square-foot home has two bedrooms and one bathroom, a manageable size you can arrange however you like without asking anyone's permission. Your monthly payment is written into the contract from the beginning, so there's no bracing each year to find out what someone else has decided you'll owe next. The purchase price is $51,000, agreed on the day you sign, with owner financing and no bank anywhere in the process. The home is sold as-is, so come walk through every room in person and make your own call. A home at this price won't wait around for long, so book a Tour now and let's get your showing on the calendar.",
     city:  "Peoria",
     state: "IL",
     beds:  2,
@@ -407,9 +407,9 @@ const HOMES = [
     geo:   "exact",
     status: "Available",
 
-    monthlyPayment: 645,
+    monthlyPayment: 630,
     moveIn:         1000,
-    lockedPrice:    54000,
+    lockedPrice:    51000,
     termText:       "30-year owner financing (contract for deed)",
 
     heroPhoto: "",
@@ -573,7 +573,7 @@ const HOMES = [
     address:     "5538 Avon Pl",
     zip:         "62204",
     description: "816 sqft.. There is a hole in the roof",
-    copy:        "$740 a month and $1,000 to move in: that's what stands between you and three bedrooms in East St. Louis with your name on the paperwork. This 816-square-foot home has three bedrooms and one bath, and it needs a roof repair. There is a hole in the roof that will have to be fixed. That's real work, but it's work on a place that belongs to you, and every shingle you put back adds to your own equity instead of padding someone else's rent check. The purchase price is $64,000, settled in writing the day you sign, with owner financing and no bank in the picture. The home is sold as-is, so come walk through every room and judge it with your own eyes. Homes at this price don't sit around for long. Book a Tour and claim your showing before someone else does.",
+    copy:        "$725 a month and $1,000 to move in: that's what stands between you and three bedrooms in East St. Louis with your name on the paperwork. This 816-square-foot home has three bedrooms and one bath, and it needs a roof repair. There is a hole in the roof that will have to be fixed. That's real work, but it's work on a place that belongs to you, and every shingle you put back adds to your own equity instead of padding someone else's rent check. The purchase price is $61,000, settled in writing the day you sign, with owner financing and no bank in the picture. The home is sold as-is, so come walk through every room and judge it with your own eyes. Homes at this price don't sit around for long. Book a Tour and claim your showing before someone else does.",
     city:  "East St. Louis",
     state: "IL",
     beds:  3,
@@ -585,9 +585,9 @@ const HOMES = [
     status: "Available",
     contractor: "hole in the roof that needs repair",
 
-    monthlyPayment: 740,
+    monthlyPayment: 725,
     moveIn:         1000,
-    lockedPrice:    64000,
+    lockedPrice:    61000,
     termText:       "30-year owner financing (contract for deed)",
 
     heroPhoto: "",
@@ -1880,7 +1880,7 @@ const HOMES = [
     id: "granitecity-il-2820-ralph",
     address:     "2820 Ralph St.",
     zip:         "62040",
-    copy:        "$595 a month and $1,000 to get started. That's what stands between you and a two-bedroom, one-bath home in Granite City, IL. There's no bank, no mortgage application, and no waiting for someone in an office to approve your future. This is owner financing, plain and simple. Your monthly payment is spelled out in writing from the very start, so you never have to brace for the number to creep up next year. You'll know exactly what's coming, and every payment goes toward a home of your own instead of someone else's. The purchase price is $45,900, agreed on the day you sign. The home is sold as-is, so come walk through it in person and see how the rooms feel before you decide. Homes at this price don't wait around for long. Book a Tour now and let's get you inside.",
+    copy:        "$525 a month and $900 to get started. That's what stands between you and a two-bedroom, one-bath home in Granite City, IL. There's no bank, no mortgage application, and no waiting for someone in an office to approve your future. This is owner financing, plain and simple. Your monthly payment is spelled out in writing from the very start, so you never have to brace for the number to creep up next year. You'll know exactly what's coming, and every payment goes toward a home of your own instead of someone else's. The purchase price is $38,900, agreed on the day you sign. The home is sold as-is, so come walk through it in person and see how the rooms feel before you decide. Homes at this price don't wait around for long. Book a Tour now and let's get you inside.",
     city:  "Granite City",
     state: "IL",
     beds:  2,
@@ -1891,9 +1891,9 @@ const HOMES = [
     geo:   "exact",
     status: "Available",
 
-    monthlyPayment: 595,
-    moveIn:         1000,
-    lockedPrice:    45900,
+    monthlyPayment: 525,
+    moveIn:         900,
+    lockedPrice:    38900,
     termText:       "30-year owner financing (contract for deed)",
 
     heroPhoto: "",
@@ -3141,9 +3141,9 @@ const HOMES = [
     geo:   "exact",
     status: "Available",
 
-    monthlyPayment: 1067,
-    moveIn:         3000,
-    lockedPrice:    87300,
+    monthlyPayment: 995,
+    moveIn:         2500,
+    lockedPrice:    85000,
     termText:       "30-year owner financing (contract for deed)",
 
     features: { backyard: "yes", off_street_parking: "yes", storage_shed: "yes" },
@@ -3219,7 +3219,7 @@ const HOMES = [
     id: "eaststlouis-il-6000-old",
     address:     "6000 Old Missouri Ave",
     zip:         "62207",
-    copy:        "$650 a month and $2,000 at move-in is what it takes to start owning this two-bedroom, one-bath home in East St. Louis. With 1,064 square feet, there's room to settle in and set up each space the way you want it. Your payment is written into your agreement, so the first of the month brings the same figure every time, never a surprise from a landlord who decided rent should go up. The purchase price is $56,000, agreed on the day you sign, with owner financing and no bank anywhere in the picture. The home is sold as-is, and the best way to know if it's right for you is to come walk through it in person. A payment like this won't stay open forever, so book a Tour now and let's get you inside.",
+    copy:        "$625 a month and $1,700 at move-in is what it takes to start owning this two-bedroom, one-bath home in East St. Louis. With 1,064 square feet, there's room to settle in and set up each space the way you want it. Your payment is written into your agreement, so the first of the month brings the same figure every time, never a surprise from a landlord who decided rent should go up. The purchase price is $54,000, agreed on the day you sign, with owner financing and no bank anywhere in the picture. The home is sold as-is, and the best way to know if it's right for you is to come walk through it in person. A payment like this won't stay open forever, so book a Tour now and let's get you inside.",
     city:  "East St. Louis",
     state: "IL",
     beds:  2,
@@ -3230,9 +3230,9 @@ const HOMES = [
     geo:   "exact",
     status: "Available",
 
-    monthlyPayment: 650,
-    moveIn:         2000,
-    lockedPrice:    56000,
+    monthlyPayment: 625,
+    moveIn:         1700,
+    lockedPrice:    54000,
     termText:       "30-year owner financing (contract for deed)",
 
     heroPhoto: "",
@@ -4410,7 +4410,7 @@ const HOMES = [
   {
     id: "peoria-il-1825-idaho",
     address:     "1825 S Idaho St",
-    copy:        "$800 a month and $3,000 at move-in puts you inside a two-bedroom, one-bath home in Peoria, IL. At 792 square feet, it offers two bedrooms to arrange however your life needs and a single bath that keeps things simple. The real difference is in the paperwork. Your $800 payment is written into your agreement, so no landlord decides next year that the number climbs, and every month goes toward a place that is becoming yours. The purchase price is $82,000, agreed in writing when you sign, with owner financing and no bank anywhere in the process. The home is sold as-is, so come walk through every room in person and judge it for yourself. If this one is on your mind, don't wait. Book a Tour now and grab a showing time.",
+    copy:        "$800 a month and $2,500 at move-in puts you inside a two-bedroom, one-bath home in Peoria, IL. At 792 square feet, it offers two bedrooms to arrange however your life needs and a single bath that keeps things simple. The real difference is in the paperwork. Your $800 payment is written into your agreement, so no landlord decides next year that the number climbs, and every month goes toward a place that is becoming yours. The purchase price is $89,000, agreed in writing when you sign, with owner financing and no bank anywhere in the process. The home is sold as-is, so come walk through every room in person and judge it for yourself. If this one is on your mind, don't wait. Book a Tour now and grab a showing time.",
     city:  "Peoria",
     state: "IL",
     beds:  2,
@@ -4422,8 +4422,8 @@ const HOMES = [
     status: "Available",
 
     monthlyPayment: 800,
-    moveIn:         3000,
-    lockedPrice:    82000,
+    moveIn:         2500,
+    lockedPrice:    89000,
     termText:       "30-year owner financing (contract for deed)",
 
     heroPhoto: "",
@@ -5106,7 +5106,7 @@ const HOMES = [
   {
     id: "hillsdale-mo-2123-rosebud",
     address:     "2123 Rosebud.",
-    copy:        "$675 a month and $1,250 to get the keys: that's the doorway into a home of your own in Hillsdale, Missouri. This one-bedroom, one-and-a-half-bath house gives you 704 square feet that answer to you and nobody else. Your monthly payment is written into your contract, so there's no wondering each year whether someone else will decide it should climb. You'll know exactly what's coming, and every payment goes toward a place with your name on it. The purchase price is $65,000, settled on the day you sign, with owner financing and no bank in the picture. The home is sold as-is, and we'd be glad to show you through it in person so you can judge it with your own eyes. Don't let this one slip past you. Book a Tour now and let's get your showing on the calendar.",
+    copy:        "$625 a month and $1,000 to get the keys: that's the doorway into a home of your own in Hillsdale, Missouri. This one-bedroom, one-and-a-half-bath house gives you 704 square feet that answer to you and nobody else. Your monthly payment is written into your contract, so there's no wondering each year whether someone else will decide it should climb. You'll know exactly what's coming, and every payment goes toward a place with your name on it. The purchase price is $60,000, settled on the day you sign, with owner financing and no bank in the picture. The home is sold as-is, and we'd be glad to show you through it in person so you can judge it with your own eyes. Don't let this one slip past you. Book a Tour now and let's get your showing on the calendar.",
     city:  "Hillsdale",
     state: "MO",
     beds:  1,
@@ -5117,9 +5117,9 @@ const HOMES = [
     geo:   "exact",
     status: "Available",
 
-    monthlyPayment: 675,
-    moveIn:         1250,
-    lockedPrice:    65000,
+    monthlyPayment: 625,
+    moveIn:         1000,
+    lockedPrice:    60000,
     termText:       "30-year owner financing (contract for deed)",
 
     heroPhoto: "",
@@ -5201,7 +5201,7 @@ const HOMES = [
     lat:   39.855471,
     lng:   -88.966864,
     geo:   "exact",
-    status: "Available",
+    status: "Pending",
 
     monthlyPayment: 1200,
     moveIn:         4000,
@@ -5289,8 +5289,8 @@ const HOMES = [
     geo:   "exact",
     status: "Available",
 
-    monthlyPayment: 875,
-    moveIn:         2000,
+    monthlyPayment: 850,
+    moveIn:         1500,
     lockedPrice:    69000,
     termText:       "30-year owner financing (contract for deed)",
 
@@ -5502,7 +5502,7 @@ const HOMES = [
   {
     id: "springfield-il-1921-edwards",
     address:     "1921 E Edwards Street",
-    copy:        "Three bedrooms in Springfield, $1,200 a month, and $3,000 to get through the front door. This 1,500-square-foot home gives you real space to spread out, with three bedrooms and one bath under a single roof. With every room filled and every closet claimed, this is the kind of place where you hang pictures with real nails, because nobody is coming to tell you it's time to move again. The purchase price is $107,500, agreed in writing the day you sign, with owner financing and no bank anywhere in the process. The home is sold as-is, so come walk through it, open the doors, and judge every room with your own eyes. Don't let this one slip past you. Book a Tour now and grab a time to tour before someone else does.",
+    copy:        "Three bedrooms in Springfield, $1,150 a month, and $3,000 to get through the front door. This 1,500-square-foot home gives you real space to spread out, with three bedrooms and one bath under a single roof. With every room filled and every closet claimed, this is the kind of place where you hang pictures with real nails, because nobody is coming to tell you it's time to move again. The purchase price is $107,500, agreed in writing the day you sign, with owner financing and no bank anywhere in the process. The home is sold as-is, so come walk through it, open the doors, and judge every room with your own eyes. Don't let this one slip past you. Book a Tour now and grab a time to tour before someone else does.",
     city:  "Springfield",
     state: "IL",
     beds:  3,
@@ -5513,7 +5513,7 @@ const HOMES = [
     geo:   "exact",
     status: "Available",
 
-    monthlyPayment: 1200,
+    monthlyPayment: 1150,
     moveIn:         3000,
     lockedPrice:    107500,
     termText:       "30-year owner financing (contract for deed)",
@@ -5558,7 +5558,7 @@ const HOMES = [
   {
     id: "canton-il-204-5th",
     address:     "204 S 5th Avenue",
-    copy:        "$900 a month and $3,000 to move in puts a two-bedroom home in Canton, Illinois, under a contract with your name on it. Inside are 976 square feet, two bedrooms and one bath, a simple layout with room to arrange things exactly the way you want. Your monthly payment is spelled out in writing from the start, so you won't spend another year waiting to hear whether a landlord has decided to raise it. The purchase price is $89,000, agreed on the day you sign, with owner financing and no bank anywhere in the process. The home is sold as-is, and we'd like you to walk through every room in person before you decide. A home like this won't wait around for long, so book a Tour now and we'll get a showing on the calendar.",
+    copy:        "$800 a month and $2,500 to move in puts a two-bedroom home in Canton, Illinois, under a contract with your name on it. Inside are 976 square feet, two bedrooms and one bath, a simple layout with room to arrange things exactly the way you want. Your monthly payment is spelled out in writing from the start, so you won't spend another year waiting to hear whether a landlord has decided to raise it. The purchase price is $89,000, agreed on the day you sign, with owner financing and no bank anywhere in the process. The home is sold as-is, and we'd like you to walk through every room in person before you decide. A home like this won't wait around for long, so book a Tour now and we'll get a showing on the calendar.",
     city:  "Canton",
     state: "IL",
     beds:  2,
@@ -5569,8 +5569,8 @@ const HOMES = [
     geo:   "exact",
     status: "Available",
 
-    monthlyPayment: 900,
-    moveIn:         3000,
+    monthlyPayment: 800,
+    moveIn:         2500,
     lockedPrice:    89000,
     termText:       "30-year owner financing (contract for deed)",
 
@@ -6119,7 +6119,7 @@ const HOMES = [
   {
     id: "decatur-il-1314-maple",
     address:     "1314 N Maple Ave",
-    copy:        "$835 a month and $2,000 to move in. That's what stands between you and a home in Decatur with your name on the paperwork. This two-bedroom, one-bath house offers 776 square feet, simple and manageable, the kind of space where every room gets used. Your monthly payment is written into the agreement from the start, so there's no bracing for a landlord's new number each year. You'll know exactly what's coming and can plan your life around it. The purchase price is $79,000, fixed when you sign, with owner financing and no bank in the middle of it. The home is sold as-is, so come walk every room in person and decide with your own eyes. Don't let this one slip by. Book a Tour now and let's get you through the front door this week.",
+    copy:        "$815 a month and $1,500 to move in. That's what stands between you and a home in Decatur with your name on the paperwork. This two-bedroom, one-bath house offers 776 square feet, simple and manageable, the kind of space where every room gets used. Your monthly payment is written into the agreement from the start, so there's no bracing for a landlord's new number each year. You'll know exactly what's coming and can plan your life around it. The purchase price is $79,000, fixed when you sign, with owner financing and no bank in the middle of it. The home is sold as-is, so come walk every room in person and decide with your own eyes. Don't let this one slip by. Book a Tour now and let's get you through the front door this week.",
     city:  "Decatur",
     state: "IL",
     beds:  2,
@@ -6130,8 +6130,8 @@ const HOMES = [
     geo:   "exact",
     status: "Available",
 
-    monthlyPayment: 835,
-    moveIn:         2000,
+    monthlyPayment: 815,
+    moveIn:         1500,
     lockedPrice:    79000,
     termText:       "30-year owner financing (contract for deed)",
 
@@ -6147,7 +6147,7 @@ const HOMES = [
   {
     id: "decatur-il-810-franklin",
     address:     "810 S Franklin St",
-    copy:        "$450 a month and $2,000 to move in. That's what it takes to start owning this two-bedroom, one-bath home in Decatur, Illinois. At 872 square feet, it's a manageable size, and the walls are finally yours to decide about. Your monthly payment is written into your contract from the first day, so you'll always know exactly what's due, with no landlord quietly raising it next year. The purchase price is $49,995, agreed in writing when you sign, and no bank stands between you and the front door. This is owner financing, plain and simple. The home is sold as-is, so come walk through every room in person and judge it with your own eyes. A payment like this tends to get noticed fast. Book a Tour now and let's get you a time to come through.",
+    copy:        "$425 a month and $1,500 to move in. That's what it takes to start owning this two-bedroom, one-bath home in Decatur, Illinois. At 872 square feet, it's a manageable size, and the walls are finally yours to decide about. Your monthly payment is written into your contract from the first day, so you'll always know exactly what's due, with no landlord quietly raising it next year. The purchase price is $49,995, agreed in writing when you sign, and no bank stands between you and the front door. This is owner financing, plain and simple. The home is sold as-is, so come walk through every room in person and judge it with your own eyes. A payment like this tends to get noticed fast. Book a Tour now and let's get you a time to come through.",
     city:  "Decatur",
     state: "IL",
     beds:  2,
@@ -6158,8 +6158,8 @@ const HOMES = [
     geo:   "exact",
     status: "Available",
 
-    monthlyPayment: 450,
-    moveIn:         2000,
+    monthlyPayment: 425,
+    moveIn:         1500,
     lockedPrice:    49995,
     termText:       "30-year owner financing (contract for deed)",
 
@@ -6737,7 +6737,7 @@ const HOMES = [
   {
     id: "flint-mi-1733-polly",
     address:     "1733 Polly St",
-    copy:        "$850 a month. $2,500 to get the keys. A Flint home with your name on the paperwork instead of a landlord's. Inside are two bedrooms, one bath, and 768 square feet to arrange exactly the way you want, with no permission slip required. Your monthly payment is written into your agreement, so you'll know what's due every month instead of bracing for whatever a landlord decides to charge next year. The purchase price is $85,000, agreed on the day you sign, and it's owner financing all the way: no bank, no mortgage application. The home is sold as-is, so come walk every room in person and size it up with your own eyes. Homes at this payment tend to go quickly, so book a Tour now and let's get you through the front door.",
+    copy:        "$750 a month. $1,500 to get the keys. A Flint home with your name on the paperwork instead of a landlord's. Inside are two bedrooms, one bath, and 768 square feet to arrange exactly the way you want, with no permission slip required. Your monthly payment is written into your agreement, so you'll know what's due every month instead of bracing for whatever a landlord decides to charge next year. The purchase price is $80,000, agreed on the day you sign, and it's owner financing all the way: no bank, no mortgage application. The home is sold as-is, so come walk every room in person and size it up with your own eyes. Homes at this payment tend to go quickly, so book a Tour now and let's get you through the front door.",
     city:  "Flint",
     state: "MI",
     beds:  2,
@@ -6748,9 +6748,9 @@ const HOMES = [
     geo:   "exact",
     status: "Available",
 
-    monthlyPayment: 850,
-    moveIn:         2500,
-    lockedPrice:    85000,
+    monthlyPayment: 750,
+    moveIn:         1500,
+    lockedPrice:    80000,
     termText:       "30-year owner financing (contract for deed)",
 
     heroPhoto: "",
@@ -7157,7 +7157,7 @@ const HOMES = [
   {
     id: "ashland-pa-1516-spruce",
     address:     "1516 Spruce St",
-    copy:        "Two bedrooms in Ashland, PA, at $749 a month, and $2,000 gets you through the front door. This 2-bedroom, 1-bath home comes with owner financing, which means no bank, no mortgage application, and no waiting on a lender's yes before you start building something of your own. The monthly payment is written into your contract and stays the same, so you'll know exactly what's due every month without wondering what a landlord will decide next year. The purchase price is $59,900, agreed in writing when you sign, with no bank anywhere in the process. The home is sold as-is, so come through in person, open the closets, and see how your things would fit. A payment like this won't stay open for long. Book a Tour now to grab a time to tour it.",
+    copy:        "Two bedrooms in Ashland, PA, at $749 a month, and $2,000 gets you through the front door. This 2-bedroom, 1-bath home comes with owner financing, which means no bank, no mortgage application, and no waiting on a lender's yes before you start building something of your own. The monthly payment is written into your contract and stays the same, so you'll know exactly what's due every month without wondering what a landlord will decide next year. The purchase price is $67,076, agreed in writing when you sign, with no bank anywhere in the process. The home is sold as-is, so come through in person, open the closets, and see how your things would fit. A payment like this won't stay open for long. Book a Tour now to grab a time to tour it.",
     city:  "Ashland",
     state: "PA",
     beds:  2,
@@ -7170,7 +7170,7 @@ const HOMES = [
 
     monthlyPayment: 749,
     moveIn:         2000,
-    lockedPrice:    59900,
+    lockedPrice:    67076,
     termText:       "30-year owner financing (contract for deed)",
 
     heroPhoto: "",
@@ -7467,7 +7467,7 @@ const HOMES = [
   {
     id: "flint-mi-521-marengo",
     address:     "521 E Marengo",
-    copy:        "$795 a month and $1,900 to move in. This 2-bedroom, 1-bath home in Flint, MI gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $78,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    copy:        "$795 a month and $1,500 to move in. This 2-bedroom, 1-bath home in Flint, MI gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $78,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
     city:  "Flint",
     state: "MI",
     beds:  2,
@@ -7479,7 +7479,7 @@ const HOMES = [
     status: "Available",
 
     monthlyPayment: 795,
-    moveIn:         1900,
+    moveIn:         1500,
     lockedPrice:    78000,
     termText:       "30-year owner financing (contract for deed)",
 
@@ -7662,6 +7662,146 @@ const HOMES = [
     cardPhoto: "images/cards/witt-il-529-2nd-480.webp",
     cardWidth: 480,
     cardHeight: 640,
+    cardW320: 320,
+  },
+  {
+    id: "decatur-il-1061-decatur",
+    address:     "1061 W Decatur Street",
+    copy:        "$500 a month and $1,000 to move in. This 3-bedroom, 2-bath home in Decatur, IL gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $39,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    city:  "Decatur",
+    state: "IL",
+    beds:  3,
+    baths: 2,
+    sqft:  "",
+    lat:   39.837959,
+    lng:   -88.971421,
+    geo:   "exact",
+    status: "Available",
+
+    monthlyPayment: 500,
+    moveIn:         1000,
+    lockedPrice:    39000,
+    termText:       "30-year owner financing (contract for deed)",
+
+    heroPhoto: "",
+    photos:    [],
+    hasPhoto: false,
+    photoCount: 0,
+    cardPhoto: "images/cards/decatur-il-1061-decatur-480.webp",
+    cardWidth: 480,
+    cardHeight: 480,
+    cardW320: 320,
+  },
+  {
+    id: "hurst-il-211-seba",
+    address:     "211 N Seba St",
+    copy:        "$875 a month and $2,500 to move in. This 3-bedroom, 1-bath home in Hurst, IL with about 976 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $90,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    city:  "Hurst",
+    state: "IL",
+    beds:  3,
+    baths: 1,
+    sqft:  "976",
+    lat:   37.83136,
+    lng:   -89.143031,
+    geo:   "exact",
+    status: "Available",
+
+    monthlyPayment: 875,
+    moveIn:         2500,
+    lockedPrice:    90000,
+    termText:       "30-year owner financing (contract for deed)",
+
+    heroPhoto: "",
+    photos:    [],
+    hasPhoto: false,
+    photoCount: 0,
+    cardPhoto: "images/cards/hurst-il-211-seba-480.webp",
+    cardWidth: 480,
+    cardHeight: 480,
+    cardW320: 320,
+  },
+  {
+    id: "peoria-il-2107-wiswall",
+    address:     "2107 W Wiswall St",
+    copy:        "$975 a month and $2,000 to move in. This 3-bedroom, 1-bath home in Peoria, IL with about 1,408 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $78,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    city:  "Peoria",
+    state: "IL",
+    beds:  3,
+    baths: 1,
+    sqft:  "1408",
+    lat:   40.680526,
+    lng:   -89.626166,
+    geo:   "exact",
+    status: "Available",
+
+    monthlyPayment: 975,
+    moveIn:         2000,
+    lockedPrice:    78000,
+    termText:       "30-year owner financing (contract for deed)",
+
+    heroPhoto: "",
+    photos:    [],
+    hasPhoto: false,
+    photoCount: 0,
+    cardPhoto: "images/cards/peoria-il-2107-wiswall-480.webp",
+    cardWidth: 480,
+    cardHeight: 480,
+    cardW320: 320,
+  },
+  {
+    id: "saginaw-mi-657-14th",
+    address:     "657 S 14th St",
+    copy:        "$895 a month and $3,000 to move in. This 2-bedroom, 1-bath home in Saginaw, MI with about 820 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $89,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    city:  "Saginaw",
+    state: "MI",
+    beds:  2,
+    baths: 1,
+    sqft:  "820",
+    lat:   43.422741,
+    lng:   -83.918294,
+    geo:   "exact",
+    status: "Available",
+
+    monthlyPayment: 895,
+    moveIn:         3000,
+    lockedPrice:    89000,
+    termText:       "30-year owner financing (contract for deed)",
+
+    heroPhoto: "",
+    photos:    [],
+    hasPhoto: false,
+    photoCount: 0,
+    cardPhoto: "images/cards/saginaw-mi-657-14th-480.webp",
+    cardWidth: 480,
+    cardHeight: 480,
+    cardW320: 320,
+  },
+  {
+    id: "stlouis-mo-5516-acme",
+    address:     "5516 Acme Ave.",
+    copy:        "$950 a month and $3,000 to move in. This 3-bedroom, 2-bath home in Saint Louis, MO with about 888 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $94,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    city:  "Saint Louis",
+    state: "MO",
+    beds:  3,
+    baths: 2,
+    sqft:  "888",
+    lat:   38.708824,
+    lng:   -90.259261,
+    geo:   "exact",
+    status: "Available",
+
+    monthlyPayment: 950,
+    moveIn:         3000,
+    lockedPrice:    94000,
+    termText:       "30-year owner financing (contract for deed)",
+
+    heroPhoto: "",
+    photos:    [],
+    hasPhoto: false,
+    photoCount: 0,
+    cardPhoto: "images/cards/stlouis-mo-5516-acme-480.webp",
+    cardWidth: 480,
+    cardHeight: 480,
     cardW320: 320,
   },
 ];

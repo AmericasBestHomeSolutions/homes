@@ -1386,6 +1386,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/sv/decatur-il-1061-decatur.jpg": {
+      "fp": "104237:dcd417f093b9e949f65be42757acb45131b22d65",
+      "h": 480,
+      "out": "images/cards/decatur-il-1061-decatur-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/sv/decatur-il-1167-leafland.jpg": {
       "fp": "90585:dbdfa0b2228c658ab4600b4601cf9bb4013c5fcc",
       "h": 480,
@@ -1610,6 +1617,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/sv/hurst-il-211-seba.jpg": {
+      "fp": "75467:2ea327187ff01df23728a99a2e293f6ec7655050",
+      "h": 480,
+      "out": "images/cards/hurst-il-211-seba-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/sv/jackson-ms-2112-paden.jpg": {
       "fp": "123593:cec49510ce473c85d652d613f12052c6e9eb5ff0",
       "h": 480,
@@ -1673,6 +1687,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/sv/peoria-il-2107-wiswall.jpg": {
+      "fp": "92138:a3806490fa91cfe4c6dd4fdb66942e56fbf888d4",
+      "h": 480,
+      "out": "images/cards/peoria-il-2107-wiswall-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/sv/peoria-il-2807-marquette.jpg": {
       "fp": "138700:d2dbede7858f214e8c0a8ab3cc20235cf72e1a09",
       "h": 480,
@@ -1684,6 +1705,13 @@
       "fp": "87183:b3101d040200a50fdb7fa4e9f437a82b7dbcb891",
       "h": 480,
       "out": "images/cards/saginaw-mi-3229-fulton-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/saginaw-mi-657-14th.jpg": {
+      "fp": "99711:4f3030e0e7c859573d369063d0a6eee7f1774b4e",
+      "h": 480,
+      "out": "images/cards/saginaw-mi-657-14th-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1754,6 +1782,13 @@
       "fp": "82262:9d81e51310a03f3d8796e3c86109358dd23b2cfc",
       "h": 480,
       "out": "images/cards/stlouis-mo-5445-robin-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/stlouis-mo-5516-acme.jpg": {
+      "fp": "133920:9630afc5100f80b35e091d770648a59c1770a2c9",
+      "h": 480,
+      "out": "images/cards/stlouis-mo-5516-acme-480.webp",
       "w": 480,
       "w320": 320
     },

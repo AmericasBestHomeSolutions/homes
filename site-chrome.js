@@ -16,6 +16,8 @@
   const mapToEN = {
     "como-funciona.html": "/how-it-works.html",
     "como-funciona": "/how-it-works.html",
+    "preguntas.html": "/faq.html",
+    "preguntas": "/faq.html",
     "nosotros.html": "/about",
     "nosotros": "/about",
     "contacto.html": "/contact",
@@ -30,6 +32,8 @@
   const mapToES = {
     "how-it-works.html": "/como-funciona.html",
     "how-it-works": "/como-funciona.html",
+    "faq.html": "/preguntas.html",
+    "faq": "/preguntas.html",
     "about.html": "/nosotros",
     "about": "/nosotros",
     "contact.html": "/contacto",
@@ -67,13 +71,13 @@
       ["/como-funciona.html", "Cómo funciona"],
       ["/#por-que", "Comprar o rentar"],
       ["/nosotros", "Nosotros"],
-      ["/#faq", "Preguntas"]
+      ["/preguntas.html", "Preguntas"]
     ] : [
       ["/#listings", "Homes"],
       ["/how-it-works", "How it works"],
       ["/#why-buy", "Why buy vs rent"],
       ["/about", "About us"],
-      ["/#faq", "FAQ"]
+      ["/faq.html", "FAQ"]
     ];
     menu.innerHTML = links.map(function (pair) {
       return '<a href="' + pair[0] + '">' + pair[1] + "</a>";

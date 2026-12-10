@@ -446,6 +446,9 @@ def eval_html(home: dict, facts_doc: dict, lang: str) -> str:
         )
     key_items = "".join(f"<li>{_esc(step)}</li>" for step in keys)
     price_small = f'<p class="price-small">{_esc(price_l)} {_esc(price)}</p>' if price else ""
+    # built outside the f-string: a backslash inside an f-string expression is a SyntaxError
+    # before Python 3.12, and the Mac runs 3.9 (GitHub runs 3.12, which hid this for weeks)
+    faq_json = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": scam_q, "acceptedAnswer": {"@type": "Answer", "text": scam_a}}]}, ensure_ascii=False).replace("<", "\\u003c")
     return (
         '<div class="buyer-eval" id="buyerEval" data-baked="1">\n'
         f'<p class="qualify-line">{_esc(qualify)}</p>\n'
@@ -455,7 +458,7 @@ def eval_html(home: dict, facts_doc: dict, lang: str) -> str:
         f'<p class="eval-total">{_esc(paperwork)}</p></section>\n'
         f'<details class="scam-note" id="scamNote"><summary>{_esc(scam_q)}</summary>'
         f'{scam_html}</details>\n'
-        f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": scam_q, "acceptedAnswer": {"@type": "Answer", "text": scam_a}}]}, ensure_ascii=False).replace("<", "\\u003c")}</script>\n'
+        f'<script type="application/ld+json">{faq_json}</script>\n'
         f'<section class="eval-block" id="keysBlock"><h2>{_esc(keys_title)}</h2>'
         f'<ol class="key-steps">{key_items}</ol><p>{_esc(keys_note)}</p></section>\n'
         f'<section class="eval-block" id="conditionBlock"><h2>{_esc(cond_title)}</h2>'

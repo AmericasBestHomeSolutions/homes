@@ -422,8 +422,20 @@
   }
   document.addEventListener("click", e => { const x = e.target.closest("[data-ha]"); if (x && x.dataset.ha === "close") $("haModal").classList.remove("show"); }, true);
 
-  function init(){ addStyle(); adoptKey(); sync(); if (buyerKey()) pullSaved(); }
+  /* On phones the floating My homes / Tour list buttons used to sit on top of the text while reading.
+     They slide away while the page is moving and come back when it stops. */
+  function trayAutoHide(){
+    let t = 0;
+    window.addEventListener("scroll", function(){
+      const tray = document.querySelector(".hc-tray");
+      if (!tray || window.innerWidth > 860) return;
+      tray.classList.add("hc-away");
+      clearTimeout(t);
+      t = setTimeout(function(){ tray.classList.remove("hc-away"); }, 700);
+    }, { passive: true });
+  }
+  function init(){ addStyle(); adoptKey(); sync(); trayAutoHide(); if (buyerKey()) pullSaved(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 
-  window.HomesCart = { heart, compare, tour, sync, open: openPanel, isSaved: id => saved.includes(id), alert: openAlert, alertLabel: TA.btn };
+  window.HomesCart = { heart, compare, tour, sync, open: openPanel, isSaved: id => saved.includes(id), alert: openAlert, alertLabel: TA.btn, alertsOn: ALERTS_ENABLED };
 })();

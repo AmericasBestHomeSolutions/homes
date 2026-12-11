@@ -226,7 +226,16 @@ def _row(label: str, value: str) -> str:
 
 
 def _unknown(lang: str) -> str:
-    return "Aún no se sabe" if lang == "es" else "Not yet known"
+    return "Lo revisamos con usted en la visita" if lang == "es" else "We go over this with you at the tour"
+
+
+def _all_unknown_note(lang: str) -> str:
+    """Shown in place of five empty rows when nothing about the five systems is known yet."""
+    if lang == "es":
+        return ("Todavía no hemos verificado la calefacción, la plomería, la electricidad, el techo ni los cimientos "
+                "de esta casa. Los revisamos uno por uno con usted en la visita.")
+    return ("We have not verified the heating, plumbing, electrical, roof or foundation of this home yet. "
+            "We go over each one with you at the tour.")
 
 
 def _condition_row(key: str, entry: dict | None, lang: str) -> str:
@@ -401,6 +410,10 @@ def eval_html(home: dict, facts_doc: dict, lang: str) -> str:
     if down:
         cash_rows.append(_row(down_label, down))
     cond_rows = "".join(_condition_row(key, condition.get(key), lang) for key in SYSTEMS)
+    if "cond-verified" not in cond_rows and "cond-reported" not in cond_rows:
+        cond_list = f'<p class="cond-none">{_esc(_all_unknown_note(lang))}</p>'
+    else:
+        cond_list = f'<ul class="cond-rows">{cond_rows}</ul>'
     family = _fit_facts({**home, "fit": record.get("fit") or {}}, lang)
     if price:
         family.append(price if lang == "es" else f"{price} price")
@@ -446,7 +459,7 @@ def eval_html(home: dict, facts_doc: dict, lang: str) -> str:
         f'<section class="eval-block" id="keysBlock"><h2>{_esc(keys_title)}</h2>'
         f'<ol class="key-steps">{key_items}</ol><p>{_esc(keys_note)}</p></section>\n'
         f'<section class="eval-block" id="conditionBlock"><h2>{_esc(cond_title)}</h2>'
-        f'<p class="eval-copy">{_esc(cond_copy)}</p><ul class="cond-rows">{cond_rows}</ul></section>\n'
+        f'<p class="eval-copy">{_esc(cond_copy)}</p>{cond_list}</section>\n'
         f'{fit_block}</div>'
     )
 

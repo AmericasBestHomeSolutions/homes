@@ -1057,7 +1057,7 @@ html.preview .joe-slot[hidden]{{display:block !important;border:1.5px dashed var
   <div class="row-scroller" id="cityHomes">
       {rows}
   </div>
-  <p id="cityEmpty" hidden>{'Ninguna casa coincide con esos filtros por ahora. Pruebe un rango más amplio o una ciudad cercana, o toque «Avíseme por texto de casas nuevas» y le avisamos cuando llegue una.' if lang == 'es' else 'No homes match those filters right now. Try a wider range or a nearby city, or tap “Text me new homes like this” and we’ll let you know when one comes in.'}</p>
+  <p id="cityEmpty" hidden>{'Ninguna casa coincide con esos filtros por ahora. Pruebe un rango más amplio o una ciudad cercana, o envíenos un texto con lo que busca y le avisamos cuando llegue una casa.' if lang == 'es' else 'No homes match those filters right now. Try a wider range or a nearby city, or text us what you’re looking for and we’ll let you know when a home comes in.'}</p>
   <div id="buyerExtra"></div>
   <p class="city-back"><a href="/">{esc(browse)}</a></p>
 </div>

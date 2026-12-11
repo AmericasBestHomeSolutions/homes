@@ -373,7 +373,7 @@ body.page-search .card-down { font-weight: 800; margin-top: 6px; color: var(--in
   text-wrap: balance; line-height: 1.25; text-align: center;
 }
 .card-book { white-space: normal; padding-top: 10px; padding-bottom: 10px; }
-.cond-none { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--ink-soft, #5b6577); }
+.cond-none { margin: 6px 0 0; font-size: 16px; line-height: 1.55; color: var(--ink, #1a2230); }
 body.page-search #cards:empty { min-height: 0 !important; }
 .empty-actions .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 20px; border-radius: 999px; font: 700 15px/1.2 system-ui, sans-serif; text-decoration: none; cursor: pointer; }
 .empty-actions .btn-primary { background: var(--pine, #15315e); color: #fff; border: 1.5px solid var(--pine, #15315e); }

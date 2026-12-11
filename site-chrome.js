@@ -2,6 +2,24 @@
    and the Menu button. Safe to load on any page that has the existing top bar. */
 (function () {
   const es = (document.documentElement.lang || "en").toLowerCase().startsWith("es");
+
+  /* Pieces that must survive the Mac's page refresh, so they live here and not in index.html:
+     the no-results help box, and Spanish review dates written as words (9 de octubre de 2026). */
+  (function () {
+    function ready(fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else fn(); }
+    if (document.getElementById("empty") && !window.__emptyHelpLoaded) {
+      window.__emptyHelpLoaded = true;
+      var s = document.createElement("script"); s.src = "/empty-help.js"; s.async = true; document.head.appendChild(s);
+    }
+    if (es) ready(function () {
+      var months = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+      document.querySelectorAll("#stories footer").forEach(function (f) {
+        f.textContent = f.textContent.replace(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/g, function (m, mo, d, y) {
+          return months[+mo - 1] ? (+d) + " de " + months[+mo - 1] + " de " + y : m;
+        });
+      });
+    });
+  })();
   const EN = "https://getownerfinancedhomes.com";
   const ES = "https://casasconfinanciamiento.com";
   const small = document.querySelector(".brand .bn small, .brand .name small");

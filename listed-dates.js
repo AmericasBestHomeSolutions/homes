@@ -66,14 +66,12 @@ const LISTED_ON = {
   "eaststlouis-il-6401-church": "2026-11-29",
   "flint-mi-1817-nebraska": "2026-11-29",
   "flint-mi-4306-berger": "2026-11-29",
-  "jennings-mo-5319-wilborn": "2026-11-29",
   "jennings-mo-7150-garesche": "2026-11-29",
   "nokomis-il-435-cedar": "2026-11-29",
   "peoria-il-1214-butler": "2026-11-29",
   "saginaw-mi-3229-fulton": "2026-11-29",
   "stlouis-mo-4221-dardenne": "2026-11-29",
   "stlouis-mo-5445-robin": "2026-11-29",
-  "johnstown-pa-13-cox": "2026-12-07",
   "peoria-il-1714-livingston": "2026-12-07",
   "granitecity-il-2444-hodges": "2026-12-07",
   "flint-mi-1733-polly": "2026-12-07",
@@ -112,5 +110,11 @@ const LISTED_ON = {
   "hurst-il-211-seba": "2026-12-09",
   "peoria-il-2107-wiswall": "2026-12-09",
   "saginaw-mi-657-14th": "2026-12-09",
-  "stlouis-mo-5516-acme": "2026-12-09"
+  "stlouis-mo-5516-acme": "2026-12-09",
+  "decatur-il-1011-prairie": "2026-12-11",
+  "decatur-il-623-sycamore": "2026-12-11",
+  "hartford-il-503-market": "2026-12-11",
+  "highlandpark-mi-19172-andover": "2026-12-11",
+  "peoria-il-2012-marquett": "2026-12-11",
+  "stlouis-mo-6019-emma": "2026-12-11"
 };

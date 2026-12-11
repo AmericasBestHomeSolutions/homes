@@ -280,13 +280,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/decatur-il-1375-maple.jpg": {
-      "fp": "458358:ae288d5b5c50af4f28f9524873e40b99c9248a2a",
-      "h": 480,
-      "out": "images/cards/decatur-il-1375-maple-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/decatur-il-1421-sedgwick.jpg": {
       "fp": "194887:04c9cf290c3f964defa2a9fe2217bc6e95ac1dd8",
       "h": 640,
@@ -448,13 +441,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/decatur-il-1947-sir.jpg": {
-      "fp": "436561:a04b6c562e12e3bf1e83b5a6f7374bbd1e8339de",
-      "h": 360,
-      "out": "images/cards/decatur-il-1947-sir-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/decatur-il-1963-31st.jpg": {
       "fp": "282774:2a8c7f8625629b52964b05b4668a7f0d62b61d07",
       "h": 640,
@@ -487,13 +473,6 @@
       "fp": "254871:d7df775ff7e2de5134e314311b769221fe4453d2",
       "h": 853,
       "out": "images/cards/decatur-il-2132-church-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/decatur-il-234-home.jpg": {
-      "fp": "296424:48c177e1ec5688a3ed34b912524bf748d6221dee",
-      "h": 640,
-      "out": "images/cards/decatur-il-234-home-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1054,13 +1033,6 @@
       "fp": "121434:0c9af0516b98e377fa5bd4d1c204dc405f2612ff",
       "h": 360,
       "out": "images/cards/rossville-il-304-gilbert-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/saginaw-mi-2128-fordney.jpg": {
-      "fp": "181103:9a583f37d09ec3108fb6a28bf10d5c8c6d266037",
-      "h": 270,
-      "out": "images/cards/saginaw-mi-2128-fordney-480.webp",
       "w": 480,
       "w320": 320
     },

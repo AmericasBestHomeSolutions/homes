@@ -53,7 +53,7 @@ class StatusFeed(unittest.TestCase):
             self.assertIsNone(f)
             p = plan(f)
             self.assertEqual((p["retire"], p["held"]), ([], []))
-            self.assertIn("Status feed: not read; using CRM_Properties only", ps.summary(p))
+            self.assertIn("Status feed: not read; no new homes added and none reopened", ps.summary(p))
 
     def test_malformed_items_ignored(self):
         f = ps.read_status_feed(data={"homes": ["x", {"id": 5, "status": "Sold"}, {"id": K, "status": "sold"}]})

@@ -1096,7 +1096,7 @@ const HOMES = [
     lat:   40.37708,
     lng:   -87.663312,
     geo:   "exact",
-    status: "Pending",
+    status: "Available",
 
     monthlyPayment: 875,
     moveIn:         1500,
@@ -3572,7 +3572,7 @@ const HOMES = [
     lat:   38.681536,
     lng:   -90.157057,
     geo:   "exact",
-    status: "Pending",
+    status: "Available",
 
     monthlyPayment: 575,
     moveIn:         750,
@@ -4360,7 +4360,7 @@ const HOMES = [
     lat:   39.839846,
     lng:   -88.937483,
     geo:   "exact",
-    status: "Pending",
+    status: "Available",
 
     monthlyPayment: 995,
     moveIn:         3000,

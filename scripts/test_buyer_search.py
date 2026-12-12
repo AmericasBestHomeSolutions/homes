@@ -52,7 +52,9 @@ process.stdout.write(JSON.stringify({
 """
         out = subprocess.check_output([node, "-e", script], cwd=ROOT, text=True)
         data = json.loads(out)
-        self.assertIn("springfield-il-1132-oak", data["primary"])
+        # 1132 E Oak left the catalog on 2026-12-07. No Springfield home is
+        # within $2,500 down and $1,000 a month, so that city group is empty.
+        self.assertEqual(data["primary"], [])
         self.assertEqual(data["over"], ["springfield-il-2949-foxbridge"])
         nearby_ids = [row["id"] for row in data["nearby"]]
         for hid in (

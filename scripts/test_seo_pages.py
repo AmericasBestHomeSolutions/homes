@@ -171,6 +171,22 @@ class Synthetic(unittest.TestCase):
             seo.rebuild(root, "en")
             self.assertEqual(first, (root / "decatur-il-1527-decatur.html").read_bytes())
 
+    def test_faq_pages_are_in_the_sitemap_with_the_language_pair(self):
+        """faq.html / preguntas.html are hand-made pages the sitemap must list, with each other as the es/en alternates."""
+        for lang, name, here, there in (("en", "faq.html", "https://getownerfinancedhomes.com/faq.html", "https://casasconfinanciamiento.com/preguntas.html"),
+                                        ("es", "preguntas.html", "https://casasconfinanciamiento.com/preguntas.html", "https://getownerfinancedhomes.com/faq.html")):
+            with tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                site(root)
+                (root / name).write_text('<html><head><title>FAQ</title></head><body>FAQ</body></html>', encoding="utf-8")
+                seo.rebuild(root, lang)
+                sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
+                block = sitemap.split(f"<loc>{here}</loc>")[1].split("</url>")[0]
+                en, es = (here, there) if lang == "en" else (there, here)
+                self.assertIn(f'hreflang="en" href="{en}"', block)
+                self.assertIn(f'hreflang="es" href="{es}"', block)
+                self.assertIn(f'hreflang="x-default" href="{en}"', block)
+
     def test_spanish_copy_and_portal_row(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

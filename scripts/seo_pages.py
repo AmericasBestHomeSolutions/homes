@@ -55,6 +55,7 @@ STATIC = {
         ("contact.html", "/contact", "/contacto", "0.7", False),
         ("privacy-policy.html", "/privacy-policy", "/politica-de-privacidad", "0.4", False),
         ("messaging-terms.html", "/messaging-terms", "/terminos-de-mensajes", "0.4", False),
+        ("faq.html", "/faq.html", "/preguntas.html", "0.7", False),
     ],
     "es": [
         ("index.html", "/", "/", "1.0", True),
@@ -63,6 +64,7 @@ STATIC = {
         ("contacto.html", "/contacto", "/contact", "0.7", False),
         ("politica-de-privacidad.html", "/politica-de-privacidad", "/privacy-policy", "0.4", False),
         ("terminos-de-mensajes.html", "/terminos-de-mensajes", "/messaging-terms", "0.4", False),
+        ("preguntas.html", "/preguntas.html", "/faq.html", "0.7", False),
     ],
 }
 

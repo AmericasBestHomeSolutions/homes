@@ -1520,6 +1520,33 @@ def photos_into(root: Path, p: dict, fetch=download_photos, clock=None) -> None:
     js.write_text(text, encoding="utf-8")
 
 
+def refresh_generated_checksums(site: Path) -> list[str]:
+    """Re-stamp the digests of GENERATED data files (data/*.json) in SHARED_SHA256SUMS.txt.
+
+    The sync rewrites data/buyer-index.json and data/home-facts.json whenever a home changes, but nothing
+    updated their digests, so "Site checks" went red after most syncs. Code files (scripts/, *.js) are NOT
+    touched: those digests still catch a hand edit that was not copied to the sister site.
+    """
+    import hashlib
+    path = site / "SHARED_SHA256SUMS.txt"
+    if not path.exists():
+        return []
+    changed, out = [], []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        parts = line.strip().split(None, 1)
+        if len(parts) == 2 and not line.lstrip().startswith("#") and parts[1].startswith("data/") and parts[1].endswith(".json"):
+            target = site / parts[1]
+            if target.exists():
+                digest = hashlib.sha256(target.read_bytes()).hexdigest()
+                if digest != parts[0]:
+                    changed.append(parts[1])
+                    line = f"{digest}  {parts[1]}"
+        out.append(line)
+    if changed:
+        path.write_text("\n".join(out) + "\n", encoding="utf-8")
+    return changed
+
+
 def summary(p: dict) -> str:
     n = lambda k: len(p[k])
     sv = p.get("streetview") or {}
@@ -1641,6 +1668,7 @@ def main(argv=None) -> int:
         import seo_pages
         seo_pages.rebuild(a.site, a.lang)
         card_photos.stamp_first_screen(a.site)
+        refresh_generated_checksums(a.site)   # last: after every generated data file is final
     elif a.dry_run:
         for x in pending:
             print(f"* {x['id']}  photos from {len(x['links'])} link(s)")

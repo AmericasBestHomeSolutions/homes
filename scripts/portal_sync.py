@@ -29,20 +29,22 @@ public feed, GET https://owner.getownerfinancedhomes.com/api/public/direct-homes
 left exactly as it is. The feed carries public facts only (no seller, no lockbox).
 
 The CRM also publishes one effective status per home, GET https://owner.getownerfinancedhomes.com/api/public/home-status (STATUS_FEED_URL to override, --status-json offline).
-This pass only uses that feed to close a live site home that it marks Pending or Sold, never to add, relist or reopen a home, and it ignores a feed it cannot read, cannot trust, or that is more than 36 hours old.
+It is the CRM's only input to this pass: it closes a live site home that it marks Pending or Sold and holds back a new
+portal home it marks closed. It never adds, relists or reopens a home by itself. A feed it cannot read, cannot trust,
+or that is more than 36 hours old is ignored, and then no home is added or reopened.
 
 The CRM's Sold / Pending beats the portal's Available (Joe's rule, 2026-11-13; before that the portal won).
-A portal home (not a direct listing) that CRM_Properties marks Sold, Pending or Deposit is NOT added, and is
-retired if the site already shows it. The summary lists those homes under "Held by the CRM" so a wrong CRM
-row can be fixed there. "Not listed" in CRM_Properties does not hide a home: the portal's Available still
-relists it, and that home's "recently sold" card is taken down (only when no other closed home shares its
+Since 2026-12-12 the CRM status feed is the only CRM read (CRM_Properties is no longer read). A portal home (not a
+direct listing) that the feed marks Sold or Pending is NOT added, and is retired if the site already shows it. The
+summary lists those homes under "Held by the CRM" so a wrong CRM status can be fixed there. When the feed cannot be
+read or trusted, the run fails closed: it adds no new home and reopens none (updates and retirements still run).
+A sold card is taken down when its home is relisted (only when no other closed home shares its
 street and city). It never adds a home with no price or monthly payment; those are listed under "check by hand".
 
 Columns: only Portal Backup A:M (Portal PROP id .. Date listed), its 'Photos link' column (found by
 header name; Grok Bot's daily portal backup copies the portal's per-home photos link there), its
 'Last checked' column when that header exists (a date, used only to pick between two live rows),
-the photo links in R,
-CRM_Properties A:F (Unique ID .. Property Status), and WhatsApp Intel B:D (address) plus the
+the photo links in R, and WhatsApp Intel B:D (address) plus the
 album links in J (Photos) are requested from Google, so lockbox, seller and phone columns are
 never downloaded, let alone written.
 
@@ -56,7 +58,8 @@ browser pass or a new link. At most MAX_PHOTO_HOMES albums (and PHOTO_BUDGET_S s
 rest are picked up on later runs. Real photos replace the Street View fallback image.
 
 Credentials: env GOOGLE_SERVICE_ACCOUNT_JSON (the key JSON, a GitHub Actions secret).
-Offline: --portal-json / --crm-json (lists of row dicts) instead of the Sheets API.
+Offline: --portal-json / --crm-json (lists of row dicts; --crm-json rows are Unique ID + Property Status) instead of the
+Sheets API and the status feed.
 
     python3 scripts/portal_sync.py --dry-run            # print the change summary, write nothing
     python3 scripts/portal_sync.py --summary-out /tmp/s # apply, write the commit message
@@ -97,7 +100,6 @@ PORTAL_RANGE = "'Portal Backup'!A:M"     # stops before Lockbox code (N)
 HEADER_RANGE = "'Portal Backup'!1:1"     # header names only, to find the 'Photos link' column
 PHOTOS_HEADER = "photos link"             # Grok Bot's portal backup writes the portal's photos link here
 NOTE_RANGE = "'Portal Backup'!R:R"       # Listing note: only photo links are taken from it, the text is never published
-CRM_RANGE = "'CRM_Properties'!A:F"        # Unique ID .. Property Status only
 WA_ADDR_RANGE = "'WhatsApp Intel'!B:D"    # Address, City, ST
 WA_PHOTO_RANGE = "'WhatsApp Intel'!J:J"   # Photos: album links posted in the group (only links are kept)
 MAX_PHOTO_HOMES = 15   # homes whose albums are downloaded per run; the rest wait for the next run
@@ -173,7 +175,7 @@ def _rows(values) -> list[dict]:
             if any(str(c).strip() for c in r)]
 
 
-def read_sheets() -> tuple[list[dict], list[dict], list[dict]]:
+def read_sheets() -> tuple[list[dict], list[dict]]:
     info = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
     if not info:
         raise SystemExit("GOOGLE_SERVICE_ACCOUNT_JSON is not set (GitHub secret). Use --portal-json for offline runs.")
@@ -195,17 +197,17 @@ def read_sheets() -> tuple[list[dict], list[dict], list[dict]]:
     header = (batch([HEADER_RANGE])[0] or [[]])[0]
     photos_range = photos_column_range(header)
     checked_range = named_column_range(header, "last checked")
-    ranges = [PORTAL_RANGE, CRM_RANGE, NOTE_RANGE, WA_ADDR_RANGE, WA_PHOTO_RANGE]
+    ranges = [PORTAL_RANGE, NOTE_RANGE, WA_ADDR_RANGE, WA_PHOTO_RANGE]
     if photos_range:
         ranges.append(photos_range)
     if checked_range:
         ranges.append(checked_range)
     got = batch(ranges)
-    portal_v, crm_v, note_v, wa_addr_v, wa_photo_v = got[:5]
-    extra = got[5:]
+    portal_v, note_v, wa_addr_v, wa_photo_v = got[:4]
+    extra = got[4:]
     photo_v = extra.pop(0) if photos_range else []
     checked_v = extra.pop(0) if checked_range else []
-    portal, crm = _rows(portal_v), _rows(crm_v)
+    portal = _rows(portal_v)
     # Same row order as A:M (all ranges start at row 1); keep only the links from each cell.
     notes = [(row[0] if row else "") for row in note_v[1:]]
     plinks = [(row[0] if row else "") for row in photo_v[1:]]
@@ -221,7 +223,7 @@ def read_sheets() -> tuple[list[dict], list[dict], list[dict]]:
         row["Portal photos"], row["Photo links"] = photos, links
         if seen:
             row["Last checked"] = seen
-    return portal, crm, wa_rows(wa_addr_v, wa_photo_v)
+    return portal, wa_rows(wa_addr_v, wa_photo_v)
 
 
 def col_letter(i: int) -> str:
@@ -1192,6 +1194,39 @@ def drop_sold_cards(text: str, adds: list[dict], closed: dict) -> tuple[str, lis
     return text[:m.start(1)] + "\n".join(kept) + text[m.end(1):], dropped
 
 
+def crm_rows_from_feed(status_feed: dict[str, str] | None, portal_rows: list[dict]) -> list[dict]:
+    """The CRM's closed homes from its status feed, in the row shape plan() reads (Unique ID, Property Status and
+    the address from the portal row with the same home id, for the sold-card street check). Available homes are left
+    out: only a CRM Sold / Pending changes what the portal says. No feed -> no rows (main() then adds nothing)."""
+    if not status_feed:
+        return []
+    where = {}
+    for r in portal_rows:
+        hid = home_id(r.get("Address", ""), r.get("City", ""), r.get("State", ""))
+        if hid and hid not in where:
+            where[hid] = r
+    out = []
+    for hid, st in sorted(status_feed.items()):
+        if st not in ("Pending", "Sold"):
+            continue
+        r = where.get(hid, {})
+        out.append({"Unique ID": hid, "Property Status": st, "Street Address": r.get("Address", ""),
+                    "City": r.get("City", ""), "State": r.get("State", "")})
+    return out
+
+
+def hold_new_homes(p: dict, why: str) -> None:
+    """Fail closed when the CRM's status is unknown: add no home and reopen none this run (a CRM Sold could be
+    among them). Updates and retirements still run. Each held add is listed under "check by hand"."""
+    held = {r["id"] for r in p["add"]}
+    for r in p["add"]:
+        p["hand"].append(f"{r['address']}, {r['city']} ({r['id']}): not added, {why}")
+    for r in p["reopen"]:
+        p["hand"].append(f"{r['address']} ({r['id']}): not reopened, {why}")
+    p["add"], p["reopen"] = [], []
+    p["photos"] = [x for x in p["photos"] if x["id"] not in held]
+
+
 def plan(root: Path, portal_rows: list[dict], crm_rows: list[dict], wa: list[dict] | None = None,
          status_feed: dict[str, str] | None = None) -> dict:
     text = (root / "homes.js").read_text(encoding="utf-8")
@@ -1231,7 +1266,7 @@ def plan(root: Path, portal_rows: list[dict], crm_rows: list[dict], wa: list[dic
             if status.lower() == "available" and crm_status:   # the CRM's Sold / Pending beats the portal's Available
                 why = "pending" if re.search(r"(?i)pending", str(crm_status)) and not re.search(r"(?i)sold|deposit", str(crm_status)) else "sold"
                 out["retire"].append({"id": sid, "why": why, "address": row["Address"]})
-                out["held"].append(f"{sid}  portal Available, CRM_Properties says {crm_status}; taken off the site")
+                out["held"].append(f"{sid}  portal Available, the CRM says {crm_status}; taken off the site")
                 continue
             if status.lower() == "available" and (field(block, "photos") or "[]").strip() == "[]":
                 out["photos"].append(photo_item(sid, row))
@@ -1277,13 +1312,13 @@ def plan(root: Path, portal_rows: list[dict], crm_rows: list[dict], wa: list[dic
             out["hand"].append(f"{row['Address']}, {row['City']} ({row['Portal PROP id']}): no price or monthly payment; skipped")
             continue
         if crm_status:
-            out["held"].append(f"{hid}  portal Available, CRM_Properties says {crm_status}; not added")
+            out["held"].append(f"{hid}  portal Available, the CRM says {crm_status}; not added")
             continue
         if feed_hold:   # the feed closed it on an earlier run; never put it back
             out["held"].append(f"{hid}  portal Available, the CRM status feed says {feed_hold}; not added")
             continue
         if hid in crm_closed:
-            out["relist"].append(f"{hid}  portal Available, CRM_Properties says {crm_closed[hid]}")
+            out["relist"].append(f"{hid}  portal Available, the CRM says {crm_closed[hid]}")
         added = {"id": hid, "pid": row["Portal PROP id"], "address": row["Address"], "city": row["City"],
                  "state": row["State"].strip().upper(), "zip": row["Zip"], "beds": num(row["Beds"]) or 0,
                  "baths": num(row["Baths"]) or 0, "sqft": num(row["Sqft"]), "price": price,
@@ -1578,17 +1613,17 @@ def summary(p: dict) -> str:
         lines += ["", "No Street View imagery (page keeps its fallback): " + ", ".join(sv["none"])]
     sf = p.get("status_feed")
     if sf:
-        lines += ["", "Status feed: not read; using CRM_Properties only" if sf["read"] is None else
+        lines += ["", "Status feed: not read; no new homes added and none reopened" if sf["read"] is None else
                   f"Status feed: {sf['read']} homes read, {sf['closed']} closed on the site"
                   + (" (REFUSED: too many at once)" if sf["refused"] else "")]
     if p.get("reopen"):
         lines += ["", "Back on the market (portal and CRM say Available; site showed Pending):"] + [f"  {x['id']}" for x in p["reopen"]]
     if p.get("relist"):
-        lines += ["", "Relisted (CRM_Properties says Not listed, portal says Available; fix whichever is wrong):"] + [f"  {h}" for h in p["relist"]]
+        lines += ["", "Relisted (the CRM said closed, portal says Available; fix whichever is wrong):"] + [f"  {h}" for h in p["relist"]]
     if p.get("duplicates"):
         lines += ["", "Duplicate backup rows (two live rows disagreed; kept the newer one):"] + [f"  {h}" for h in p["duplicates"]]
     if p.get("held"):
-        lines += ["", "Held by the CRM (CRM Sold / Pending beats the portal's Available; fix the CRM_Properties row if it is wrong):"] + [f"  {h}" for h in p["held"]]
+        lines += ["", "Held by the CRM (CRM Sold / Pending beats the portal's Available; fix the home in the CRM if it is wrong):"] + [f"  {h}" for h in p["held"]]
     if p.get("cards_dropped"):
         lines += ["", "Sold cards taken down: " + "; ".join(p["cards_dropped"])]
     cards = p.get("cards") or {}
@@ -1630,12 +1665,12 @@ def main(argv=None) -> int:
     if ex:
         print("Excluded (data/excluded-homes.json), taken off the site: " + ", ".join(ex))
     if a.portal_json:
-        portal, crm = load_json(a.portal_json), load_json(a.crm_json)
+        portal = load_json(a.portal_json)
         wa = [{"Address": r.get("Address", ""), "City": r.get("City", ""), "State": r.get("State", ""),
                "links": photo_links(r.get("Photos", ""))} for r in load_json(a.wa_json)]
         wa = [r for r in wa if r["links"]]
     else:
-        portal, crm, wa = read_sheets()
+        portal, wa = read_sheets()
     portal = whitelist(portal)
     if len(portal) < MIN_PORTAL_ROWS:
         raise SystemExit(f"Portal Backup returned {len(portal)} rows (< {MIN_PORTAL_ROWS}); refusing to sync.")
@@ -1653,9 +1688,14 @@ def main(argv=None) -> int:
         status = read_status_feed(data=json.loads(Path(a.status_json).read_text(encoding="utf-8")))
     else:
         status = read_status_feed()
+    # The CRM decides Sold / Pending (2026-12-12): its status feed is the only CRM read. CRM_Properties is no longer
+    # read. --crm-json (offline) still feeds plan() directly, for tests and dry runs.
+    crm = load_json(a.crm_json) if a.crm_json else crm_rows_from_feed(status, portal)
     if status is None:
-        print("Status feed: not read; using CRM_Properties only")
+        print("Status feed: not read; no new homes added and none reopened this run")
     p = plan(a.site, portal, crm, wa, status)
+    if status is None and not a.crm_json:
+        hold_new_homes(p, "the CRM status feed could not be read")
     if len(p["retire"]) > MAX_RETIRE and not a.force:
         raise SystemExit(f"{len(p['retire'])} homes would be retired (> {MAX_RETIRE}); refusing without --force.")
     pending = [x for x in p["photos"] if x["links"] or gallery_on_disk(a.site, x["id"])]

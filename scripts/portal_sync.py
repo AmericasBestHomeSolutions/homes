@@ -1206,7 +1206,7 @@ def plan(root: Path, portal_rows: list[dict], crm_rows: list[dict], wa: list[dic
     crm_wins = {k: v for k, v in crm_closed.items() if CRM_WINS.search(str(v))}
     portal, duplicates = index_portal_rows(portal_rows)
     excluded = excluded_homes.load(root, Path(__file__).resolve().parents[1])
-    out = {"add": [], "update": [], "retire": [], "pending": [], "hand": [], "photos": [], "relist": [], "held": [],
+    out = {"add": [], "update": [], "retire": [], "pending": [], "reopen": [], "hand": [], "photos": [], "relist": [], "held": [],
            "duplicates": duplicates,
            "closed_streets": closed_streets(portal_rows, crm_rows),
            "status_feed": {"read": None if status_feed is None else len(status_feed), "closed": 0, "refused": False}}
@@ -1243,6 +1243,12 @@ def plan(root: Path, portal_rows: list[dict], crm_rows: list[dict], wa: list[dic
             elif status.lower() == "not in portal":
                 out["retire"].append({"id": sid, "why": "gone", "address": row["Address"]})
             elif status.lower() == "available":
+                # A home the site shows Pending that the portal AND the CRM now both call Available is back on the
+                # market (a deposit fell through). Nothing ever flipped it back, so the English site kept it Pending
+                # while the Spanish site (rebuilt later) showed it Available. The CRM-hold and status-feed checks
+                # above and below still win: a CRM Sold/Pending never reaches this line.
+                if (field(block, "status") or "").strip().lower() == "pending" and not feed_hold:
+                    out["reopen"].append({"id": sid, "address": row["Address"]})
                 diffs = {}
                 for key, value in (("lockedPrice", price), ("moveIn", down), ("monthlyPayment", monthly),
                                    ("beds", num(row["Beds"])), ("baths", num(row["Baths"])), ("sqft", num(row["Sqft"]))):
@@ -1419,6 +1425,11 @@ def apply(root: Path, p: dict, lang: str, geocoder=geocode) -> None:
                             if f"/{r['id']}.html<" not in sm.read_text(encoding="utf-8"))
             sm.write_text(sm.read_text(encoding="utf-8").replace("</urlset>", lines + "</urlset>", 1), encoding="utf-8")
     text, p["cards_dropped"] = drop_sold_cards(text, p["add"], p.get("closed_streets", {}))
+    for item in p.get("reopen") or []:
+        fresh = blocks(text)
+        m = fresh.get(item["id"])
+        if m:
+            text = text.replace(m.group(0), set_field(m.group(0), "status", "Available"), 1)
     for item in p.get("pending") or []:
         fresh = blocks(text)
         m = fresh.get(item["id"])
@@ -1514,6 +1525,7 @@ def summary(p: dict) -> str:
     sv = p.get("streetview") or {}
     ph = len(p.get("photo_result", {}))
     lines = [f"Portal sync: {n('add')} new, {n('update')} terms changed, {n('retire')} retired"
+             + (f", {n('reopen')} back on the market" if p.get("reopen") else "")
              + (f", photos for {ph}" if ph else ""), ""]
     for r in p["add"]:
         lines.append(f"+ {r['id']}  {r['address']}, {r['city']} {r['state']}  {money(r['price'])} / "
@@ -1542,6 +1554,8 @@ def summary(p: dict) -> str:
         lines += ["", "Status feed: not read; using CRM_Properties only" if sf["read"] is None else
                   f"Status feed: {sf['read']} homes read, {sf['closed']} closed on the site"
                   + (" (REFUSED: too many at once)" if sf["refused"] else "")]
+    if p.get("reopen"):
+        lines += ["", "Back on the market (portal and CRM say Available; site showed Pending):"] + [f"  {x['id']}" for x in p["reopen"]]
     if p.get("relist"):
         lines += ["", "Relisted (CRM_Properties says Not listed, portal says Available; fix whichever is wrong):"] + [f"  {h}" for h in p["relist"]]
     if p.get("duplicates"):
@@ -1618,7 +1632,7 @@ def main(argv=None) -> int:
     if len(p["retire"]) > MAX_RETIRE and not a.force:
         raise SystemExit(f"{len(p['retire'])} homes would be retired (> {MAX_RETIRE}); refusing without --force.")
     pending = [x for x in p["photos"] if x["links"] or gallery_on_disk(a.site, x["id"])]
-    if not a.dry_run and (p["add"] or p["update"] or p["retire"] or pending):
+    if not a.dry_run and (p["add"] or p["update"] or p["retire"] or p["reopen"] or pending):
         apply(a.site, p, a.lang)
     if not a.dry_run:
         p["streetview"] = streetview_into(a.site)

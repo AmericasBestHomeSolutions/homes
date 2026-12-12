@@ -1183,13 +1183,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/stlouis-mo-5333-jennings.jpg": {
-      "fp": "191693:198bc0d7b97184af50749510aa896ff06ef2790e",
-      "h": 640,
-      "out": "images/cards/stlouis-mo-5333-jennings-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/stlouis-mo-5338-claxton.jpg": {
       "fp": "331288:21ca9bdd57d46d8b32c26362ba3c76bee93633ae",
       "h": 640,
@@ -1474,6 +1467,13 @@
       "fp": "90473:297787608e4c670c4994c58cc0f1189d7701fcd9",
       "h": 480,
       "out": "images/cards/detroit-mi-4510-fairview-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/eaststlouis-il-1311-51st.jpg": {
+      "fp": "98744:164ec9037987dc5c00b80513e9c2976923d8ad97",
+      "h": 480,
+      "out": "images/cards/eaststlouis-il-1311-51st-480.webp",
       "w": 480,
       "w320": 320
     },

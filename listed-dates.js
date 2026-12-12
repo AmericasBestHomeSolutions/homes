@@ -116,5 +116,6 @@ const LISTED_ON = {
   "hartford-il-503-market": "2026-12-11",
   "highlandpark-mi-19172-andover": "2026-12-11",
   "peoria-il-2012-marquett": "2026-12-11",
-  "stlouis-mo-6019-emma": "2026-12-11"
+  "stlouis-mo-6019-emma": "2026-12-11",
+  "eaststlouis-il-1311-51st": "2026-12-12"
 };

@@ -58,6 +58,7 @@ const BOOK_HREF = {
   "decatur-il-1428-gulick": "/book/1428-gulick",
   "decatur-il-1435-woodford": "/book/1435-woodford",
   "decatur-il-1439-jasper": "/book/1439-jasper",
+  "decatur-il-1444-clay": "/book/1444-clay",
   "decatur-il-1505-walnut": "/book/1505-walnut",
   "decatur-il-1527-decatur": "/book/1527-decatur",
   "decatur-il-1527-oakland": "/book/1527-oakland",
@@ -175,6 +176,7 @@ const BOOK_HREF = {
   "lewistown-il-714-adams": "/book/714-adams",
   "macomb-il-437-pierce": "/book/437-pierce",
   "macomb-il-526-chandler": "/book/526-chandler",
+  "madison-il-1532-5th": "/book/1532-5th",
   "madison-il-1541-5th": "/book/1541-5th",
   "marion-in-1523-marion": "/book/1523-marion",
   "montgomery-al-298-broadway": "/book/298-broadway",
@@ -200,6 +202,7 @@ const BOOK_HREF = {
   "peoria-il-2807-marquette": "/book/2807-marquette",
   "peoria-il-422-louisa": "/book/422-louisa",
   "peoria-il-800-greenlawn": "/book/800-greenlawn",
+  "rossville-il-304-gilbert": "/book/304-gilbert",
   "saginaw-mi-3229-fulton": "/book/3229-fulton",
   "saginaw-mi-505-yale": "/book/505-yale",
   "saginaw-mi-657-14th": "/book/657-14th",
@@ -259,7 +262,7 @@ const BOOK_HREF = {
   "woodriver-il-46-eckhard": "/book/46-eckhard",
   "zeigler-il-105-baggott": "/book/105-baggott"
 };
-const BOOK_CLOSED = ["decatur-il-1444-clay", "decatur-il-1690-johns", "decatur-il-1926-monroe", "madison-il-1532-5th", "rossville-il-304-gilbert", "stlouis-mo-4627-maffitt", "stlouis-mo-5516-acme", "urbana-il-2002-country"];
+const BOOK_CLOSED = ["decatur-il-1690-johns", "decatur-il-1926-monroe", "stlouis-mo-4627-maffitt", "stlouis-mo-5516-acme", "urbana-il-2002-country"];
 const BOOK_CRM = "https://owner.getownerfinancedhomes.com/book";
 function bookHref(homeId){
   if(BOOK_CLOSED.indexOf(homeId) !== -1) return encodeURIComponent(homeId) + '.html';

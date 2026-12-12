@@ -6,7 +6,8 @@ never stores them. A missing fact renders as "Not yet known".
 
 Seed rows come only from the contractor note on a home, and only when that
 note names the system. Status is "reported", never "verified". Descriptions
-are not read. Same file in the homes and casas repos.
+are not read. A home that leaves the live catalog is dropped from this file.
+Same file in the homes and casas repos.
 """
 from __future__ import annotations
 
@@ -207,6 +208,46 @@ def seed_document(homes: list[dict], updated: str = "2026-11-25") -> dict:
             "fit": {"family_en": None, "family_es": None, "rental_en": None, "rental_es": None},
         }
     return {"version": 1, "updated": updated, "homes": body}
+
+
+_HOME_BLOCK = re.compile(r'\n  \{\n    id: "([^"]+)",[\s\S]*?\n  \},')
+
+
+def live_home_ids(root: Path) -> list[str]:
+    """Ids in the live HOMES array. Sold cards are not included."""
+    js = Path(root) / "homes.js"
+    if not js.is_file():
+        return []
+    text = js.read_text(encoding="utf-8").split("const SOLD_CARDS")[0]
+    return _HOME_BLOCK.findall(text)
+
+
+def prune_unlisted(root: Path) -> list[str]:
+    """Drop facts for homes that are no longer in the live catalog.
+
+    Returns the removed ids. An empty or unreadable catalog is left alone so a
+    bad read cannot wipe the file. The file is rewritten only when an id is
+    removed, in the same JSON shape seed_document writes.
+    """
+    root = Path(root)
+    ids = live_home_ids(root)
+    if not ids:
+        return []
+    path = root / PATH
+    if not path.is_file():
+        return []
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    homes = doc.get("homes")
+    if not isinstance(homes, dict):
+        return []
+    live = set(ids)
+    removed = sorted(hid for hid in homes if hid not in live)
+    if not removed:
+        return []
+    for hid in removed:
+        del homes[hid]
+    path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return removed
 
 
 def _esc(value) -> str:

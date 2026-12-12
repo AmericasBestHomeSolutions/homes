@@ -14,6 +14,7 @@ and on its own each morning after the 7 AM portal backup. For one site checkout 
   and monthly payment are left as they are.
 * retires a home the portal marks Sold (sold card + redirect, via
   scripts/sold_policy.py) or Not in portal (redirect, no sold card).
+  A retired home's row in data/home-facts.json is dropped in the same pass.
 
 When several Portal Backup rows share one home, the row that is still live wins:
 Available or Pending beats a leftover Not in portal or blank status. Two live rows
@@ -1462,6 +1463,8 @@ def apply(root: Path, p: dict, lang: str, geocoder=geocode) -> None:
     text = re.sub(r"\((\d+) live,", f"({count} live,", text, count=1)
     text = re.sub(r"\((\d+), generadas", f"({count}, generadas", text, count=1)
     js.write_text(text, encoding="utf-8")
+    import listing_facts
+    p["facts_dropped"] = listing_facts.prune_unlisted(root)
     import seo_pages
     seo_pages.rebuild(root, lang)
 
@@ -1520,6 +1523,8 @@ def summary(p: dict) -> str:
                                                   + (["buyer note updated"] if u.get("copy") else [])))
     for r in p["retire"]:
         lines.append(f"- {r['id']}  {r['why']}")
+    if p.get("facts_dropped"):
+        lines.append("Home facts dropped (no longer listed): " + ", ".join(p["facts_dropped"]))
     for hid, n in p.get("photo_result", {}).items():
         lines.append(f"* {hid}  {n} photos")
     if p.get("photo_failed"):

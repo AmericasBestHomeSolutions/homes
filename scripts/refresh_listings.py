@@ -27,6 +27,9 @@ homes.js. This script does three things that pass must keep doing:
    images/cards/<id>.webp (scripts/card_photos.py). Unchanged photos are not
    re-encoded. The homepage reads those fields instead of probing covers.
 
+A home that is no longer in the live catalog is also dropped from
+data/home-facts.json, so a retirement does not leave a condition row behind.
+
 Run from the repo root:  python3 scripts/refresh_listings.py
 """
 from __future__ import annotations
@@ -275,6 +278,10 @@ def main() -> None:
     gone = excluded_homes.apply(ROOT, "en")
     if gone:
         print("excluded (data/excluded-homes.json): " + ", ".join(gone))
+    import listing_facts
+    dropped = listing_facts.prune_unlisted(ROOT)
+    if dropped:
+        print("home facts dropped (no longer listed): " + ", ".join(dropped))
     fields, phrases = rewrite_homes_copy()
     ids = home_ids()
     stamp_dates(ids)

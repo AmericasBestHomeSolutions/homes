@@ -139,23 +139,6 @@
         "rental_es": null
       }
     },
-    "stlouis-mo-6580-saint": {
-      "condition": {
-        "electrical": {
-          "status": "reported",
-          "en": "Electric meter removed and power is off; Electrical service must be updated before power can be restored",
-          "es": "Quitaron el medidor eléctrico y no hay luz; Hay que actualizar el servicio eléctrico antes de restablecer la luz",
-          "source": "listing note",
-          "as_of": "2026-11-25"
-        }
-      },
-      "fit": {
-        "family_en": null,
-        "family_es": null,
-        "rental_en": null,
-        "rental_es": null
-      }
-    },
     "peoria-il-1205-sheridan": {
       "condition": {
         "foundation": {

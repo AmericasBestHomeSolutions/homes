@@ -245,13 +245,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/decatur-il-1373-university.jpg": {
-      "fp": "305034:7e800aab4f89efdf02a3147644c3f02f9f35ee59",
-      "h": 480,
-      "out": "images/cards/decatur-il-1373-university-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/decatur-il-1421-sedgwick.jpg": {
       "fp": "194887:04c9cf290c3f964defa2a9fe2217bc6e95ac1dd8",
       "h": 640,
@@ -298,13 +291,6 @@
       "fp": "187121:5977fd9cfbc46448a4aaff498793d4149f4cb290",
       "h": 637,
       "out": "images/cards/decatur-il-1527-decatur-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/decatur-il-1527-oakland.jpg": {
-      "fp": "187675:097bc4ff156d371a12591254b30a43f6dd7f2785",
-      "h": 637,
-      "out": "images/cards/decatur-il-1527-oakland-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -382,13 +368,6 @@
       "fp": "274248:08ae997b1ad2d457d27e6ae20ce75e31da4dbebb",
       "h": 360,
       "out": "images/cards/decatur-il-1825-church-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/decatur-il-1828-main.jpg": {
-      "fp": "325759:9c6664d3d50eca7f212817074267bf4365d8dd8f",
-      "h": 640,
-      "out": "images/cards/decatur-il-1828-main-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -693,13 +672,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/eaststlouis-il-5538-avon.jpg": {
-      "fp": "388247:ce64b2624b8093cf25361767e03ca46bd30e138f",
-      "h": 640,
-      "out": "images/cards/eaststlouis-il-5538-avon-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/eaststlouis-il-556-wimmer.jpg": {
       "fp": "263508:1e027ecd54b9e06f80922d74b2d8b1dd6ffcfd8f",
       "h": 640,
@@ -924,13 +896,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/peoria-il-1714-livingston.jpg": {
-      "fp": "304654:58ed4a703ebfa003c6868fff90b364947a4aa8fc",
-      "h": 522,
-      "out": "images/cards/peoria-il-1714-livingston-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/peoria-il-1811-millman.jpg": {
       "fp": "215423:dec7a3c84b15ecb084b25924687a492ca5c39d7f",
       "h": 640,
@@ -1054,13 +1019,6 @@
       "fp": "302766:63e69083ba7f4d42546239eb39375b6fd68d04d7",
       "h": 640,
       "out": "images/cards/stlouis-mo-212-cameron-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/stlouis-mo-2125-68th.jpg": {
-      "fp": "165216:ded87fce932e603a15176e77da6614704425bb41",
-      "h": 640,
-      "out": "images/cards/stlouis-mo-2125-68th-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1316,6 +1274,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/sv/decatur-il-1253-olive.jpg": {
+      "fp": "110546:0e52bbe6ab91588e3debe8bc4257e2cda1a9e2ae",
+      "h": 480,
+      "out": "images/cards/decatur-il-1253-olive-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/sv/decatur-il-1314-maple.jpg": {
       "fp": "113369:c928a52fe38170b35da2413c7e4c8f169321e5e3",
       "h": 480,
@@ -1407,6 +1372,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/sv/decatur-il-711-miller.jpg": {
+      "fp": "133169:c9f2993f3cd47bf2e7f22e9e41a8acae819035e2",
+      "h": 480,
+      "out": "images/cards/decatur-il-711-miller-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/sv/decatur-il-810-franklin.jpg": {
       "fp": "91062:64ca919368b89b0b4b80e8a206796d444d7e799e",
       "h": 480,
@@ -1418,6 +1390,13 @@
       "fp": "105488:7736ccca6210ab6a0f0bb32080763cf8a4cd37fc",
       "h": 480,
       "out": "images/cards/decatur-il-945-packard-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/detroit-mi-19171-hanna.jpg": {
+      "fp": "90804:41bd3a368eabbc95fc6188b883e5ed4f788c9c5c",
+      "h": 480,
+      "out": "images/cards/detroit-mi-19171-hanna-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1491,13 +1470,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/sv/ferguson-mo-342-dade.jpg": {
-      "fp": "93241:66a9192b0f43a209fadb36b3211364ca4ca1db1a",
-      "h": 480,
-      "out": "images/cards/ferguson-mo-342-dade-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/sv/flint-mi-1545-oklahoma.jpg": {
       "fp": "111347:56393a2dc46d31810a3b49061ef9b34be993e024",
       "h": 480,
@@ -1519,6 +1491,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/sv/flint-mi-2014-dayton.jpg": {
+      "fp": "110463:220bc500b4820bbc23a84b046f9da0c1b22e61cc",
+      "h": 480,
+      "out": "images/cards/flint-mi-2014-dayton-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/sv/flint-mi-3609-sterling.jpg": {
       "fp": "97321:4b2841b19dedbf3017064d3e0e4c30b7a4eb3b0e",
       "h": 480,
@@ -1537,13 +1516,6 @@
       "fp": "108810:84ddaa9fc40f39c8a3bcd5e2a7dfdaa27321a0b3",
       "h": 480,
       "out": "images/cards/galesburg-il-235-whitesboro-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/sv/granitecity-il-2444-hodges.jpg": {
-      "fp": "92772:dbbb2db1efe27b461917e491dfc8d2c9ac5a249f",
-      "h": 480,
-      "out": "images/cards/granitecity-il-2444-hodges-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1628,6 +1600,13 @@
       "fp": "112248:75368ab210d75c3e94ec038d235322b32d1667d4",
       "h": 480,
       "out": "images/cards/peoria-il-2511-madison-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/peoria-il-404-republic.jpg": {
+      "fp": "128268:f9eb4ec209edee5e8358c773ac114ffb15c5bc9a",
+      "h": 480,
+      "out": "images/cards/peoria-il-404-republic-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1775,13 +1754,6 @@
       "fp": "127840:d59d769cc645deb5a0707f90b4455b6a0268addd",
       "h": 480,
       "out": "images/cards/zeigler-il-105-baggott-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/urbana-il-2002-country.jpg": {
-      "fp": "259204:697152d39b44473532a4d80fec8b6ea5418b34c5",
-      "h": 320,
-      "out": "images/cards/urbana-il-2002-country-480.webp",
       "w": 480,
       "w320": 320
     },

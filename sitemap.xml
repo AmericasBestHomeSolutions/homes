@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://getownerfinancedhomes.com/decatur-il.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/decatur-il.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/decatur-il.html"/>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://getownerfinancedhomes.com/eaststlouis-il.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/eaststlouis-il.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/eaststlouis-il.html"/>
@@ -82,11 +82,19 @@
   </url>
   <url>
     <loc>https://getownerfinancedhomes.com/peoria-il.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/peoria-il.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/peoria-il.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/peoria-il.html"/>
+  </url>
+  <url>
+    <loc>https://getownerfinancedhomes.com/flint-mi.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/flint-mi.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/flint-mi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/flint-mi.html"/>
   </url>
   <url>
     <loc>https://getownerfinancedhomes.com/cahokia-il.html</loc>
@@ -97,12 +105,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/cahokia-il.html"/>
   </url>
   <url>
-    <loc>https://getownerfinancedhomes.com/flint-mi.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://getownerfinancedhomes.com/detroit-mi.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/flint-mi.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/flint-mi.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/flint-mi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/detroit-mi.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/detroit-mi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/detroit-mi.html"/>
   </url>
   <url>
     <loc>https://getownerfinancedhomes.com/jackson-ms.html</loc>
@@ -127,22 +135,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/augusta-ga.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/augusta-ga.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/augusta-ga.html"/>
-  </url>
-  <url>
-    <loc>https://getownerfinancedhomes.com/detroit-mi.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/detroit-mi.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/detroit-mi.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/detroit-mi.html"/>
-  </url>
-  <url>
-    <loc>https://getownerfinancedhomes.com/granitecity-il.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/granitecity-il.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/granitecity-il.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/granitecity-il.html"/>
   </url>
   <url>
     <loc>https://getownerfinancedhomes.com/springfield-il.html</loc>
@@ -193,6 +185,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/galesburg-il.html"/>
   </url>
   <url>
+    <loc>https://getownerfinancedhomes.com/granitecity-il.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/granitecity-il.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/granitecity-il.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/granitecity-il.html"/>
+  </url>
+  <url>
     <loc>https://getownerfinancedhomes.com/johnstown-pa.html</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.7</priority>
@@ -226,7 +226,7 @@
   </url>
   <url>
     <loc>https://getownerfinancedhomes.com/nokomis-il.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/nokomis-il.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/nokomis-il.html"/>
@@ -282,7 +282,7 @@
   </url>
   <url>
     <loc>https://getownerfinancedhomes.com/centreville-il.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/centreville-il.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/centreville-il.html"/>
@@ -329,14 +329,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/evansville-in.html"/>
   </url>
   <url>
-    <loc>https://getownerfinancedhomes.com/ferguson-mo.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/ferguson-mo.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/ferguson-mo.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/ferguson-mo.html"/>
-  </url>
-  <url>
     <loc>https://getownerfinancedhomes.com/hartford-il.html</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.7</priority>
@@ -370,7 +362,7 @@
   </url>
   <url>
     <loc>https://getownerfinancedhomes.com/jacksonville-ar.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/jacksonville-ar.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/jacksonville-ar.html"/>
@@ -433,14 +425,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/toledo-oh.html"/>
   </url>
   <url>
-    <loc>https://getownerfinancedhomes.com/urbana-il.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/urbana-il.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/urbana-il.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/urbana-il.html"/>
-  </url>
-  <url>
     <loc>https://getownerfinancedhomes.com/washingtonpark-il.html</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.7</priority>
@@ -466,7 +450,7 @@
   </url>
   <url>
     <loc>https://getownerfinancedhomes.com/zeigler-il.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/zeigler-il.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/zeigler-il.html"/>
@@ -623,14 +607,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/decatur-il-1646-wood.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/decatur-il-1646-wood.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/decatur-il-1646-wood.html"/>
-  </url>
-  <url>
-    <loc>https://getownerfinancedhomes.com/eaststlouis-il-5538-avon.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/eaststlouis-il-5538-avon.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/eaststlouis-il-5538-avon.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/eaststlouis-il-5538-avon.html"/>
   </url>
   <url>
     <loc>https://getownerfinancedhomes.com/decatur-il-347-stone.html</loc>
@@ -1161,14 +1137,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/cahokiaheights-il-30-delores.html"/>
   </url>
   <url>
-    <loc>https://getownerfinancedhomes.com/stlouis-mo-2125-68th.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/stlouis-mo-2125-68th.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/stlouis-mo-2125-68th.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/stlouis-mo-2125-68th.html"/>
-  </url>
-  <url>
     <loc>https://getownerfinancedhomes.com/decatur-il-1143-william.html</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.6</priority>
@@ -1271,14 +1239,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/eaststlouis-il-351-26th.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/eaststlouis-il-351-26th.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/eaststlouis-il-351-26th.html"/>
-  </url>
-  <url>
-    <loc>https://getownerfinancedhomes.com/decatur-il-1828-main.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/decatur-il-1828-main.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/decatur-il-1828-main.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/decatur-il-1828-main.html"/>
   </url>
   <url>
     <loc>https://getownerfinancedhomes.com/eaststlouis-il-6000-old.html</loc>
@@ -1705,14 +1665,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/decatur-il-1578-union.html"/>
   </url>
   <url>
-    <loc>https://getownerfinancedhomes.com/decatur-il-1373-university.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/decatur-il-1373-university.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/decatur-il-1373-university.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/decatur-il-1373-university.html"/>
-  </url>
-  <url>
     <loc>https://getownerfinancedhomes.com/saginaw-mi-505-yale.html</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.6</priority>
@@ -1953,14 +1905,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/decatur-il-305-maffit.html"/>
   </url>
   <url>
-    <loc>https://getownerfinancedhomes.com/decatur-il-1527-oakland.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/decatur-il-1527-oakland.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/decatur-il-1527-oakland.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/decatur-il-1527-oakland.html"/>
-  </url>
-  <url>
     <loc>https://getownerfinancedhomes.com/cahokia-il-69-saint.html</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.6</priority>
@@ -1999,14 +1943,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/decatur-il-1167-leafland.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/decatur-il-1167-leafland.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/decatur-il-1167-leafland.html"/>
-  </url>
-  <url>
-    <loc>https://getownerfinancedhomes.com/ferguson-mo-342-dade.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/ferguson-mo-342-dade.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/ferguson-mo-342-dade.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/ferguson-mo-342-dade.html"/>
   </url>
   <url>
     <loc>https://getownerfinancedhomes.com/eaststlouis-il-4416-state.html</loc>
@@ -2161,22 +2097,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/decatur-il-2618-garfield.html"/>
   </url>
   <url>
-    <loc>https://getownerfinancedhomes.com/peoria-il-1714-livingston.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/peoria-il-1714-livingston.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/peoria-il-1714-livingston.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/peoria-il-1714-livingston.html"/>
-  </url>
-  <url>
-    <loc>https://getownerfinancedhomes.com/granitecity-il-2444-hodges.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/granitecity-il-2444-hodges.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/granitecity-il-2444-hodges.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/granitecity-il-2444-hodges.html"/>
-  </url>
-  <url>
     <loc>https://getownerfinancedhomes.com/flint-mi-1733-polly.html</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.6</priority>
@@ -2327,14 +2247,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/stlouis-mo-4627-maffitt.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/stlouis-mo-4627-maffitt.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/stlouis-mo-4627-maffitt.html"/>
-  </url>
-  <url>
-    <loc>https://getownerfinancedhomes.com/urbana-il-2002-country.html</loc>
-    <lastmod>2026-12-16</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/urbana-il-2002-country.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/urbana-il-2002-country.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/urbana-il-2002-country.html"/>
   </url>
   <url>
     <loc>https://getownerfinancedhomes.com/decatur-il-1760-edward.html</loc>
@@ -2543,5 +2455,45 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/springfield-il-1028-15th.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/springfield-il-1028-15th.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/springfield-il-1028-15th.html"/>
+  </url>
+  <url>
+    <loc>https://getownerfinancedhomes.com/decatur-il-1253-olive.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/decatur-il-1253-olive.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/decatur-il-1253-olive.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/decatur-il-1253-olive.html"/>
+  </url>
+  <url>
+    <loc>https://getownerfinancedhomes.com/decatur-il-711-miller.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/decatur-il-711-miller.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/decatur-il-711-miller.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/decatur-il-711-miller.html"/>
+  </url>
+  <url>
+    <loc>https://getownerfinancedhomes.com/detroit-mi-19171-hanna.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/detroit-mi-19171-hanna.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/detroit-mi-19171-hanna.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/detroit-mi-19171-hanna.html"/>
+  </url>
+  <url>
+    <loc>https://getownerfinancedhomes.com/flint-mi-2014-dayton.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/flint-mi-2014-dayton.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/flint-mi-2014-dayton.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/flint-mi-2014-dayton.html"/>
+  </url>
+  <url>
+    <loc>https://getownerfinancedhomes.com/peoria-il-404-republic.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getownerfinancedhomes.com/peoria-il-404-republic.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://casasconfinanciamiento.com/peoria-il-404-republic.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getownerfinancedhomes.com/peoria-il-404-republic.html"/>
   </url>
 </urlset>

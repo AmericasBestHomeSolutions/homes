@@ -205,7 +205,6 @@ const BOOK_HREF = {
   "springfield-il-1921-edwards": "/book/1921-edwards",
   "springfield-il-2949-foxbridge": "/book/2949-foxbridge",
   "stlouis-mo-10135-baron": "/book/10135-baron",
-  "stlouis-mo-127-elkan": "/book/127-elkan",
   "stlouis-mo-1332-woodruff": "/book/1332-woodruff",
   "stlouis-mo-1801-engelholm": "/book/1801-engelholm",
   "stlouis-mo-1924-belt": "/book/1924-belt",

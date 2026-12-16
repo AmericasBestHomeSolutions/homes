@@ -13,7 +13,7 @@ const CONTACT = {
   makeWebhook: "https://hook.us2.make.com/h9jsckkipxxm4ngezfzldtflx4y2efo9",
 };
 
-/* --- the homes (260 live, rebuilt from master published 2026-12-06) --- */
+/* --- the homes (259 live, rebuilt from master published 2026-12-06) --- */
 const HOMES = [
   {
     id: "eaststlouis-il-2008-61st",
@@ -3675,34 +3675,6 @@ const HOMES = [
     hasPhoto: true,
     photoCount: 31,
     cardPhoto: "images/cards/decatur-il-941-waggoner-480.webp",
-    cardWidth: 480,
-    cardHeight: 640,
-    cardW320: 320,
-  },
-  {
-    id: "stlouis-mo-127-elkan",
-    address:     "127 Elkan Ave",
-    copy:        "$625 a month. $1,500 to move in. A two-bedroom home in St. Louis where the name on the paperwork is yours, not a landlord's. Inside are 810 square feet with two bedrooms and one bath. Your monthly payment is written right into the agreement, so instead of bracing every year to find out how much the rent went up, you'll know exactly what's due each month, and every payment moves you closer to owning the place. The purchase price is $53,000, fixed the day you sign. This is owner financing, so there's no bank, no mortgage application, and no waiting on an underwriter to decide your future. The home is sold as-is, so come walk through it in person and size it up with your own eyes. A payment like this won't wait forever, so book a Tour now and get yourself on the showing schedule.",
-    city:  "St. Louis",
-    state: "MO",
-    beds:  2,
-    baths: 1,
-    sqft:  "810",
-    lat:   38.733695,
-    lng:   -90.299287,
-    geo:   "exact",
-    status: "Available",
-
-    monthlyPayment: 625,
-    moveIn:         1500,
-    lockedPrice:    53000,
-    termText:       "30-year owner financing (contract for deed)",
-
-    heroPhoto: "",
-    photos:    ["images/stlouis-mo-127-elkan-1.jpg", "images/stlouis-mo-127-elkan-2.jpg", "images/stlouis-mo-127-elkan-3.jpg", "images/stlouis-mo-127-elkan-4.jpg", "images/stlouis-mo-127-elkan-5.jpg", "images/stlouis-mo-127-elkan-6.jpg", "images/stlouis-mo-127-elkan-7.jpg", "images/stlouis-mo-127-elkan-8.jpg", "images/stlouis-mo-127-elkan-9.jpg", "images/stlouis-mo-127-elkan-10.jpg", "images/stlouis-mo-127-elkan-11.jpg", "images/stlouis-mo-127-elkan-12.jpg", "images/stlouis-mo-127-elkan-13.jpg", "images/stlouis-mo-127-elkan-14.jpg", "images/stlouis-mo-127-elkan-15.jpg", "images/stlouis-mo-127-elkan-16.jpg", "images/stlouis-mo-127-elkan-17.jpg", "images/stlouis-mo-127-elkan-18.jpg", "images/stlouis-mo-127-elkan-19.jpg", "images/stlouis-mo-127-elkan-20.jpg", "images/stlouis-mo-127-elkan-21.jpg", "images/stlouis-mo-127-elkan-22.jpg", "images/stlouis-mo-127-elkan-23.jpg", "images/stlouis-mo-127-elkan-24.jpg", "images/stlouis-mo-127-elkan-25.jpg", "images/stlouis-mo-127-elkan-26.jpg", "images/stlouis-mo-127-elkan-27.jpg", "images/stlouis-mo-127-elkan-28.jpg", "images/stlouis-mo-127-elkan-29.jpg", "images/stlouis-mo-127-elkan-30.jpg"],
-    hasPhoto: true,
-    photoCount: 31,
-    cardPhoto: "images/cards/stlouis-mo-127-elkan-480.webp",
     cardWidth: 480,
     cardHeight: 640,
     cardW320: 320,
@@ -7696,6 +7668,7 @@ const SOLD_CARDS = [
   {"street": "Bermuda Dr", "city": "St. Louis", "state": "MO", "photo": "images/sold/bxunwsarrujdcphu.jpg"},
   {"street": "Blanding Drive", "city": "St. Louis", "state": "MO", "photo": "images/sold/xxqfkuxjxcgpfkvf.jpg"},
   {"street": "Clairmont Drive", "city": "St. Louis", "state": "MO", "soldOn": "2026-11-03", "photo": "images/sold/egeexvzbvgvmwdrj.jpg"},
+  {"street": "Elkan Ave", "city": "St. Louis", "state": "MO", "soldOn": "2026-12-16", "photo": "images/sold/muzsjhrkhcymytwx.jpg"},
   {"street": "Fremont St", "city": "St. Louis", "state": "MO", "soldOn": "2026-11-03", "photo": "images/sold/avnkufzdqnkssnrq.jpg"},
   {"street": "Garth Ave", "city": "St. Louis", "state": "MO", "soldOn": "2026-11-19", "photo": "images/sold/zuwukanhwauwuhmx.jpg"},
   {"street": "Goodfellow Blvd", "city": "St. Louis", "state": "MO", "soldOn": "2026-11-25", "photo": "images/sold/tyaufhvdeegepwvq.jpg"},

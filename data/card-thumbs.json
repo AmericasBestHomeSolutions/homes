@@ -105,13 +105,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/carbondale-il-501-carico.jpg": {
-      "fp": "399079:9a546852b9b467ba6bba7891e9419ecf8005c1e3",
-      "h": 640,
-      "out": "images/cards/carbondale-il-501-carico-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/carbondale-il-521-davis.jpg": {
       "fp": "242331:09bd45135c657aab6fad0100db7de1342579f3db",
       "h": 399,
@@ -322,13 +315,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/decatur-il-1690-johns.jpg": {
-      "fp": "261984:19a6f02414b8358cbf75f663d0f539ca5048fd60",
-      "h": 640,
-      "out": "images/cards/decatur-il-1690-johns-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/decatur-il-1746-woodford.jpg": {
       "fp": "236174:f0d557ec9d0fbc4bd5cf1392293128bcd3eab78f",
       "h": 640,
@@ -354,13 +340,6 @@
       "fp": "407798:21642b853b987e1b16130cff70e9d28248934289",
       "h": 640,
       "out": "images/cards/decatur-il-1771-union-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/decatur-il-1811-morgan.jpg": {
-      "fp": "281648:581dc5e11bdeaae6dc56ce019da89c90d372e62a",
-      "h": 640,
-      "out": "images/cards/decatur-il-1811-morgan-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -396,6 +375,13 @@
       "fp": "282774:2a8c7f8625629b52964b05b4668a7f0d62b61d07",
       "h": 640,
       "out": "images/cards/decatur-il-1963-31st-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/decatur-il-1975-st.jpg": {
+      "fp": "231782:f2ef1e4ac1ef35207f96618db6f2e62a51ea1295",
+      "h": 600,
+      "out": "images/cards/decatur-il-1975-st-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -931,13 +917,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/peoria-il-2049-gale.jpg": {
-      "fp": "241382:fb22923979ee24e135c5848efa5c470d92b0f79a",
-      "h": 360,
-      "out": "images/cards/peoria-il-2049-gale-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/peoria-il-2309-malone-1.jpg": {
       "fp": "81332:3bb6c2d593c529e3a2c04320d054107e2cdb49d7",
       "h": 640,
@@ -963,6 +942,13 @@
       "fp": "121434:0c9af0516b98e377fa5bd4d1c204dc405f2612ff",
       "h": 360,
       "out": "images/cards/rossville-il-304-gilbert-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/saginaw-mi-2128-fordney.jpg": {
+      "fp": "181103:9a583f37d09ec3108fb6a28bf10d5c8c6d266037",
+      "h": 270,
+      "out": "images/cards/saginaw-mi-2128-fordney-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1225,6 +1211,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/sv/canton-il-908-a.jpg": {
+      "fp": "119092:94115b8c1860c7c2d55691c4e7fb7333a390158b",
+      "h": 480,
+      "out": "images/cards/canton-il-908-a-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/sv/danville-il-1217-franklin.jpg": {
       "fp": "122448:1609646fa82bff0ea9a3c79d9d0d65f6fb6335b4",
       "h": 480,
@@ -1358,6 +1351,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/sv/decatur-il-547-garfield.jpg": {
+      "fp": "67606:76c206755ce2d07f4698e153ea28f35fdd0e5287",
+      "h": 480,
+      "out": "images/cards/decatur-il-547-garfield-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/sv/decatur-il-602-decatur.jpg": {
       "fp": "89412:f5f063159ea015640161227c8ff62eefc0bfd2c0",
       "h": 480,
@@ -1376,6 +1376,13 @@
       "fp": "133169:c9f2993f3cd47bf2e7f22e9e41a8acae819035e2",
       "h": 480,
       "out": "images/cards/decatur-il-711-miller-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/decatur-il-766-cantrell.jpg": {
+      "fp": "100211:cc720704da54969eb65e7a9b44b22cdf1e9dd211",
+      "h": 480,
+      "out": "images/cards/decatur-il-766-cantrell-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1449,13 +1456,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/sv/eaststlouis-il-4918-piggott.jpg": {
-      "fp": "74135:0ad2b777c58c68a1d61ec3344ac8d9f67f96b6c5",
-      "h": 480,
-      "out": "images/cards/eaststlouis-il-4918-piggott-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/sv/eaststlouis-il-5400-church.jpg": {
       "fp": "131781:956955e80ac8850c9baa87779a97b9c4aee9ea99",
       "h": 480,
@@ -1509,6 +1509,20 @@
       "fp": "112365:5d0a3915e03a92b3a008de632a403ef19fa3ddef",
       "h": 480,
       "out": "images/cards/flint-mi-4306-berger-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/flint-mi-738-york.jpg": {
+      "fp": "109429:12d1d54bf1f902822cb116e7b2d4518e467a11b9",
+      "h": 480,
+      "out": "images/cards/flint-mi-738-york-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/flint-mi-745-freeman.jpg": {
+      "fp": "104877:1057f591115ab8a37484f8569bd7d7b50c7a4167",
+      "h": 480,
+      "out": "images/cards/flint-mi-745-freeman-480.webp",
       "w": 480,
       "w320": 320
     },

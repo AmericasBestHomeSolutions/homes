@@ -18,7 +18,6 @@ const LISTED_ON = {
   "hillsdale-mo-2123-rosebud": "2026-11-08",
   "peoria-il-1815-butler": "2026-11-08",
   "macomb-il-526-chandler": "2026-11-08",
-  "decatur-il-1690-johns": "2026-11-11",
   "belleville-il-304-revere": "2026-11-11",
   "decatur-il-1553-hickory": "2026-11-11",
   "decatur-il-1665-union": "2026-11-11",
@@ -72,7 +71,6 @@ const LISTED_ON = {
   "zeigler-il-105-baggott": "2026-12-07",
   "galesburg-il-235-whitesboro": "2026-12-07",
   "eaststlouis-il-59-jarvis": "2026-12-07",
-  "eaststlouis-il-4918-piggott": "2026-12-07",
   "danville-il-1217-franklin": "2026-12-07",
   "stlouis-mo-924-elias": "2026-12-07",
   "johnstown-pa-327-cooper": "2026-12-07",
@@ -92,7 +90,6 @@ const LISTED_ON = {
   "mountvernon-il-718-harrison": "2026-12-07",
   "decatur-il-1505-walnut": "2026-12-08",
   "decatur-il-1755-monroe": "2026-12-08",
-  "decatur-il-1811-morgan": "2026-12-08",
   "stlouis-mo-8401-broadway": "2026-12-08",
   "witt-il-529-2nd": "2026-12-08",
   "decatur-il-1061-decatur": "2026-12-09",
@@ -114,5 +111,12 @@ const LISTED_ON = {
   "decatur-il-711-miller": "2026-12-16",
   "detroit-mi-19171-hanna": "2026-12-16",
   "flint-mi-2014-dayton": "2026-12-16",
-  "peoria-il-404-republic": "2026-12-16"
+  "peoria-il-404-republic": "2026-12-16",
+  "canton-il-908-a": "2026-12-18",
+  "decatur-il-1975-st": "2026-12-18",
+  "decatur-il-547-garfield": "2026-12-18",
+  "decatur-il-766-cantrell": "2026-12-18",
+  "flint-mi-738-york": "2026-12-18",
+  "flint-mi-745-freeman": "2026-12-18",
+  "saginaw-mi-2128-fordney": "2026-12-18"
 };

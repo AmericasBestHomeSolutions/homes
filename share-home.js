@@ -26,6 +26,13 @@
     var id = homeId();
     return id ? location.origin + "/" + id + ".html" : location.origin + location.pathname;
   }
+  /* A plain count of taps (which home, language, how). Nothing about the visitor. Never allowed to break sharing. */
+  function count(how) {
+    try {
+      var body = JSON.stringify({ home: homeId(), lang: es ? "es" : "en", how: how });
+      navigator.sendBeacon("https://owner.getownerfinancedhomes.com/api/public/share-tap", new Blob([body], { type: "text/plain" }));
+    } catch (e) { /* ignore */ }
+  }
   function copy(text) {
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
     return new Promise(function (ok, no) {
@@ -70,13 +77,13 @@
       var title = meta("og:title") || document.title;
       var say = function (msg) { note.textContent = msg; setTimeout(function () { note.textContent = ""; }, 3500); };
       if (navigator.share) {
-        navigator.share({ title: title, text: T.lead + title, url: url }).catch(function (e) {
+        navigator.share({ title: title, text: T.lead + title, url: url }).then(function () { count("share"); }, function (e) {
           if (e && e.name === "AbortError") return;
-          copy(url).then(function () { say(T.copied); }, function () { say(T.fail); });
+          copy(url).then(function () { say(T.copied); count("copy"); }, function () { say(T.fail); });
         });
         return;
       }
-      copy(url).then(function () { say(T.copied); }, function () { say(T.fail); });
+      copy(url).then(function () { say(T.copied); count("copy"); }, function () { say(T.fail); });
     });
   });
 })();

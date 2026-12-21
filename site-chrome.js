@@ -7,6 +7,9 @@
      the no-results help box, and Spanish review dates written as words (9 de octubre de 2026). */
   (function () {
     function ready(fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else fn(); }
+    if (document.querySelector(".cta-group") && !window.__shareHomeLoaded) {
+      var sh = document.createElement("script"); sh.src = "/share-home.js"; sh.async = true; document.head.appendChild(sh);
+    }
     if (document.getElementById("empty") && !window.__emptyHelpLoaded) {
       window.__emptyHelpLoaded = true;
       var s = document.createElement("script"); s.src = "/empty-help.js"; s.async = true; document.head.appendChild(s);

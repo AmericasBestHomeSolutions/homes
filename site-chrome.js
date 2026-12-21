@@ -10,6 +10,9 @@
     if (document.querySelector(".cta-group") && !window.__shareHomeLoaded) {
       var sh = document.createElement("script"); sh.src = "/share-home.js"; sh.async = true; document.head.appendChild(sh);
     }
+    if ((window.__HOME_ID__ || "") === "lewistown-il-714-adams" && !window.__lewistownVideoTour) {
+      var vt = document.createElement("script"); vt.src = "/lewistown-video-tour.js"; vt.async = true; document.head.appendChild(vt);
+    }
     if (document.getElementById("empty") && !window.__emptyHelpLoaded) {
       window.__emptyHelpLoaded = true;
       var s = document.createElement("script"); s.src = "/empty-help.js"; s.async = true; document.head.appendChild(s);

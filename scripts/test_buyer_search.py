@@ -44,7 +44,11 @@ for (const match of text.matchAll(/\n  \{\n    id: "([^"]+)",[\s\S]*?\n  \},/g))
 }
 const result = ctx.BuyerSearch.groups(homes, { q: "Springfield, IL", downMax: 2500, payMax: 1000 });
 const ids = (rows) => rows.map(h => h.id);
+const city = homes.filter(h => h.city === "Springfield" && h.state === "IL");
+const fits = (h) => Number(h.moveIn) <= 2500 && Number(h.monthlyPayment) <= 1000;
 process.stdout.write(JSON.stringify({
+  inBudget: ids(city.filter(fits)),
+  overBudget: ids(city.filter(h => !fits(h))),
   primary: ids(result.primary),
   over: ids(result.over),
   nearby: result.nearby.map(h => ({ id: h.id, miles: h._miles, address: h.address }))
@@ -52,10 +56,11 @@ process.stdout.write(JSON.stringify({
 """
         out = subprocess.check_output([node, "-e", script], cwd=ROOT, text=True)
         data = json.loads(out)
-        # 1132 E Oak left the catalog on 2026-12-07. No Springfield home is
-        # within $2,500 down and $1,000 a month, so that city group is empty.
-        self.assertEqual(data["primary"], [])
-        self.assertEqual(data["over"], ["springfield-il-2949-foxbridge"])
+        # Which Springfield homes are listed changes with the daily sync, so the two groups come from homes.js.
+        self.assertEqual(sorted(data["primary"]), sorted(data["inBudget"]))
+        self.assertLessEqual(set(data["over"]), set(data["overBudget"]))   # shown only to fill an empty group
+        if not data["primary"]:
+            self.assertTrue(data["over"] or not data["overBudget"])
         nearby_ids = [row["id"] for row in data["nearby"]]
         for hid in (
             "decatur-il-1096-green",

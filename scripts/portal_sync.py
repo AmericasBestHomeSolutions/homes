@@ -1326,7 +1326,7 @@ def plan(root: Path, portal_rows: list[dict], crm_rows: list[dict], wa: list[dic
                                                       if v in ("Pending", "Sold")}
     # the CRM may name a site home's town differently (Cahokia / Cahokia Heights): it still closes that home
     by_area: dict = {}
-    for sid in site:
+    for sid in set(site) - set(status_feed or {}):   # a home the feed lists itself has its own status
         by_area.setdefault(area_key(sid), []).append(sid)
     for key, value in list(crm_wins.items()):
         for sid in by_area.get(area_key(key), []):
@@ -1359,6 +1359,8 @@ def plan(root: Path, portal_rows: list[dict], crm_rows: list[dict], wa: list[dic
             block = site[sid].group(0)
             if status.lower() == "available" and crm_status:   # the CRM's Sold / Pending beats the portal's Available
                 why = "pending" if re.search(r"(?i)pending", str(crm_status)) and not re.search(r"(?i)sold|deposit", str(crm_status)) else "sold"
+                if why == "pending" and (field(block, "photos") or "[]").strip() == "[]":   # listed, so it needs photos
+                    out["photos"].append(photo_item(sid, row))
                 if why == "pending" and (field(block, "status") or "").strip().lower() == "pending":
                     continue
                 out["retire"].append({"id": sid, "why": why, "address": row["Address"]})

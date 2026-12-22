@@ -130,6 +130,14 @@ class ThroughThePlan(unittest.TestCase):
             plan = ps.plan(root, rows, ps.crm_rows_from_feed(feed, rows), [], feed)
             self.assertIn(sid, [r["id"] for r in plan["retire"]], sid)
 
+    def test_a_home_the_feed_lists_itself_keeps_its_own_status(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "homes.js").write_text(HOMES_JS.replace("barling-ar", "cahokia-il").replace('"AR"', '"IL"'), encoding="utf-8")
+            feed = {"cahokia-il-2207-k": "Available", "centreville-il-2207-k": "Sold"}
+            plan = ps.plan(root, [], ps.crm_rows_from_feed(feed, []), [], feed)
+            self.assertEqual(plan["retire"], [])
+
     def test_a_different_town_on_the_list_is_not_listed_twice(self):
         p = site_plan([], [mrow("2207 K St", "PROP-9", city="Fort Smith", state="AR")], {})
         self.assertEqual(p["add"], [])

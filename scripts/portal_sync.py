@@ -392,7 +392,7 @@ def photo_links(note: str) -> list[str]:
         host = urllib.parse.urlparse(url).netloc.lower()
         if ("drive.google.com" in host and "/folders/" in url) or "dropbox.com" in host or host in SHORT_HOSTS \
                 or _is_gphotos(url) or _is_icloud(url) or _is_onedrive(url) or _is_tour(url) or _is_gdoc(url) \
-                or re.search(r"\.(jpe?g|png|webp)(\?|$)", url, re.I):
+                or host.startswith("talodeals-uploads-") or re.search(r"\.(jpe?g|png|webp)(\?|$)", url, re.I):
             if url not in links:
                 links.append(url)
     return links

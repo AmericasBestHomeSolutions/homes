@@ -46,6 +46,10 @@ class Links(unittest.TestCase):
                     "https://www.viewthehomeonline.com/", "https://docs.google.com/spreadsheets/d/abc/edit"):
             self.assertFalse(ps.readable(url), url)
 
+    def test_talo_uploaded_photos(self):
+        url = "https://talodeals-uploads-prod.nyc3.cdn.digitaloceanspaces.com/listing-uploads/abc-123"
+        self.assertEqual(ps.photo_links(url), [url])
+
     def test_new_kinds(self):
         for url in ("https://1drv.ms/f/s!abc", "https://onedrive.live.com/?id=abc",
                     "https://www.viewthehomeonline.com/3131734",

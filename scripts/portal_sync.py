@@ -41,7 +41,10 @@ read or trusted, the run fails closed: it adds no new home and reopens none (upd
 A sold card is taken down when its home is relisted (only when no other closed home shares its
 street and city). It never adds a home with no price or monthly payment; those are listed under "check by hand".
 
-Columns: only Portal Backup A:M (Portal PROP id .. Date listed), its 'Photos link' column (found by
+New homes reach Portal Backup only every few days, so a home that is only in the Mac's daily 'Portal Mirror' list is
+taken from there until Portal Backup has it (see mirror_rows).
+
+Columns: besides Portal Mirror A:T (no code or seller columns), only Portal Backup A:M (Portal PROP id .. Date listed), its 'Photos link' column (found by
 header name; Grok Bot's daily portal backup copies the portal's per-home photos link there), its
 'Last checked' column when that header exists (a date, used only to pick between two live rows),
 the photo links in R, and WhatsApp Intel B:D (address) plus the
@@ -98,6 +101,10 @@ import excluded_homes  # noqa: E402  data/excluded-homes.json: ids never put on 
 SHEET_ID = "1QDLFUiBFDrKdTnhnRUHUr_pErOpNsDhnZD9AA7vRBQs"
 PORTAL_RANGE = "'Portal Backup'!A:M"     # stops before Lockbox code (N)
 HEADER_RANGE = "'Portal Backup'!1:1"     # header names only, to find the 'Photos link' column
+MIRROR_RANGE = "'Portal Mirror'!A:T"   # the Mac's daily list of the portal: no code, seller or phone columns
+MIRROR_ADDED = "data/mirror-homes.json"   # site homes that came from the daily list
+MIRROR_MAX_AGE_DAYS = 3                 # a row last seen longer ago could offer a home that has since sold
+MIRROR_CITY_AREAS = ({"eaststlouis", "cahokia", "cahokiaheights", "centreville", "alorton"},)   # one area, named differently by the CRM and Talo
 PHOTOS_HEADER = "photos link"             # Grok Bot's portal backup writes the portal's photos link here
 NOTE_RANGE = "'Portal Backup'!R:R"       # Listing note: only photo links are taken from it, the text is never published
 WA_ADDR_RANGE = "'WhatsApp Intel'!B:D"    # Address, City, ST
@@ -175,7 +182,7 @@ def _rows(values) -> list[dict]:
             if any(str(c).strip() for c in r)]
 
 
-def read_sheets() -> tuple[list[dict], list[dict]]:
+def read_sheets() -> tuple[list[dict], list[dict], list[dict]]:
     info = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
     if not info:
         raise SystemExit("GOOGLE_SERVICE_ACCOUNT_JSON is not set (GitHub secret). Use --portal-json for offline runs.")
@@ -223,7 +230,72 @@ def read_sheets() -> tuple[list[dict], list[dict]]:
         row["Portal photos"], row["Photo links"] = photos, links
         if seen:
             row["Last checked"] = seen
-    return portal, wa_rows(wa_addr_v, wa_photo_v)
+    try:   # its own request: a renamed or broken list must not stop retirements and price updates
+        mirror_v = batch([MIRROR_RANGE])[0]
+    except Exception as exc:
+        print(f"Portal Mirror: could not be read ({type(exc).__name__}); not used")
+        mirror_v = []
+    return portal, wa_rows(wa_addr_v, wa_photo_v), _rows(mirror_v)
+
+
+def mirror_area(city: str) -> str:
+    slug = city_slug(city)
+    return next((min(group) for group in MIRROR_CITY_AREAS if slug in group), slug)
+
+
+def area_key(hid: str) -> tuple:
+    """A home id ("city-state-number-street") with the city folded into its area."""
+    city, _, rest = hid.partition("-")
+    return mirror_area(city), rest
+
+
+def mirror_added(root: Path) -> set[str]:
+    """Ids of site homes first added from the daily list: the CRM feed may close them even without a row today."""
+    try:
+        return set(json.loads((root / MIRROR_ADDED).read_text(encoding="utf-8")))
+    except (OSError, ValueError, TypeError):
+        return set()
+
+
+def mirror_rows(rows: list[dict], known_rows: list[dict], today: date) -> list[dict]:
+    """Portal Backup-shaped rows for homes only the Mac's daily list ('Portal Mirror') knows.
+
+    Portal Backup now gets new homes only every few days, so the newest ones were missing from the sites. A home with a
+    Portal Backup or direct row (same Portal ID, or same house number, street, city area and state) keeps that row.
+    Sold stays Sold and 'Gone since' is "Not in portal" at any age; any other row counts only when the list saw it in the
+    last MIRROR_MAX_AGE_DAYS."""
+    def place(address, city, state):
+        number, street = address_key(address)
+        return (number, street, mirror_area(city), state.strip().lower()) if number and street else None
+
+    def status_of(r):
+        if r.get("Status", "").strip().lower() == "sold":
+            return "Sold"
+        if r.get("Gone since"):
+            return "Not in portal"
+        try:
+            age = (today - date.fromisoformat(r.get("Last seen", ""))).days
+        except ValueError:
+            return ""
+        return r.get("Status", "") if -1 <= age <= MIRROR_MAX_AGE_DAYS else ""
+
+    ids = {r["Portal PROP id"] for r in known_rows} - {"", "DIRECT"}
+    places = {place(r["Address"], r["City"], r["State"]) for r in known_rows   # a leftover row hides nothing
+              if r["Status"].strip().lower() not in ("", "not in portal")}
+    out = []
+    for r in rows:
+        pid, address, state = r.get("Portal ID", ""), r.get("Street Address", ""), r.get("State", "")
+        status = status_of(r)
+        if not status or not pid or pid in ids or place(address, r.get("City", ""), state) in places | {None}:
+            continue
+        beds, _, baths = r.get("Beds/Baths", "").partition("/")
+        out.append({"Portal PROP id": pid, "Address": address, "City": r.get("City", ""), "State": state,
+                    "Status": status, "Beds": beds.strip(), "Baths": baths.strip(), "Mirror": "1",
+                    "Sqft": r.get("Sq ft", ""), "Price": r.get("Total", ""), "Down payment": r.get("Down", ""),
+                    "Monthly payment": r.get("Monthly", ""), "Date listed": r.get("Listed", "")})
+    if rows and not any(status_of(r) == "Available" for r in rows):
+        print("Portal Mirror: no home seen lately on the daily list; it adds nothing")
+    return out
 
 
 def col_letter(i: int) -> str:
@@ -368,6 +440,8 @@ def whitelist(rows: list[dict]) -> list[dict]:
         cond = condition_of(src)
         if cond:
             r["Condition"] = cond
+        if src.get("Mirror"):
+            r["Mirror"] = "1"
         checked = str(src.get("Last checked") or "").strip()
         if checked:
             r["Last checked"] = checked
@@ -1247,9 +1321,27 @@ def plan(root: Path, portal_rows: list[dict], crm_rows: list[dict], wa: list[dic
            "duplicates": duplicates,
            "closed_streets": closed_streets(portal_rows, crm_rows),
            "status_feed": {"read": None if status_feed is None else len(status_feed), "closed": 0, "refused": False}}
-    portal_sids, pending_sids = set(), set()
+    portal_sids, pending_sids = mirror_added(root) & set(site), set()
+    closed_areas = {area_key(k) for k in crm_wins} | {area_key(k) for k, v in (status_feed or {}).items()
+                                                      if v in ("Pending", "Sold")}
+    # the CRM may name a site home's town differently (Cahokia / Cahokia Heights): it still closes that home
+    by_area: dict = {}
+    for sid in set(site) - set(status_feed or {}):   # a home the feed lists itself has its own status
+        by_area.setdefault(area_key(sid), []).append(sid)
+    for key, value in list(crm_wins.items()):
+        for sid in by_area.get(area_key(key), []):
+            crm_wins.setdefault(sid, value)
+    for key, value in list((status_feed or {}).items()):
+        if value in ("Pending", "Sold"):
+            for sid in by_area.get(area_key(key), []):
+                if status_feed.get(sid) != "Sold":
+                    status_feed = {**status_feed, sid: value}
     for hid, row in portal.items():
         sid = match_site_id(hid, row, site_keys)
+        if row.get("Mirror") and area_key(sid) != area_key(hid):   # same number and street, another town
+            out["hand"].append(f"{row['Address']}, {row['City']} ({hid}): the daily list and the site name different towns "
+                               f"({sid}); left alone")
+            continue
         feed_hold = ""
         if row.get("Portal PROP id") != "DIRECT":
             portal_sids.add(sid)
@@ -1267,8 +1359,13 @@ def plan(root: Path, portal_rows: list[dict], crm_rows: list[dict], wa: list[dic
             block = site[sid].group(0)
             if status.lower() == "available" and crm_status:   # the CRM's Sold / Pending beats the portal's Available
                 why = "pending" if re.search(r"(?i)pending", str(crm_status)) and not re.search(r"(?i)sold|deposit", str(crm_status)) else "sold"
+                if why == "pending" and (field(block, "photos") or "[]").strip() == "[]":   # listed, so it needs photos
+                    out["photos"].append(photo_item(sid, row))
+                if why == "pending" and (field(block, "status") or "").strip().lower() == "pending":
+                    continue
                 out["retire"].append({"id": sid, "why": why, "address": row["Address"]})
-                out["held"].append(f"{sid}  portal Available, the CRM says {crm_status}; taken off the site")
+                out["held"].append(f"{sid}  portal Available, the CRM says {crm_status}; "
+                                   + ("shown as Pending" if why == "pending" else "taken off the site"))
                 continue
             if status.lower() in ("available", "pending") and (field(block, "photos") or "[]").strip() == "[]":
                 out["photos"].append(photo_item(sid, row))
@@ -1307,6 +1404,9 @@ def plan(root: Path, portal_rows: list[dict], crm_rows: list[dict], wa: list[dic
             continue
         if status.lower() != "available":
             continue
+        if row.get("Mirror") and area_key(hid) in closed_areas:   # the CRM may name the town differently
+            out["held"].append(f"{hid}  portal Available, the CRM closed it under its town area; not added")
+            continue
         if hid in excluded or sid in excluded:
             out["hand"].append(f"{row['Address']}, {row['City']} ({hid}): portal Available but in data/excluded-homes.json; not added")
             continue
@@ -1325,7 +1425,7 @@ def plan(root: Path, portal_rows: list[dict], crm_rows: list[dict], wa: list[dic
                  "state": row["State"].strip().upper(), "zip": row["Zip"], "beds": num(row["Beds"]) or 0,
                  "baths": num(row["Baths"]) or 0, "sqft": num(row["Sqft"]), "price": price,
                  "down": down or 0, "monthly": monthly,
-                 "note": row.get("Direct note", ""), "note_es": row.get("Direct note es", "")}
+                 "note": row.get("Direct note", ""), "note_es": row.get("Direct note es", ""), "mirror": bool(row.get("Mirror"))}
         cond = condition_of(row)
         if cond:
             added["condition"] = cond
@@ -1345,7 +1445,8 @@ def feed_closes(out: dict, site: dict, status_feed: dict[str, str] | None, porta
     todo = [(sid, st) for sid, st in sorted(status_feed.items())
             if sid in site and st in ("Pending", "Sold") and sid not in already
             and sid in portal_sids   # only homes the portal lists this run; direct and unlisted homes are staff's
-            and not (st == "Pending" and sid in pending_sids)]   # the portal already handles its own Pending
+            and not (st == "Pending" and (sid in pending_sids   # the portal already handles its own Pending
+                                          or (field(site[sid].group(0), "status") or "").strip().lower() == "pending"))]
     if len(todo) > MAX_FEED_CLOSE or len(out["retire"]) + len(todo) > MAX_RETIRE:
         out["status_feed"]["refused"] = True
         out["hand"].append(f"STATUS FEED REFUSED: it would close {len(todo)} live homes (feed limit {MAX_FEED_CLOSE}, "
@@ -1354,7 +1455,8 @@ def feed_closes(out: dict, site: dict, status_feed: dict[str, str] | None, porta
         return
     for sid, st in todo:
         out["retire"].append({"id": sid, "why": st.lower(), "address": field(site[sid].group(0), "address") or sid})
-        out["held"].append(f"{sid}  the CRM status feed says {st}; taken off the site")
+        out["held"].append(f"{sid}  the CRM status feed says {st}; "
+                           + ("shown as Pending" if st == "Pending" else "taken off the site"))
     out["status_feed"]["closed"] = len(todo)
 
 
@@ -1454,6 +1556,10 @@ def apply(root: Path, p: dict, lang: str, geocoder=geocode) -> None:
         text = text[:end] + added + text[end:]
         for r in p["add"]:
             write_page(root, r, lang)
+        listed = {r["id"] for r in p["add"] if r.get("mirror")}
+        if listed:
+            (root / MIRROR_ADDED).parent.mkdir(exist_ok=True)
+            (root / MIRROR_ADDED).write_text(json.dumps(sorted(mirror_added(root) | listed), indent=1) + "\n", encoding="utf-8")
         sm = root / "sitemap.xml"
         if sm.is_file():
             d = SITES[lang]["domain"]
@@ -1467,7 +1573,8 @@ def apply(root: Path, p: dict, lang: str, geocoder=geocode) -> None:
         m = fresh.get(item["id"])
         if m:
             text = text.replace(m.group(0), set_field(m.group(0), "status", "Available"), 1)
-    for item in p.get("pending") or []:
+    # A CRM Pending keeps the home listed with the badge; only Sold comes down (sold_policy below skips pending).
+    for item in (p.get("pending") or []) + [r for r in p["retire"] if r["why"] == "pending"]:
         fresh = blocks(text)
         m = fresh.get(item["id"])
         if not m:
@@ -1588,7 +1695,8 @@ def summary(p: dict) -> str:
     n = lambda k: len(p[k])
     sv = p.get("streetview") or {}
     ph = len(p.get("photo_result", {}))
-    lines = [f"Portal sync: {n('add')} new, {n('update')} terms changed, {n('retire')} retired"
+    lines = [f"Portal sync: {n('add')} new, {n('update')} terms changed, "
+             + f"{sum(r['why'] != 'pending' for r in p['retire'])} retired"
              + (f", {n('reopen')} back on the market" if p.get("reopen") else "")
              + (f", photos for {ph}" if ph else ""), ""]
     for r in p["add"]:
@@ -1598,7 +1706,8 @@ def summary(p: dict) -> str:
         lines.append(f"~ {u['id']}  " + ", ".join([f"{k} {o}→{nv}" for k, (o, nv) in u["diffs"].items()]
                                                   + (["buyer note updated"] if u.get("copy") else [])))
     for r in p["retire"]:
-        lines.append(f"- {r['id']}  {r['why']}")
+        mark = "~" if r["why"] == "pending" else "-"   # a Pending home stays on the site
+        lines.append(f"{mark} {r['id']}  {r['why']}")
     if p.get("facts_dropped"):
         lines.append("Home facts dropped (no longer listed): " + ", ".join(p["facts_dropped"]))
     for hid, n in p.get("photo_result", {}).items():
@@ -1653,6 +1762,7 @@ def main(argv=None) -> int:
     ap.add_argument("--crm-json")
     ap.add_argument("--wa-json", help="offline WhatsApp Intel rows: [{Address, City, State, Photos}]")
     ap.add_argument("--direct-json", help="offline CRM direct-listings feed: {\"homes\": [...]}")
+    ap.add_argument("--mirror-json", help="offline Portal Mirror rows, keyed by the tab's headers")
     ap.add_argument("--status-json", help="offline CRM status feed: {\"homes\": [{id, status}]}")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--summary-out", type=Path)
@@ -1671,8 +1781,9 @@ def main(argv=None) -> int:
         wa = [{"Address": r.get("Address", ""), "City": r.get("City", ""), "State": r.get("State", ""),
                "links": photo_links(r.get("Photos", ""))} for r in load_json(a.wa_json)]
         wa = [r for r in wa if r["links"]]
+        mirror = [{k: str(v or "").strip() for k, v in r.items()} for r in load_json(a.mirror_json)]
     else:
-        portal, wa = read_sheets()
+        portal, wa, mirror = read_sheets()
     portal = whitelist(portal)
     if len(portal) < MIN_PORTAL_ROWS:
         raise SystemExit(f"Portal Backup returned {len(portal)} rows (< {MIN_PORTAL_ROWS}); refusing to sync.")
@@ -1681,6 +1792,11 @@ def main(argv=None) -> int:
     else:
         feed = read_direct()
     direct = direct_rows(feed)
+    # without the direct feed a list row could not tell a staff-entered home apart, so the list waits
+    extra = whitelist(mirror_rows(mirror, portal + direct, date.today())) if feed is not None else []
+    if extra:
+        print(f"Portal Mirror: {len(extra)} homes not yet in Portal Backup")
+    portal = portal + extra
     print(f"Direct listings: {len(direct)} from the CRM feed" if feed is not None
           else "Direct listings: feed not read; direct homes left as they are")
     # After the portal rows, so a home on both keeps the portal's row unless the direct row is
@@ -1701,7 +1817,7 @@ def main(argv=None) -> int:
     if len(p["retire"]) > MAX_RETIRE and not a.force:
         raise SystemExit(f"{len(p['retire'])} homes would be retired (> {MAX_RETIRE}); refusing without --force.")
     pending = [x for x in p["photos"] if x["links"] or gallery_on_disk(a.site, x["id"])]
-    if not a.dry_run and (p["add"] or p["update"] or p["retire"] or p["reopen"] or pending):
+    if not a.dry_run and (p["add"] or p["update"] or p["retire"] or p["reopen"] or p["pending"] or pending):
         apply(a.site, p, a.lang)
     if not a.dry_run:
         p["streetview"] = streetview_into(a.site)

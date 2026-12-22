@@ -23,6 +23,7 @@ jobs:
           python3 scripts/test_home_facts.py
           python3 scripts/test_consistency.py
           python3 scripts/test_placeholders.py
+          python3 scripts/test_portal_sync_mirror.py
           python3 scripts/test_buyer_search.py
           python3 scripts/test_seo_pages.py
           python3 scripts/test_card_photos.py

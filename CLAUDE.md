@@ -30,7 +30,7 @@ Consequences:
 seller portal's **Portal Backup** tab: new Available homes get a `homes.js` entry and page,
 changed price/down/monthly are updated, Pending/Sold/Not in portal homes are retired. It runs
 ~7:35 AM ET daily and after every Mac "Refresh listings from master" push, and commits to
-`main` only when something changed. It reads only Portal Backup A:M (plus the CRM status feed, its only CRM input since 2026-12-12)
+`main` only when something changed. Homes that only the Mac's daily **Portal Mirror** list has are taken from it until Portal Backup has them (a row not seen for 3 days counts for nothing; Sold and 'Gone since' still close; ids added this way are kept in `data/mirror-homes.json` so the CRM feed can close them). It reads only Portal Backup A:M and Portal Mirror A:T (plus the CRM status feed, its only CRM input since 2026-12-12)
 (no lockbox/seller columns) with the `GOOGLE_SERVICE_ACCOUNT_JSON` repo secret. The Spanish
 site (casas) runs the same script with `--lang es`. Photos: for a home with an empty `photos`
 array, the sync tries, in order, Portal Backup's **'Photos link'** column (found by header name; Grok

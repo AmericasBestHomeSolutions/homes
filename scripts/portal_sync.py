@@ -416,7 +416,8 @@ def _is_gphotos(url: str) -> bool:
 
 def _is_icloud(url: str) -> bool:
     host = urllib.parse.urlparse(url).netloc.lower()
-    return host == "share.icloud.com" or (host.endswith("icloud.com") and ("sharedalbum" in url or "icloudlinks" in url))
+    return host == "share.icloud.com" or (host.endswith("icloud.com")
+                                          and any(k in url for k in ("sharedalbum", "icloudlinks", "/shared/album/")))
 
 
 def _is_onedrive(url: str) -> bool:
@@ -528,6 +529,7 @@ def _post_json(url: str, body: dict, timeout=60):
 # iCloud, two kinds of public link, both read the way icloud.com's own viewer reads them (no Apple ID):
 #  * share.icloud.com/photos/<id> ("iCloud link"): CloudKit resolves the id to an anonymous access token,
 #    then one records query lists the photos with a ready-made JPEG download URL each.
+#    photos.icloud.com/shared/album/<id> (newer shared album) resolves and lists the same way.
 #  * www.icloud.com/sharedalbum/#<token> (Shared Album): the sharedstreams "webstream" lists the photos,
 #    "webasseturls" gives their download URLs. The first host answers 330 with the album's real host.
 CK = "https://ckdatabasews.icloud.com/database/1/com.apple.photos.cloud/production"
@@ -606,7 +608,7 @@ def _icloud(url: str) -> list[bytes]:
     m = re.search(r"sharedalbum/#([A-Za-z0-9_-]+)", url)
     if m:
         return _icloud_album(m.group(1))
-    m = re.search(r"(?:share\.icloud\.com/photos/|icloudlinks/)([A-Za-z0-9_-]+)", url)
+    m = re.search(r"(?:share\.icloud\.com/photos/|icloudlinks/|photos\.icloud\.com/shared/album/)([A-Za-z0-9_-]+)", url)
     return _icloud_link(m.group(1)) if m else []
 
 

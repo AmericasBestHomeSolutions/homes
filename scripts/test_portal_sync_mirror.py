@@ -118,6 +118,22 @@ class ThroughThePlan(unittest.TestCase):
         p = site_plan([], [mrow("12 Oak St", "PROP-9", city="Cahokia")], {"cahokiaheights-il-12-oak": "Sold"})
         self.assertEqual(p["add"], [])
 
+    def test_the_crm_closes_a_site_home_under_the_other_town_name(self):
+        site = prow("12 Oak St", "Cahokia", "IL", prop="A")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "homes.js").write_text(HOMES_JS.replace("Barling", "Cahokia").replace("barling-ar", "cahokia-il")
+                                           .replace("2207 K St", "12 Oak St").replace("2207-k", "12-oak").replace('"AR"', '"IL"'), encoding="utf-8")
+            sid = next(iter(ps.blocks((root / "homes.js").read_text(encoding="utf-8"))))
+            feed = {ps.home_id("12 Oak St", "Cahokia Heights", "IL"): "Sold"}
+            rows = ps.whitelist([site])
+            plan = ps.plan(root, rows, ps.crm_rows_from_feed(feed, rows), [], feed)
+            self.assertIn(sid, [r["id"] for r in plan["retire"]], sid)
+
+    def test_a_different_town_on_the_list_is_not_listed_twice(self):
+        p = site_plan([], [mrow("2207 K St", "PROP-9", city="Fort Smith", state="AR")], {})
+        self.assertEqual(p["add"], [])
+
     def test_the_crm_can_close_a_listed_home_after_the_list_goes_quiet(self):
         p = site_plan([], [], {"barling-ar-2207-k": "Sold"}, added=["barling-ar-2207-k"])
         self.assertEqual([(r["id"], r["why"]) for r in p["retire"]], [("barling-ar-2207-k", "sold")])

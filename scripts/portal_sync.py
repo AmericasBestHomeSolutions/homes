@@ -1324,10 +1324,24 @@ def plan(root: Path, portal_rows: list[dict], crm_rows: list[dict], wa: list[dic
     portal_sids, pending_sids = mirror_added(root) & set(site), set()
     closed_areas = {area_key(k) for k in crm_wins} | {area_key(k) for k, v in (status_feed or {}).items()
                                                       if v in ("Pending", "Sold")}
+    # the CRM may name a site home's town differently (Cahokia / Cahokia Heights): it still closes that home
+    by_area: dict = {}
+    for sid in site:
+        by_area.setdefault(area_key(sid), []).append(sid)
+    for key, value in list(crm_wins.items()):
+        for sid in by_area.get(area_key(key), []):
+            crm_wins.setdefault(sid, value)
+    for key, value in list((status_feed or {}).items()):
+        if value in ("Pending", "Sold"):
+            for sid in by_area.get(area_key(key), []):
+                if status_feed.get(sid) != "Sold":
+                    status_feed = {**status_feed, sid: value}
     for hid, row in portal.items():
         sid = match_site_id(hid, row, site_keys)
         if row.get("Mirror") and area_key(sid) != area_key(hid):   # same number and street, another town
-            sid = hid
+            out["hand"].append(f"{row['Address']}, {row['City']} ({hid}): the daily list and the site name different towns "
+                               f"({sid}); left alone")
+            continue
         feed_hold = ""
         if row.get("Portal PROP id") != "DIRECT":
             portal_sids.add(sid)
@@ -1776,7 +1790,8 @@ def main(argv=None) -> int:
     else:
         feed = read_direct()
     direct = direct_rows(feed)
-    extra = whitelist(mirror_rows(mirror, portal + direct, date.today()))
+    # without the direct feed a list row could not tell a staff-entered home apart, so the list waits
+    extra = whitelist(mirror_rows(mirror, portal + direct, date.today())) if feed is not None else []
     if extra:
         print(f"Portal Mirror: {len(extra)} homes not yet in Portal Backup")
     portal = portal + extra

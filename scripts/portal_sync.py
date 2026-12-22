@@ -1268,7 +1268,7 @@ def plan(root: Path, portal_rows: list[dict], crm_rows: list[dict], wa: list[dic
                 out["retire"].append({"id": sid, "why": why, "address": row["Address"]})
                 out["held"].append(f"{sid}  portal Available, the CRM says {crm_status}; taken off the site")
                 continue
-            if status.lower() == "available" and (field(block, "photos") or "[]").strip() == "[]":
+            if status.lower() in ("available", "pending") and (field(block, "photos") or "[]").strip() == "[]":
                 out["photos"].append(photo_item(sid, row))
             if status.lower() == "pending":
                 if (field(block, "status") or "").strip().lower() != "pending":

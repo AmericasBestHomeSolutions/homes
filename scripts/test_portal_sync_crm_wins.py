@@ -28,6 +28,12 @@ def plan(portal, crm, site=HOMES_JS):
 
 
 class CrmWins(unittest.TestCase):
+    def test_pending_home_with_no_photos_still_gets_them(self):
+        site = HOMES_JS.replace('["a.jpg"]', "[]")
+        row = prow("2207 K St", "Barling", "AR", status="Pending")
+        row["Portal photos"] = "https://photos.app.goo.gl/AbC123"
+        self.assertEqual([x["id"] for x in plan([row], [], site)["photos"]], ["barling-ar-2207-k"])
+
     def test_site_home_is_retired_when_crm_says_sold(self):
         p = plan([prow("2207 K St", "Barling", "AR")], [{"Unique ID": "barling-ar-2207-k", "Property Status": "Sold"}])
         self.assertEqual([(r["id"], r["why"]) for r in p["retire"]], [("barling-ar-2207-k", "sold")])

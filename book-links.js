@@ -23,7 +23,6 @@ const BOOK_HREF = {
   "cahokiaheights-il-6-drexel": "/book/6-drexel",
   "canton-il-204-5th": "/book/204-5th",
   "canton-il-908-2nd": "/book/908-2nd",
-  "canton-il-908-a": "/book/908-a",
   "carbondale-il-521-davis": "/book/521-davis",
   "centralia-il-1119-brookside": "/book/1119-brookside",
   "cleveland-oh-2847-98th": "/book/2847-98th",

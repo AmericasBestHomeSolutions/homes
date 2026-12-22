@@ -1,0 +1,72 @@
+"""Offline tests: homes only the Mac's daily list ('Portal Mirror') has still reach the site. Synthetic rows only."""
+import io
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from datetime import date, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import portal_sync as ps  # noqa: E402
+from test_portal_sync_crm_wins import HOMES_JS, prow  # noqa: E402
+
+TODAY = date.today()
+
+
+def mrow(address, pid, *, status="Available", days_old=0, state="IL"):
+    return {"Portal ID": pid, "Our ID": "", "Status": status, "Street Address": address, "City": "Peoria",
+            "State": state, "Beds/Baths": "3/1", "Sq ft": "900", "Total": "60000", "Down": "2000", "Monthly": "700",
+            "Listed": (TODAY - timedelta(days=days_old + 5)).isoformat(), "Days on market": "5", "Sold date": ""}
+
+
+def pick(mirror, portal=()):
+    return ps.mirror_rows(mirror, ps.whitelist(list(portal)), TODAY)
+
+
+class Mirror(unittest.TestCase):
+    def test_a_home_only_on_the_list_is_taken(self):
+        row = pick([mrow("55 New St", "PROP-9")])[0]
+        self.assertEqual((row["Beds"], row["Baths"], row["Price"], row["Monthly payment"]), ("3", "1", "60000", "700"))
+
+    def test_portal_backup_wins_by_id_or_by_street(self):
+        by_id = prow("1 Other Rd", "Peoria", "IL", prop="PROP-9")
+        by_street = prow("55 N New Street", "East Peoria", "IL", prop="PROP-1", status="Sold")
+        self.assertEqual(pick([mrow("55 New St", "PROP-9")], [by_id]), [])
+        self.assertEqual(pick([mrow("55 New St", "PROP-9")], [by_street]), [])
+
+    def test_an_old_list_is_ignored_whole(self):
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(pick([mrow("55 New St", "PROP-9", days_old=4)]), [])
+
+    def run_sync(self, feed_status):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            (t / "homes.js").write_text(HOMES_JS, encoding="utf-8")
+            filler = [prow(f"{n} Filler Ave", "Peoria", "IL", status="Sold", prop=f"F-{n}") for n in range(100, 201)]
+            (t / "portal.json").write_text(json.dumps(filler), encoding="utf-8")
+            (t / "mirror.json").write_text(json.dumps([mrow("55 New St", "PROP-9")]), encoding="utf-8")
+            (t / "direct.json").write_text('{"homes": []}', encoding="utf-8")
+            (t / "status.json").write_text(json.dumps({"generated_at": ps.datetime.now(ps.timezone.utc).isoformat(),
+                                                       "homes": [{"id": "peoria-il-55-new", "status": feed_status}]}),
+                                           encoding="utf-8")
+            out = io.StringIO()
+            with redirect_stdout(out):
+                ps.main(["--site", str(t), "--dry-run", "--portal-json", str(t / "portal.json"),
+                         "--mirror-json", str(t / "mirror.json"), "--direct-json", str(t / "direct.json"),
+                         "--status-json", str(t / "status.json")])
+            return out.getvalue()
+
+    def test_the_sync_adds_it(self):
+        self.assertIn("1 new", self.run_sync("available"))
+
+    def test_the_crm_sold_still_beats_the_list(self):
+        text = self.run_sync("sold")
+        self.assertIn("0 new", text)
+        self.assertIn("Held by the CRM", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

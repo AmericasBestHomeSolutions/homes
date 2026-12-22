@@ -41,7 +41,10 @@ read or trusted, the run fails closed: it adds no new home and reopens none (upd
 A sold card is taken down when its home is relisted (only when no other closed home shares its
 street and city). It never adds a home with no price or monthly payment; those are listed under "check by hand".
 
-Columns: only Portal Backup A:M (Portal PROP id .. Date listed), its 'Photos link' column (found by
+New homes reach Portal Backup only every few days, so a home that is only in the Mac's daily 'Portal Mirror' list is
+taken from there until Portal Backup has it (see mirror_rows).
+
+Columns: besides Portal Mirror A:M (no code or seller columns), only Portal Backup A:M (Portal PROP id .. Date listed), its 'Photos link' column (found by
 header name; Grok Bot's daily portal backup copies the portal's per-home photos link there), its
 'Last checked' column when that header exists (a date, used only to pick between two live rows),
 the photo links in R, and WhatsApp Intel B:D (address) plus the
@@ -98,6 +101,8 @@ import excluded_homes  # noqa: E402  data/excluded-homes.json: ids never put on 
 SHEET_ID = "1QDLFUiBFDrKdTnhnRUHUr_pErOpNsDhnZD9AA7vRBQs"
 PORTAL_RANGE = "'Portal Backup'!A:M"     # stops before Lockbox code (N)
 HEADER_RANGE = "'Portal Backup'!1:1"     # header names only, to find the 'Photos link' column
+MIRROR_RANGE = "'Portal Mirror'!A:M"   # the Mac's daily list of the portal: no code, seller or phone columns
+MIRROR_MAX_AGE_DAYS = 3                 # an older list could offer a home that has since sold
 PHOTOS_HEADER = "photos link"             # Grok Bot's portal backup writes the portal's photos link here
 NOTE_RANGE = "'Portal Backup'!R:R"       # Listing note: only photo links are taken from it, the text is never published
 WA_ADDR_RANGE = "'WhatsApp Intel'!B:D"    # Address, City, ST
@@ -175,7 +180,7 @@ def _rows(values) -> list[dict]:
             if any(str(c).strip() for c in r)]
 
 
-def read_sheets() -> tuple[list[dict], list[dict]]:
+def read_sheets() -> tuple[list[dict], list[dict], list[dict]]:
     info = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
     if not info:
         raise SystemExit("GOOGLE_SERVICE_ACCOUNT_JSON is not set (GitHub secret). Use --portal-json for offline runs.")
@@ -197,14 +202,14 @@ def read_sheets() -> tuple[list[dict], list[dict]]:
     header = (batch([HEADER_RANGE])[0] or [[]])[0]
     photos_range = photos_column_range(header)
     checked_range = named_column_range(header, "last checked")
-    ranges = [PORTAL_RANGE, NOTE_RANGE, WA_ADDR_RANGE, WA_PHOTO_RANGE]
+    ranges = [PORTAL_RANGE, NOTE_RANGE, WA_ADDR_RANGE, WA_PHOTO_RANGE, MIRROR_RANGE]
     if photos_range:
         ranges.append(photos_range)
     if checked_range:
         ranges.append(checked_range)
     got = batch(ranges)
-    portal_v, note_v, wa_addr_v, wa_photo_v = got[:4]
-    extra = got[4:]
+    portal_v, note_v, wa_addr_v, wa_photo_v, mirror_v = got[:5]
+    extra = got[5:]
     photo_v = extra.pop(0) if photos_range else []
     checked_v = extra.pop(0) if checked_range else []
     portal = _rows(portal_v)
@@ -223,7 +228,46 @@ def read_sheets() -> tuple[list[dict], list[dict]]:
         row["Portal photos"], row["Photo links"] = photos, links
         if seen:
             row["Last checked"] = seen
-    return portal, wa_rows(wa_addr_v, wa_photo_v)
+    return portal, wa_rows(wa_addr_v, wa_photo_v), _rows(mirror_v)
+
+
+def mirror_rows(rows: list[dict], portal_rows: list[dict], today: date) -> list[dict]:
+    """Portal Backup-shaped rows for homes only the Mac's daily list ('Portal Mirror') knows.
+
+    Portal Backup now gets new homes only every few days, so the newest ones were missing from the sites. A home with a
+    Portal Backup row (same Portal ID, or same house number, street and state) always keeps that row. A list whose
+    newest date (Listed + Days on market of a live row) is older than MIRROR_MAX_AGE_DAYS is ignored whole."""
+    newest = None
+    for r in rows:
+        if r.get("Status", "").lower() != "available":
+            continue
+        try:
+            day = date.fromisoformat(r.get("Listed", "")) + timedelta(days=int(float(r.get("Days on market", ""))))
+        except (ValueError, OverflowError):
+            continue
+        newest = day if newest is None or day > newest else newest
+    if newest is None or (today - newest).days > MIRROR_MAX_AGE_DAYS:
+        if rows:
+            print("Portal Mirror: the daily list is old or undated; not used")
+        return []
+
+    def place(address, state):
+        number, street = address_key(address)
+        return (number, street, state.strip().lower()) if number and street else None
+
+    ids = {r["Portal PROP id"] for r in portal_rows if r["Portal PROP id"]}
+    places = {place(r["Address"], r["State"]) for r in portal_rows}
+    out = []
+    for r in rows:
+        pid, address, state = r.get("Portal ID", ""), r.get("Street Address", ""), r.get("State", "")
+        if not pid or pid in ids or place(address, state) in places | {None}:
+            continue
+        beds, _, baths = r.get("Beds/Baths", "").partition("/")
+        out.append({"Portal PROP id": pid, "Address": address, "City": r.get("City", ""), "State": state,
+                    "Status": r.get("Status", ""), "Beds": beds.strip(), "Baths": baths.strip(),
+                    "Sqft": r.get("Sq ft", ""), "Price": r.get("Total", ""), "Down payment": r.get("Down", ""),
+                    "Monthly payment": r.get("Monthly", ""), "Date listed": r.get("Listed", "")})
+    return out
 
 
 def col_letter(i: int) -> str:
@@ -1653,6 +1697,7 @@ def main(argv=None) -> int:
     ap.add_argument("--crm-json")
     ap.add_argument("--wa-json", help="offline WhatsApp Intel rows: [{Address, City, State, Photos}]")
     ap.add_argument("--direct-json", help="offline CRM direct-listings feed: {\"homes\": [...]}")
+    ap.add_argument("--mirror-json", help="offline Portal Mirror rows, keyed by the tab's headers")
     ap.add_argument("--status-json", help="offline CRM status feed: {\"homes\": [{id, status}]}")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--summary-out", type=Path)
@@ -1671,8 +1716,9 @@ def main(argv=None) -> int:
         wa = [{"Address": r.get("Address", ""), "City": r.get("City", ""), "State": r.get("State", ""),
                "links": photo_links(r.get("Photos", ""))} for r in load_json(a.wa_json)]
         wa = [r for r in wa if r["links"]]
+        mirror = [{k: str(v or "").strip() for k, v in r.items()} for r in load_json(a.mirror_json)]
     else:
-        portal, wa = read_sheets()
+        portal, wa, mirror = read_sheets()
     portal = whitelist(portal)
     if len(portal) < MIN_PORTAL_ROWS:
         raise SystemExit(f"Portal Backup returned {len(portal)} rows (< {MIN_PORTAL_ROWS}); refusing to sync.")
@@ -1680,6 +1726,10 @@ def main(argv=None) -> int:
         feed = (json.loads(Path(a.direct_json).read_text(encoding="utf-8")) or {}).get("homes")
     else:
         feed = read_direct()
+    extra = whitelist(mirror_rows(mirror, portal, date.today()))
+    if extra:
+        print(f"Portal Mirror: {len(extra)} homes not yet in Portal Backup")
+    portal = portal + extra
     direct = direct_rows(feed)
     print(f"Direct listings: {len(direct)} from the CRM feed" if feed is not None
           else "Direct listings: feed not read; direct homes left as they are")

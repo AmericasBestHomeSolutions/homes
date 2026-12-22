@@ -50,11 +50,12 @@ class Mirror(unittest.TestCase):
         backup = prow("12 Oak St", "Centreville", "IL", prop="A", status="Sold")
         self.assertEqual(pick([mrow("12 Oak St", "B", city="Cahokia Heights")], [backup]), [])
 
-    def test_old_future_and_gone_rows_are_never_available(self):
+    def test_old_and_future_rows_count_for_nothing_but_sold_and_gone_still_close(self):
         rows = [mrow("55 New St", "PROP-9", days_old=4), mrow("56 New St", "PROP-8", days_old=-30),
-                mrow("57 New St", "PROP-7", gone="2026-12-01")]
+                mrow("57 New St", "PROP-7", gone="2026-12-01", days_old=20),
+                mrow("58 New St", "PROP-6", status="Sold", gone="2026-12-01", days_old=20)]
         with redirect_stdout(io.StringIO()):
-            self.assertEqual([r["Status"] for r in pick(rows)], ["", "", "Not in portal"])
+            self.assertEqual([r["Status"] for r in pick(rows)], ["Not in portal", "Sold"])
 
     def run_sync(self, feed_status):
         with tempfile.TemporaryDirectory() as tmp:
@@ -94,6 +95,32 @@ class CrmPendingStaysListed(unittest.TestCase):
             ps.apply(root, plan, "en", geocoder=lambda *a: None)
             block = ps.blocks((root / "homes.js").read_text(encoding="utf-8"))["barling-ar-2207-k"].group(0)
             self.assertEqual(ps.field(block, "status"), "Pending")
+
+
+def site_plan(portal, mirror, feed, added=()):
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "homes.js").write_text(HOMES_JS, encoding="utf-8")
+        if added:
+            (root / "data").mkdir()
+            (root / ps.MIRROR_ADDED).write_text(json.dumps(list(added)), encoding="utf-8")
+        rows = ps.whitelist(list(portal))
+        rows += ps.whitelist(ps.mirror_rows(mirror, rows, TODAY))
+        return ps.plan(root, rows, ps.crm_rows_from_feed(feed, rows), [], feed)
+
+
+class ThroughThePlan(unittest.TestCase):
+    def test_a_list_row_never_touches_the_same_street_in_another_town(self):
+        p = site_plan([], [mrow("2207 K St", "PROP-9", city="Elsewhere", state="AR", gone="2026-12-01")], {})
+        self.assertEqual(p["retire"], [])
+
+    def test_a_crm_sold_under_the_other_town_name_is_not_added(self):
+        p = site_plan([], [mrow("12 Oak St", "PROP-9", city="Cahokia")], {"cahokiaheights-il-12-oak": "Sold"})
+        self.assertEqual(p["add"], [])
+
+    def test_the_crm_can_close_a_listed_home_after_the_list_goes_quiet(self):
+        p = site_plan([], [], {"barling-ar-2207-k": "Sold"}, added=["barling-ar-2207-k"])
+        self.assertEqual([(r["id"], r["why"]) for r in p["retire"]], [("barling-ar-2207-k", "sold")])
 
 
 if __name__ == "__main__":

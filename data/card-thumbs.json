@@ -791,6 +791,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/detroit-mi-4510-fairview.jpg": {
+      "fp": "110707:5ff64036f3caaf536f758640a6a7a27bc5d3ba74",
+      "h": 640,
+      "out": "images/cards/detroit-mi-4510-fairview-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/detroit-mi-8577-mark.jpg": {
       "fp": "291132:ab66b56fd075002e6f747d98d40cb142ade4a892",
       "h": 360,
@@ -1351,6 +1358,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/peoria-il-2107-wiswall.jpg": {
+      "fp": "195608:9e52bddc685ed1aabf89b0d671ef94f96e7a735f",
+      "h": 360,
+      "out": "images/cards/peoria-il-2107-wiswall-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/peoria-il-2112-gale.jpg": {
       "fp": "105624:140b848cac3fea93baab318b70f9c0ac441870d4",
       "h": 640,
@@ -1362,6 +1376,13 @@
       "fp": "81332:3bb6c2d593c529e3a2c04320d054107e2cdb49d7",
       "h": 640,
       "out": "images/cards/peoria-il-2309-malone-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/peoria-il-2511-madison.jpg": {
+      "fp": "192900:5943f073244953ca1089c99f9cb55bf6fc543142",
+      "h": 640,
+      "out": "images/cards/peoria-il-2511-madison-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1757,13 +1778,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/sv/detroit-mi-4510-fairview.jpg": {
-      "fp": "90473:297787608e4c670c4994c58cc0f1189d7701fcd9",
-      "h": 480,
-      "out": "images/cards/detroit-mi-4510-fairview-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/sv/eaststlouis-il-1311-51st.jpg": {
       "fp": "98744:164ec9037987dc5c00b80513e9c2976923d8ad97",
       "h": 480,
@@ -1810,20 +1824,6 @@
       "fp": "115955:0cb14e0d8e45e31653f02e5674bd8dd5de4089ae",
       "h": 480,
       "out": "images/cards/marion-in-1523-marion-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/sv/peoria-il-2107-wiswall.jpg": {
-      "fp": "92138:a3806490fa91cfe4c6dd4fdb66942e56fbf888d4",
-      "h": 480,
-      "out": "images/cards/peoria-il-2107-wiswall-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/sv/peoria-il-2511-madison.jpg": {
-      "fp": "112248:75368ab210d75c3e94ec038d235322b32d1667d4",
-      "h": 480,
-      "out": "images/cards/peoria-il-2511-madison-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1883,13 +1883,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/sv/zeigler-il-105-baggott.jpg": {
-      "fp": "127840:d59d769cc645deb5a0707f90b4455b6a0268addd",
-      "h": 480,
-      "out": "images/cards/zeigler-il-105-baggott-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/toledo-oh-2-riverside.jpg": {
       "fp": "259611:ea84622babcec66129e4a867955a08232658df26",
       "h": 363,
@@ -1929,6 +1922,13 @@
       "fp": "325249:c41a91554aad61c7caa07eeb76bcdeb6488a3d6d",
       "h": 640,
       "out": "images/cards/woodriver-il-46-eckhard-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/zeigler-il-105-baggott.jpg": {
+      "fp": "220284:152d30a56c6fc9d2fd3cbd39eb5a6af348436d0c",
+      "h": 640,
+      "out": "images/cards/zeigler-il-105-baggott-480.webp",
       "w": 480,
       "w320": 320
     }

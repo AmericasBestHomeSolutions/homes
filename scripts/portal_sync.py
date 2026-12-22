@@ -44,7 +44,7 @@ street and city). It never adds a home with no price or monthly payment; those a
 New homes reach Portal Backup only every few days, so a home that is only in the Mac's daily 'Portal Mirror' list is
 taken from there until Portal Backup has it (see mirror_rows).
 
-Columns: besides Portal Mirror A:M (no code or seller columns), only Portal Backup A:M (Portal PROP id .. Date listed), its 'Photos link' column (found by
+Columns: besides Portal Mirror A:T (no code or seller columns), only Portal Backup A:M (Portal PROP id .. Date listed), its 'Photos link' column (found by
 header name; Grok Bot's daily portal backup copies the portal's per-home photos link there), its
 'Last checked' column when that header exists (a date, used only to pick between two live rows),
 the photo links in R, and WhatsApp Intel B:D (address) plus the
@@ -101,8 +101,9 @@ import excluded_homes  # noqa: E402  data/excluded-homes.json: ids never put on 
 SHEET_ID = "1QDLFUiBFDrKdTnhnRUHUr_pErOpNsDhnZD9AA7vRBQs"
 PORTAL_RANGE = "'Portal Backup'!A:M"     # stops before Lockbox code (N)
 HEADER_RANGE = "'Portal Backup'!1:1"     # header names only, to find the 'Photos link' column
-MIRROR_RANGE = "'Portal Mirror'!A:M"   # the Mac's daily list of the portal: no code, seller or phone columns
-MIRROR_MAX_AGE_DAYS = 3                 # an older list could offer a home that has since sold
+MIRROR_RANGE = "'Portal Mirror'!A:T"   # the Mac's daily list of the portal: no code, seller or phone columns
+MIRROR_MAX_AGE_DAYS = 3                 # a row last seen longer ago could offer a home that has since sold
+MIRROR_CITY_AREAS = ({"eaststlouis", "cahokia", "cahokiaheights"},)   # one area, named differently by the CRM and Talo
 PHOTOS_HEADER = "photos link"             # Grok Bot's portal backup writes the portal's photos link here
 NOTE_RANGE = "'Portal Backup'!R:R"       # Listing note: only photo links are taken from it, the text is never published
 WA_ADDR_RANGE = "'WhatsApp Intel'!B:D"    # Address, City, ST
@@ -202,14 +203,14 @@ def read_sheets() -> tuple[list[dict], list[dict], list[dict]]:
     header = (batch([HEADER_RANGE])[0] or [[]])[0]
     photos_range = photos_column_range(header)
     checked_range = named_column_range(header, "last checked")
-    ranges = [PORTAL_RANGE, NOTE_RANGE, WA_ADDR_RANGE, WA_PHOTO_RANGE, MIRROR_RANGE]
+    ranges = [PORTAL_RANGE, NOTE_RANGE, WA_ADDR_RANGE, WA_PHOTO_RANGE]
     if photos_range:
         ranges.append(photos_range)
     if checked_range:
         ranges.append(checked_range)
     got = batch(ranges)
-    portal_v, note_v, wa_addr_v, wa_photo_v, mirror_v = got[:5]
-    extra = got[5:]
+    portal_v, note_v, wa_addr_v, wa_photo_v = got[:4]
+    extra = got[4:]
     photo_v = extra.pop(0) if photos_range else []
     checked_v = extra.pop(0) if checked_range else []
     portal = _rows(portal_v)
@@ -228,6 +229,11 @@ def read_sheets() -> tuple[list[dict], list[dict], list[dict]]:
         row["Portal photos"], row["Photo links"] = photos, links
         if seen:
             row["Last checked"] = seen
+    try:   # its own request: a renamed or broken list must not stop retirements and price updates
+        mirror_v = batch([MIRROR_RANGE])[0]
+    except Exception as exc:
+        print(f"Portal Mirror: could not be read ({type(exc).__name__}); not used")
+        mirror_v = []
     return portal, wa_rows(wa_addr_v, wa_photo_v), _rows(mirror_v)
 
 
@@ -235,38 +241,38 @@ def mirror_rows(rows: list[dict], portal_rows: list[dict], today: date) -> list[
     """Portal Backup-shaped rows for homes only the Mac's daily list ('Portal Mirror') knows.
 
     Portal Backup now gets new homes only every few days, so the newest ones were missing from the sites. A home with a
-    Portal Backup row (same Portal ID, or same house number, street and state) always keeps that row. A list whose
-    newest date (Listed + Days on market of a live row) is older than MIRROR_MAX_AGE_DAYS is ignored whole."""
-    newest = None
-    for r in rows:
-        if r.get("Status", "").lower() != "available":
-            continue
-        try:
-            day = date.fromisoformat(r.get("Listed", "")) + timedelta(days=int(float(r.get("Days on market", ""))))
-        except (ValueError, OverflowError):
-            continue
-        newest = day if newest is None or day > newest else newest
-    if newest is None or (today - newest).days > MIRROR_MAX_AGE_DAYS:
-        if rows:
-            print("Portal Mirror: the daily list is old or undated; not used")
-        return []
-
-    def place(address, state):
+    Portal Backup row (same Portal ID, or same house number, street, city area and state) always keeps that row. A row
+    with 'Gone since' is "Not in portal". A row not seen in the last MIRROR_MAX_AGE_DAYS has no status: it adds and
+    changes nothing, but the home stays one the CRM's status feed can still close."""
+    def place(address, city, state):
         number, street = address_key(address)
-        return (number, street, state.strip().lower()) if number and street else None
+        slug = city_slug(city)
+        area = next((min(group) for group in MIRROR_CITY_AREAS if slug in group), slug)
+        return (number, street, area, state.strip().lower()) if number and street else None
+
+    def status_of(r):
+        if r.get("Gone since"):
+            return "Not in portal"
+        try:
+            age = (today - date.fromisoformat(r.get("Last seen", ""))).days
+        except ValueError:
+            return ""
+        return r.get("Status", "") if -1 <= age <= MIRROR_MAX_AGE_DAYS else ""
 
     ids = {r["Portal PROP id"] for r in portal_rows if r["Portal PROP id"]}
-    places = {place(r["Address"], r["State"]) for r in portal_rows}
+    places = {place(r["Address"], r["City"], r["State"]) for r in portal_rows}
     out = []
     for r in rows:
         pid, address, state = r.get("Portal ID", ""), r.get("Street Address", ""), r.get("State", "")
-        if not pid or pid in ids or place(address, state) in places | {None}:
+        if not pid or pid in ids or place(address, r.get("City", ""), state) in places | {None}:
             continue
         beds, _, baths = r.get("Beds/Baths", "").partition("/")
         out.append({"Portal PROP id": pid, "Address": address, "City": r.get("City", ""), "State": state,
-                    "Status": r.get("Status", ""), "Beds": beds.strip(), "Baths": baths.strip(),
+                    "Status": status_of(r), "Beds": beds.strip(), "Baths": baths.strip(),
                     "Sqft": r.get("Sq ft", ""), "Price": r.get("Total", ""), "Down payment": r.get("Down", ""),
                     "Monthly payment": r.get("Monthly", ""), "Date listed": r.get("Listed", "")})
+    if out and not any(r["Status"] for r in out):
+        print("Portal Mirror: the daily list is old; it adds nothing")
     return out
 
 
@@ -1311,6 +1317,8 @@ def plan(root: Path, portal_rows: list[dict], crm_rows: list[dict], wa: list[dic
             block = site[sid].group(0)
             if status.lower() == "available" and crm_status:   # the CRM's Sold / Pending beats the portal's Available
                 why = "pending" if re.search(r"(?i)pending", str(crm_status)) and not re.search(r"(?i)sold|deposit", str(crm_status)) else "sold"
+                if why == "pending" and (field(block, "status") or "").strip().lower() == "pending":
+                    continue
                 out["retire"].append({"id": sid, "why": why, "address": row["Address"]})
                 out["held"].append(f"{sid}  portal Available, the CRM says {crm_status}; "
                                    + ("shown as Pending" if why == "pending" else "taken off the site"))
@@ -1390,7 +1398,8 @@ def feed_closes(out: dict, site: dict, status_feed: dict[str, str] | None, porta
     todo = [(sid, st) for sid, st in sorted(status_feed.items())
             if sid in site and st in ("Pending", "Sold") and sid not in already
             and sid in portal_sids   # only homes the portal lists this run; direct and unlisted homes are staff's
-            and not (st == "Pending" and sid in pending_sids)]   # the portal already handles its own Pending
+            and not (st == "Pending" and (sid in pending_sids   # the portal already handles its own Pending
+                                          or (field(site[sid].group(0), "status") or "").strip().lower() == "pending"))]
     if len(todo) > MAX_FEED_CLOSE or len(out["retire"]) + len(todo) > MAX_RETIRE:
         out["status_feed"]["refused"] = True
         out["hand"].append(f"STATUS FEED REFUSED: it would close {len(todo)} live homes (feed limit {MAX_FEED_CLOSE}, "
@@ -1635,7 +1644,8 @@ def summary(p: dict) -> str:
     n = lambda k: len(p[k])
     sv = p.get("streetview") or {}
     ph = len(p.get("photo_result", {}))
-    lines = [f"Portal sync: {n('add')} new, {n('update')} terms changed, {n('retire')} retired"
+    lines = [f"Portal sync: {n('add')} new, {n('update')} terms changed, "
+             + f"{sum(r['why'] != 'pending' for r in p['retire'])} retired"
              + (f", {n('reopen')} back on the market" if p.get("reopen") else "")
              + (f", photos for {ph}" if ph else ""), ""]
     for r in p["add"]:
@@ -1645,7 +1655,8 @@ def summary(p: dict) -> str:
         lines.append(f"~ {u['id']}  " + ", ".join([f"{k} {o}→{nv}" for k, (o, nv) in u["diffs"].items()]
                                                   + (["buyer note updated"] if u.get("copy") else [])))
     for r in p["retire"]:
-        lines.append(f"- {r['id']}  {r['why']}")
+        mark = "~" if r["why"] == "pending" else "-"   # a Pending home stays on the site
+        lines.append(f"{mark} {r['id']}  {r['why']}")
     if p.get("facts_dropped"):
         lines.append("Home facts dropped (no longer listed): " + ", ".join(p["facts_dropped"]))
     for hid, n in p.get("photo_result", {}).items():

@@ -16,10 +16,11 @@ from test_portal_sync_crm_wins import HOMES_JS, prow  # noqa: E402
 TODAY = date.today()
 
 
-def mrow(address, pid, *, status="Available", days_old=0, state="IL"):
-    return {"Portal ID": pid, "Our ID": "", "Status": status, "Street Address": address, "City": "Peoria",
+def mrow(address, pid, *, status="Available", days_old=0, state="IL", city="Peoria", gone=""):
+    return {"Portal ID": pid, "Our ID": "", "Status": status, "Street Address": address, "City": city,
             "State": state, "Beds/Baths": "3/1", "Sq ft": "900", "Total": "60000", "Down": "2000", "Monthly": "700",
-            "Listed": (TODAY - timedelta(days=days_old + 5)).isoformat(), "Days on market": "5", "Sold date": ""}
+            "Listed": (TODAY - timedelta(days=days_old + 5)).isoformat(), "Days on market": "5", "Sold date": "",
+            "Last seen": (TODAY - timedelta(days=days_old)).isoformat(), "Gone since": gone}
 
 
 def pick(mirror, portal=()):
@@ -33,13 +34,19 @@ class Mirror(unittest.TestCase):
 
     def test_portal_backup_wins_by_id_or_by_street(self):
         by_id = prow("1 Other Rd", "Peoria", "IL", prop="PROP-9")
-        by_street = prow("55 N New Street", "East Peoria", "IL", prop="PROP-1", status="Sold")
+        by_street = prow("55 N New Street", "Peoria", "IL", prop="PROP-1", status="Sold")
         self.assertEqual(pick([mrow("55 New St", "PROP-9")], [by_id]), [])
         self.assertEqual(pick([mrow("55 New St", "PROP-9")], [by_street]), [])
 
-    def test_an_old_list_is_ignored_whole(self):
+    def test_the_same_street_in_another_town_is_another_home(self):
+        other = prow("55 New St", "Decatur", "IL", prop="PROP-1")
+        self.assertEqual(len(pick([mrow("55 New St", "PROP-9")], [other])), 1)
+
+    def test_old_future_and_gone_rows_are_never_available(self):
+        rows = [mrow("55 New St", "PROP-9", days_old=4), mrow("56 New St", "PROP-8", days_old=-30),
+                mrow("57 New St", "PROP-7", gone="2026-12-01")]
         with redirect_stdout(io.StringIO()):
-            self.assertEqual(pick([mrow("55 New St", "PROP-9", days_old=4)]), [])
+            self.assertEqual([r["Status"] for r in pick(rows)], ["", "", "Not in portal"])
 
     def run_sync(self, feed_status):
         with tempfile.TemporaryDirectory() as tmp:

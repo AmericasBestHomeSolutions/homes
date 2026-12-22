@@ -13,7 +13,7 @@ const CONTACT = {
   makeWebhook: "https://hook.us2.make.com/h9jsckkipxxm4ngezfzldtflx4y2efo9",
 };
 
-/* --- the homes (277 live, rebuilt from master published 2026-12-06) --- */
+/* --- the homes (276 live, rebuilt from master published 2026-12-06) --- */
 const HOMES = [
   {
     id: "eaststlouis-il-2008-61st",
@@ -7070,34 +7070,6 @@ const HOMES = [
     cardPhoto: "images/cards/peoria-il-404-republic-480.webp",
     cardWidth: 480,
     cardHeight: 360,
-    cardW320: 320,
-  },
-  {
-    id: "canton-il-908-a",
-    address:     "908 A 2nd Ave",
-    copy:        "$975 a month and $3,000 to move in. This 3-bedroom, 1-bath home in Canton, IL with about 790 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $99,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
-    city:  "Canton",
-    state: "IL",
-    beds:  3,
-    baths: 1,
-    sqft:  "790",
-    lat:   40.544945,
-    lng:   -90.032134,
-    geo:   "exact",
-    status: "Available",
-
-    monthlyPayment: 975,
-    moveIn:         3000,
-    lockedPrice:    99000,
-    termText:       "30-year owner financing (contract for deed)",
-
-    heroPhoto: "",
-    photos:    [],
-    hasPhoto: false,
-    photoCount: 0,
-    cardPhoto: "images/cards/canton-il-908-a-480.webp",
-    cardWidth: 480,
-    cardHeight: 480,
     cardW320: 320,
   },
   {

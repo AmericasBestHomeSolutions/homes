@@ -40,7 +40,7 @@ The first source that yields photos wins. Read without any login: public Google 
 Dropbox (incl. `.url` shortcuts), public Google Photos albums, iCloud shared albums and iCloud links
 (share.icloud.com). Links that give nothing (unshared album, OneDrive, docs) are listed in the commit
 summary for a browser pass. Up to 15 albums / 10 minutes per run. It saves `images/<id>.jpg` +
-`images/<id>-1..N.jpg` (max 30, 1280px, progressive JPEG, HEIC converted, EXIF dropped), and the
+`images/<id>-1..N.jpg` (max 15, 1280px, progressive JPEG, HEIC converted, EXIF dropped), and the
 Street View fallback (`images/sv/<id>.jpg`) is removed once a real cover exists.
 Dry run: `python3 scripts/portal_sync.py --dry-run`.
 

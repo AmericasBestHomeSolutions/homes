@@ -379,7 +379,7 @@ def whitelist(rows: list[dict]) -> list[dict]:
 # file or zip (dl=1), or a direct image URL. iCloud shared albums are not supported (no plain URL).
 SHORT_HOSTS = {"bit.ly", "www.bit.ly"}   # resolved at download time; used only if it lands on Drive/Dropbox
 LINK_RE = re.compile(r"https?://[^\s\"'<>]+")
-MAX_PHOTOS = 30
+MAX_PHOTOS = 15
 MAX_SIDE = 1280        # same as the existing images/ files (960x1280 portrait, progressive JPEG)
 UA = {"User-Agent": "Mozilla/5.0 (portal-sync; +https://getownerfinancedhomes.com)"}
 

@@ -1001,6 +1001,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/flint-mi-1545-oklahoma.jpg": {
+      "fp": "198406:75dbbc2c58835067f865a95fab72e65ff325caed",
+      "h": 640,
+      "out": "images/cards/flint-mi-1545-oklahoma-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/flint-mi-1733-polly.jpg": {
       "fp": "86263:6694b72bed1a36a93049985b05ed56838a55aba2",
       "h": 640,
@@ -1687,6 +1694,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/stlouis-mo-6013-lucille.jpg": {
+      "fp": "253024:f1f45f493369636552123dfdb779f243685619e1",
+      "h": 640,
+      "out": "images/cards/stlouis-mo-6013-lucille-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/stlouis-mo-6019-emma.jpg": {
       "fp": "272582:90a31488c05f758ed2bb2222cd5b5024668fca3f",
       "h": 640,
@@ -1792,13 +1806,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/sv/flint-mi-1545-oklahoma.jpg": {
-      "fp": "111347:56393a2dc46d31810a3b49061ef9b34be993e024",
-      "h": 480,
-      "out": "images/cards/flint-mi-1545-oklahoma-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/sv/jackson-ms-2112-paden.jpg": {
       "fp": "123593:cec49510ce473c85d652d613f12052c6e9eb5ff0",
       "h": 480,
@@ -1859,13 +1866,6 @@
       "fp": "87318:77eadb68728798879e5bb673914241ceee597c07",
       "h": 480,
       "out": "images/cards/stlouis-mo-4627-maffitt-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/sv/stlouis-mo-6013-lucille.jpg": {
-      "fp": "113721:096a74f9ce0b7e451832e837561f2efdf051550c",
-      "h": 480,
-      "out": "images/cards/stlouis-mo-6013-lucille-480.webp",
       "w": 480,
       "w320": 320
     },

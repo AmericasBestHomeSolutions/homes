@@ -6232,12 +6232,12 @@ const HOMES = [
     termText:       "30-year owner financing (contract for deed)",
 
     heroPhoto: "",
-    photos:    [],
-    hasPhoto: false,
-    photoCount: 0,
+    photos:    ["images/stlouis-mo-6013-lucille-1.jpg", "images/stlouis-mo-6013-lucille-2.jpg", "images/stlouis-mo-6013-lucille-3.jpg", "images/stlouis-mo-6013-lucille-4.jpg", "images/stlouis-mo-6013-lucille-5.jpg", "images/stlouis-mo-6013-lucille-6.jpg", "images/stlouis-mo-6013-lucille-7.jpg", "images/stlouis-mo-6013-lucille-8.jpg", "images/stlouis-mo-6013-lucille-9.jpg", "images/stlouis-mo-6013-lucille-10.jpg", "images/stlouis-mo-6013-lucille-11.jpg", "images/stlouis-mo-6013-lucille-12.jpg"],
+    hasPhoto: true,
+    photoCount: 13,
     cardPhoto: "images/cards/stlouis-mo-6013-lucille-480.webp",
     cardWidth: 480,
-    cardHeight: 480,
+    cardHeight: 640,
     cardW320: 320,
   },
   {
@@ -6402,12 +6402,12 @@ const HOMES = [
     termText:       "30-year owner financing (contract for deed)",
 
     heroPhoto: "",
-    photos:    [],
-    hasPhoto: false,
-    photoCount: 0,
+    photos:    ["images/flint-mi-1545-oklahoma-1.jpg", "images/flint-mi-1545-oklahoma-2.jpg", "images/flint-mi-1545-oklahoma-3.jpg", "images/flint-mi-1545-oklahoma-4.jpg", "images/flint-mi-1545-oklahoma-5.jpg", "images/flint-mi-1545-oklahoma-6.jpg", "images/flint-mi-1545-oklahoma-7.jpg", "images/flint-mi-1545-oklahoma-8.jpg", "images/flint-mi-1545-oklahoma-9.jpg", "images/flint-mi-1545-oklahoma-10.jpg", "images/flint-mi-1545-oklahoma-11.jpg", "images/flint-mi-1545-oklahoma-12.jpg", "images/flint-mi-1545-oklahoma-13.jpg", "images/flint-mi-1545-oklahoma-14.jpg", "images/flint-mi-1545-oklahoma-15.jpg"],
+    hasPhoto: true,
+    photoCount: 16,
     cardPhoto: "images/cards/flint-mi-1545-oklahoma-480.webp",
     cardWidth: 480,
-    cardHeight: 480,
+    cardHeight: 640,
     cardW320: 320,
   },
   {

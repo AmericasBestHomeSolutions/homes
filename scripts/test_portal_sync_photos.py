@@ -34,7 +34,8 @@ class Links(unittest.TestCase):
                     "https://photos.google.com/share/AF1Qip?key=k",
                     "https://share.icloud.com/photos/0a4nmaDyBTNFiPFmprj4Z5rQA",
                     "https://www.icloud.com/sharedalbum/#B0aGWZuqDGQ8Xy_-",
-                    "https://www.icloud.com/photos/#/icloudlinks/02cVAr6TXcH5sr7O0gBJLeUFw"):
+                    "https://www.icloud.com/photos/#/icloudlinks/02cVAr6TXcH5sr7O0gBJLeUFw",
+                    "https://photos.icloud.com/shared/album/02cVAr6TXcH5sr7O0gBJLeUFw_g"):
             self.assertTrue(ps.readable(url), url)
 
     def test_unreadable_kept_for_browser_pass(self):

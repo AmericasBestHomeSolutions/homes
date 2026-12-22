@@ -102,7 +102,7 @@ PHOTOS_HEADER = "photos link"             # Grok Bot's portal backup writes the 
 NOTE_RANGE = "'Portal Backup'!R:R"       # Listing note: only photo links are taken from it, the text is never published
 WA_ADDR_RANGE = "'WhatsApp Intel'!B:D"    # Address, City, ST
 WA_PHOTO_RANGE = "'WhatsApp Intel'!J:J"   # Photos: album links posted in the group (only links are kept)
-MAX_PHOTO_HOMES = 15   # homes whose albums are downloaded per run; the rest wait for the next run
+MAX_PHOTO_HOMES = 100  # homes whose albums are downloaded per run; the rest wait for the next run
 PHOTO_BUDGET_S = 600   # stop starting new album downloads after 10 minutes (workflow timeout is 20)
 PORTAL_COLUMNS = ("Portal PROP id", "Address", "City", "State", "Zip", "Status", "Beds", "Baths", "Sqft",
                   "Price", "Down payment", "Monthly payment", "Date listed", "Portal photos", "Photo links")
@@ -380,7 +380,7 @@ def whitelist(rows: list[dict]) -> list[dict]:
 SHORT_HOSTS = {"bit.ly", "www.bit.ly"}   # resolved at download time; used only if it lands on Drive/Dropbox
 LINK_RE = re.compile(r"https?://[^\s\"'<>]+")
 MAX_PHOTOS = 15
-MAX_SIDE = 1280        # same as the existing images/ files (960x1280 portrait, progressive JPEG)
+MAX_SIDE = 1080        # keeps the published site under GitHub Pages' 1 GB limit
 UA = {"User-Agent": "Mozilla/5.0 (portal-sync; +https://getownerfinancedhomes.com)"}
 
 
@@ -732,9 +732,9 @@ def save_photos(root: Path, hid: str, blobs: list[bytes]) -> list[str]:
                 im = ImageOps.exif_transpose(im).convert("RGB")
                 im.thumbnail((MAX_SIDE, MAX_SIDE))
                 n = len(saved) + 1
-                im.save(root / "images" / f"{hid}-{n}.jpg", "JPEG", quality=80, optimize=True, progressive=True)
+                im.save(root / "images" / f"{hid}-{n}.jpg", "JPEG", quality=72, optimize=True, progressive=True)
                 if n == 1 and not (root / "images" / f"{hid}.jpg").is_file():
-                    im.save(root / "images" / f"{hid}.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+                    im.save(root / "images" / f"{hid}.jpg", "JPEG", quality=76, optimize=True, progressive=True)
                 saved.append(f"images/{hid}-{n}.jpg")
         except Exception:
             continue   # HEIC, video or a broken file

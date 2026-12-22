@@ -13,7 +13,7 @@ const CONTACT = {
   makeWebhook: "https://hook.us2.make.com/h9jsckkipxxm4ngezfzldtflx4y2efo9",
 };
 
-/* --- the homes (276 live, rebuilt from master published 2026-12-06) --- */
+/* --- the homes (278 live, rebuilt from master published 2026-12-06) --- */
 const HOMES = [
   {
     id: "eaststlouis-il-2008-61st",
@@ -7995,6 +7995,62 @@ const HOMES = [
     cardPhoto: "images/cards/suffolk-va-541-wilson-480.webp",
     cardWidth: 480,
     cardHeight: 360,
+    cardW320: 320,
+  },
+  {
+    id: "decatur-il-1523-morgan",
+    address:     "1523 N Morgan Ave",
+    copy:        "$775 a month and $2,500 to move in. This 3-bedroom, 1-bath home in Decatur, IL with about 1,072 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $74,469, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    city:  "Decatur",
+    state: "IL",
+    beds:  3,
+    baths: 1,
+    sqft:  "1072",
+    lat:   39.857227,
+    lng:   -88.948495,
+    geo:   "exact",
+    status: "Available",
+
+    monthlyPayment: 775,
+    moveIn:         2500,
+    lockedPrice:    74469,
+    termText:       "30-year owner financing (contract for deed)",
+
+    heroPhoto: "",
+    photos:    [],
+    hasPhoto: false,
+    photoCount: 0,
+    cardPhoto: "images/cards/decatur-il-1523-morgan-480.webp",
+    cardWidth: 480,
+    cardHeight: 480,
+    cardW320: 320,
+  },
+  {
+    id: "stlouis-mo-1526-linton",
+    address:     "1526 East Linton Ave",
+    copy:        "$799 a month and $4,495 to move in. This 3-bedroom, 3-bath home in Saint Louis, MO with about 1,013 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $89,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    city:  "Saint Louis",
+    state: "MO",
+    beds:  3,
+    baths: 3,
+    sqft:  "1013",
+    lat:   38.67543,
+    lng:   -90.211297,
+    geo:   "exact",
+    status: "Available",
+
+    monthlyPayment: 799,
+    moveIn:         4495,
+    lockedPrice:    89000,
+    termText:       "30-year owner financing (contract for deed)",
+
+    heroPhoto: "",
+    photos:    [],
+    hasPhoto: false,
+    photoCount: 0,
+    cardPhoto: "images/cards/stlouis-mo-1526-linton-480.webp",
+    cardWidth: 480,
+    cardHeight: 480,
     cardW320: 320,
   },
 ];

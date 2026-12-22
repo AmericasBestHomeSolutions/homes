@@ -140,5 +140,7 @@ const LISTED_ON = {
   "suffolk-va-300-lummis": "2026-12-21",
   "suffolk-va-304-wellons": "2026-12-21",
   "suffolk-va-312-hollywood": "2026-12-21",
-  "suffolk-va-541-wilson": "2026-12-21"
+  "suffolk-va-541-wilson": "2026-12-21",
+  "decatur-il-1523-morgan": "2026-12-22",
+  "stlouis-mo-1526-linton": "2026-12-22"
 };

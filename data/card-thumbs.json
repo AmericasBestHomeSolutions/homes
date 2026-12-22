@@ -1778,6 +1778,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/sv/decatur-il-1523-morgan.jpg": {
+      "fp": "101774:d47db4ef9cab3db2339a43f78f78f067ce8cf60e",
+      "h": 480,
+      "out": "images/cards/decatur-il-1523-morgan-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/sv/decatur-il-1613-johns.jpg": {
       "fp": "131517:fc929d80cf75dd905ab783e31cff046fef97f84d",
       "h": 480,
@@ -1824,6 +1831,13 @@
       "fp": "115955:0cb14e0d8e45e31653f02e5674bd8dd5de4089ae",
       "h": 480,
       "out": "images/cards/marion-in-1523-marion-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/stlouis-mo-1526-linton.jpg": {
+      "fp": "91133:57a93e7108d5006bdd65e01493b94dae7be77817",
+      "h": 480,
+      "out": "images/cards/stlouis-mo-1526-linton-480.webp",
       "w": 480,
       "w320": 320
     },

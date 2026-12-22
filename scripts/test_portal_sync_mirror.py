@@ -68,5 +68,18 @@ class Mirror(unittest.TestCase):
         self.assertIn("Held by the CRM", text)
 
 
+class CrmPendingStaysListed(unittest.TestCase):
+    def test_a_listed_home_the_crm_marks_pending_gets_the_badge(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "homes.js").write_text(HOMES_JS, encoding="utf-8")
+            portal = ps.whitelist([prow("2207 K St", "Barling", "AR")])
+            feed = {"barling-ar-2207-k": "Pending"}
+            plan = ps.plan(root, portal, ps.crm_rows_from_feed(feed, portal), [], feed)
+            ps.apply(root, plan, "en", geocoder=lambda *a: None)
+            block = ps.blocks((root / "homes.js").read_text(encoding="utf-8"))["barling-ar-2207-k"].group(0)
+            self.assertEqual(ps.field(block, "status"), "Pending")
+
+
 if __name__ == "__main__":
     unittest.main()

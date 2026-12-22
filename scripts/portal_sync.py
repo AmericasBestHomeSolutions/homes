@@ -1312,7 +1312,8 @@ def plan(root: Path, portal_rows: list[dict], crm_rows: list[dict], wa: list[dic
             if status.lower() == "available" and crm_status:   # the CRM's Sold / Pending beats the portal's Available
                 why = "pending" if re.search(r"(?i)pending", str(crm_status)) and not re.search(r"(?i)sold|deposit", str(crm_status)) else "sold"
                 out["retire"].append({"id": sid, "why": why, "address": row["Address"]})
-                out["held"].append(f"{sid}  portal Available, the CRM says {crm_status}; taken off the site")
+                out["held"].append(f"{sid}  portal Available, the CRM says {crm_status}; "
+                                   + ("shown as Pending" if why == "pending" else "taken off the site"))
                 continue
             if status.lower() in ("available", "pending") and (field(block, "photos") or "[]").strip() == "[]":
                 out["photos"].append(photo_item(sid, row))
@@ -1398,7 +1399,8 @@ def feed_closes(out: dict, site: dict, status_feed: dict[str, str] | None, porta
         return
     for sid, st in todo:
         out["retire"].append({"id": sid, "why": st.lower(), "address": field(site[sid].group(0), "address") or sid})
-        out["held"].append(f"{sid}  the CRM status feed says {st}; taken off the site")
+        out["held"].append(f"{sid}  the CRM status feed says {st}; "
+                           + ("shown as Pending" if st == "Pending" else "taken off the site"))
     out["status_feed"]["closed"] = len(todo)
 
 
@@ -1511,7 +1513,8 @@ def apply(root: Path, p: dict, lang: str, geocoder=geocode) -> None:
         m = fresh.get(item["id"])
         if m:
             text = text.replace(m.group(0), set_field(m.group(0), "status", "Available"), 1)
-    for item in p.get("pending") or []:
+    # A CRM Pending keeps the home listed with the badge; only Sold comes down (sold_policy below skips pending).
+    for item in (p.get("pending") or []) + [r for r in p["retire"] if r["why"] == "pending"]:
         fresh = blocks(text)
         m = fresh.get(item["id"])
         if not m:

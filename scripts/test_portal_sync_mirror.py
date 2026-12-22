@@ -42,6 +42,14 @@ class Mirror(unittest.TestCase):
         other = prow("55 New St", "Decatur", "IL", prop="PROP-1")
         self.assertEqual(len(pick([mrow("55 New St", "PROP-9")], [other])), 1)
 
+    def test_a_leftover_backup_row_does_not_hide_a_relisted_home(self):
+        old = prow("55 New St", "Peoria", "IL", prop="OLD", status="Not in portal")
+        self.assertEqual(len(pick([mrow("55 New St", "PROP-9")], [old])), 1)
+
+    def test_one_area_two_city_names_is_one_home(self):
+        backup = prow("12 Oak St", "Centreville", "IL", prop="A", status="Sold")
+        self.assertEqual(pick([mrow("12 Oak St", "B", city="Cahokia Heights")], [backup]), [])
+
     def test_old_future_and_gone_rows_are_never_available(self):
         rows = [mrow("55 New St", "PROP-9", days_old=4), mrow("56 New St", "PROP-8", days_old=-30),
                 mrow("57 New St", "PROP-7", gone="2026-12-01")]

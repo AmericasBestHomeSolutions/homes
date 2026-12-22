@@ -103,7 +103,7 @@ PORTAL_RANGE = "'Portal Backup'!A:M"     # stops before Lockbox code (N)
 HEADER_RANGE = "'Portal Backup'!1:1"     # header names only, to find the 'Photos link' column
 MIRROR_RANGE = "'Portal Mirror'!A:T"   # the Mac's daily list of the portal: no code, seller or phone columns
 MIRROR_MAX_AGE_DAYS = 3                 # a row last seen longer ago could offer a home that has since sold
-MIRROR_CITY_AREAS = ({"eaststlouis", "cahokia", "cahokiaheights"},)   # one area, named differently by the CRM and Talo
+MIRROR_CITY_AREAS = ({"eaststlouis", "cahokia", "cahokiaheights", "centreville", "alorton"},)   # one area, named differently by the CRM and Talo
 PHOTOS_HEADER = "photos link"             # Grok Bot's portal backup writes the portal's photos link here
 NOTE_RANGE = "'Portal Backup'!R:R"       # Listing note: only photo links are taken from it, the text is never published
 WA_ADDR_RANGE = "'WhatsApp Intel'!B:D"    # Address, City, ST
@@ -251,7 +251,7 @@ def mirror_rows(rows: list[dict], portal_rows: list[dict], today: date) -> list[
         return (number, street, area, state.strip().lower()) if number and street else None
 
     def status_of(r):
-        if r.get("Gone since"):
+        if r.get("Gone since") and r.get("Status", "").strip().lower() != "sold":   # sold keeps its sold card
             return "Not in portal"
         try:
             age = (today - date.fromisoformat(r.get("Last seen", ""))).days
@@ -260,7 +260,8 @@ def mirror_rows(rows: list[dict], portal_rows: list[dict], today: date) -> list[
         return r.get("Status", "") if -1 <= age <= MIRROR_MAX_AGE_DAYS else ""
 
     ids = {r["Portal PROP id"] for r in portal_rows if r["Portal PROP id"]}
-    places = {place(r["Address"], r["City"], r["State"]) for r in portal_rows}
+    places = {place(r["Address"], r["City"], r["State"]) for r in portal_rows   # a leftover row hides nothing
+              if r["Status"].strip().lower() not in ("", "not in portal")}
     out = []
     for r in rows:
         pid, address, state = r.get("Portal ID", ""), r.get("Street Address", ""), r.get("State", "")
@@ -1765,7 +1766,7 @@ def main(argv=None) -> int:
     if len(p["retire"]) > MAX_RETIRE and not a.force:
         raise SystemExit(f"{len(p['retire'])} homes would be retired (> {MAX_RETIRE}); refusing without --force.")
     pending = [x for x in p["photos"] if x["links"] or gallery_on_disk(a.site, x["id"])]
-    if not a.dry_run and (p["add"] or p["update"] or p["retire"] or p["reopen"] or pending):
+    if not a.dry_run and (p["add"] or p["update"] or p["retire"] or p["reopen"] or p["pending"] or pending):
         apply(a.site, p, a.lang)
     if not a.dry_run:
         p["streetview"] = streetview_into(a.site)

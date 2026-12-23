@@ -217,23 +217,6 @@
         "rental_en": null,
         "rental_es": null
       }
-    },
-    "centreville-il-112-88th": {
-      "condition": {
-        "electrical": {
-          "status": "reported",
-          "en": "Needs electrical and mechanical work",
-          "es": "Necesita trabajo eléctrico y mecánico",
-          "source": "listing note",
-          "as_of": "2026-11-25"
-        }
-      },
-      "fit": {
-        "family_en": null,
-        "family_es": null,
-        "rental_en": null,
-        "rental_es": null
-      }
     }
   }
 }

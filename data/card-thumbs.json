@@ -91,13 +91,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/cahokia-il-1320-williams.jpg": {
-      "fp": "367652:924b3036cc80172fa9c5c360bd91df21a9b9d4fb",
-      "h": 640,
-      "out": "images/cards/cahokia-il-1320-williams-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/cahokia-il-1922-harvest.jpg": {
       "fp": "287789:e360b3ed35142247c7d78698341fd28da4a76d23",
       "h": 640,
@@ -172,13 +165,6 @@
       "fp": "385389:08ff93b6db79fa6d4b68b1cc18763d0f3b197ecf",
       "h": 640,
       "out": "images/cards/centralia-il-1119-brookside-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/centreville-il-112-88th.jpg": {
-      "fp": "352451:c4928e968c5c013a87b2f7b3291d89fb2caaf600",
-      "h": 360,
-      "out": "images/cards/centreville-il-112-88th-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -508,13 +494,6 @@
       "fp": "192770:3b521804585787f7f2e2100b04bc2a31aa716eae",
       "h": 640,
       "out": "images/cards/decatur-il-1830-lowber-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/decatur-il-1908-union.jpg": {
-      "fp": "319583:0a9ccfbb91d15c42d6dc914ca15ac235221734f3",
-      "h": 640,
-      "out": "images/cards/decatur-il-1908-union-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1001,13 +980,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/flint-mi-1545-oklahoma.jpg": {
-      "fp": "198406:75dbbc2c58835067f865a95fab72e65ff325caed",
-      "h": 640,
-      "out": "images/cards/flint-mi-1545-oklahoma-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/flint-mi-1733-polly.jpg": {
       "fp": "86263:6694b72bed1a36a93049985b05ed56838a55aba2",
       "h": 640,
@@ -1278,13 +1250,6 @@
       "fp": "108595:ed1330508f0b73fe4c76b8cecb39521de5b62cc2",
       "h": 640,
       "out": "images/cards/newportnews-va-14557-old-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/newportnews-va-655-ivy.jpg": {
-      "fp": "97325:169678cae0fa4bf0b5357a77f1068d7e808cd2f9",
-      "h": 640,
-      "out": "images/cards/newportnews-va-655-ivy-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1806,6 +1771,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/sv/ferguson-mo-342-dade.jpg": {
+      "fp": "93241:66a9192b0f43a209fadb36b3211364ca4ca1db1a",
+      "h": 480,
+      "out": "images/cards/ferguson-mo-342-dade-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/sv/jackson-ms-2112-paden.jpg": {
       "fp": "123593:cec49510ce473c85d652d613f12052c6e9eb5ff0",
       "h": 480,
@@ -1908,13 +1880,6 @@
       "fp": "103767:034a8794af84f988269914d5d6fa66d0f5973137",
       "h": 357,
       "out": "images/cards/winchester-in-542-wall-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/witt-il-529-2nd.jpg": {
-      "fp": "311892:b5e7f366e96090307017fcf72ee5dbb663727da1",
-      "h": 640,
-      "out": "images/cards/witt-il-529-2nd-480.webp",
       "w": 480,
       "w320": 320
     },

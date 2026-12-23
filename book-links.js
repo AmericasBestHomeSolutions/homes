@@ -13,7 +13,6 @@ const BOOK_HREF = {
   "cahokia-il-11-delores": "/book/11-delores",
   "cahokia-il-1106-st": "/book/1106-st",
   "cahokia-il-1140-saint": "/book/1140-saint",
-  "cahokia-il-1320-williams": "/book/1320-williams",
   "cahokia-il-1922-harvest": "/book/1922-harvest",
   "cahokia-il-34-saint": "/book/34-saint",
   "cahokia-il-608-saint": "/book/608-saint",
@@ -75,7 +74,6 @@ const BOOK_HREF = {
   "decatur-il-1771-union": "/book/1771-union",
   "decatur-il-1825-church": "/book/1825-church",
   "decatur-il-1830-lowber": "/book/1830-lowber",
-  "decatur-il-1908-union": "/book/1908-union",
   "decatur-il-1931-edwards": "/book/1931-edwards",
   "decatur-il-1963-31st": "/book/1963-31st",
   "decatur-il-1975-st": "/book/1975-st",
@@ -144,9 +142,9 @@ const BOOK_HREF = {
   "eaststlouis-il-6401-church": "/book/6401-church",
   "eaststlouis-il-826-82nd": "/book/826-82nd",
   "evansville-in-731-florida": "/book/731-florida",
+  "ferguson-mo-342-dade": "/book/342-dade",
   "flint-mi-1038-marengo": "/book/1038-marengo",
   "flint-mi-1206-markham": "/book/1206-markham",
-  "flint-mi-1545-oklahoma": "/book/1545-oklahoma",
   "flint-mi-1733-polly": "/book/1733-polly",
   "flint-mi-1817-nebraska": "/book/1817-nebraska",
   "flint-mi-2014-dayton": "/book/2014-dayton",
@@ -190,7 +188,6 @@ const BOOK_HREF = {
   "muncie-in-1630-elm": "/book/1630-elm",
   "newportnews-va-1127-26th": "/book/1127-26th",
   "newportnews-va-14557-old": "/book/14557-old",
-  "newportnews-va-655-ivy": "/book/655-ivy",
   "nokomis-il-304-spruce": "/book/304-spruce",
   "peoria-il-1205-sheridan": "/book/1205-sheridan",
   "peoria-il-1610-lydia": "/book/1610-lydia",
@@ -267,11 +264,10 @@ const BOOK_HREF = {
   "toledo-oh-2-riverside": "/book/2-riverside",
   "washingtonpark-il-5617-warren": "/book/5617-warren",
   "winchester-in-542-wall": "/book/542-wall",
-  "witt-il-529-2nd": "/book/529-2nd",
   "woodriver-il-110-12th": "/book/110-12th",
   "woodriver-il-46-eckhard": "/book/46-eckhard"
 };
-const BOOK_CLOSED = ["centreville-il-112-88th", "detroit-mi-4510-fairview", "nokomis-il-435-cedar", "peoria-il-1214-butler", "peoria-il-2107-wiswall", "peoria-il-2511-madison", "stlouis-mo-4627-maffitt", "zeigler-il-105-baggott"];
+const BOOK_CLOSED = ["detroit-mi-4510-fairview", "nokomis-il-435-cedar", "peoria-il-1214-butler", "peoria-il-2107-wiswall", "peoria-il-2511-madison", "stlouis-mo-4627-maffitt", "zeigler-il-105-baggott"];
 const BOOK_CRM = "https://owner.getownerfinancedhomes.com/book";
 function bookHref(homeId){
   if(BOOK_CLOSED.indexOf(homeId) !== -1) return encodeURIComponent(homeId) + '.html';

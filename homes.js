@@ -13,7 +13,7 @@ const CONTACT = {
   makeWebhook: "https://hook.us2.make.com/h9jsckkipxxm4ngezfzldtflx4y2efo9",
 };
 
-/* --- the homes (293 live, rebuilt from master published 2026-12-06) --- */
+/* --- the homes (294 live, rebuilt from master published 2026-12-06) --- */
 const HOMES = [
   {
     id: "eaststlouis-il-2008-61st",
@@ -8481,6 +8481,35 @@ const HOMES = [
     cardPhoto: "images/cards/stlouis-mo-5461-hamilton-480.webp",
     cardWidth: 480,
     cardHeight: 215,
+    cardW320: 320,
+  },
+  {
+    id: "peoria-il-2313-wiswall",
+    address:     "2313 W Wiswall St",
+    zip:         "61605",
+    copy:        "$750 a month and $1,000 to move in. This 2-bedroom, 1-bath home in Peoria, IL with about 759 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $59,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    city:  "Peoria",
+    state: "IL",
+    beds:  2,
+    baths: 1,
+    sqft:  "759",
+    lat:   40.680535,
+    lng:   -89.629156,
+    geo:   "exact",
+    status: "Available",
+
+    monthlyPayment: 750,
+    moveIn:         1000,
+    lockedPrice:    59000,
+    termText:       "30-year owner financing (contract for deed)",
+
+    heroPhoto: "",
+    photos:    ["images/peoria-il-2313-wiswall-1.jpg", "images/peoria-il-2313-wiswall-2.jpg", "images/peoria-il-2313-wiswall-3.jpg", "images/peoria-il-2313-wiswall-4.jpg", "images/peoria-il-2313-wiswall-5.jpg", "images/peoria-il-2313-wiswall-6.jpg", "images/peoria-il-2313-wiswall-7.jpg", "images/peoria-il-2313-wiswall-8.jpg", "images/peoria-il-2313-wiswall-9.jpg", "images/peoria-il-2313-wiswall-10.jpg", "images/peoria-il-2313-wiswall-11.jpg", "images/peoria-il-2313-wiswall-12.jpg", "images/peoria-il-2313-wiswall-13.jpg", "images/peoria-il-2313-wiswall-14.jpg", "images/peoria-il-2313-wiswall-15.jpg"],
+    hasPhoto: true,
+    photoCount: 16,
+    cardPhoto: "images/cards/peoria-il-2313-wiswall-480.webp",
+    cardWidth: 480,
+    cardHeight: 360,
     cardW320: 320,
   },
 ];

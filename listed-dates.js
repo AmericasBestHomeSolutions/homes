@@ -160,5 +160,6 @@ const LISTED_ON = {
   "barling-ar-2207-k": "2026-12-24",
   "carbondale-il-615-almond": "2026-12-24",
   "eaststlouis-il-2120-st": "2026-12-24",
-  "stlouis-mo-5461-hamilton": "2026-12-24"
+  "stlouis-mo-5461-hamilton": "2026-12-24",
+  "peoria-il-2313-wiswall": "2026-12-24"
 };

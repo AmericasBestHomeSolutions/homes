@@ -216,6 +216,7 @@ const BOOK_HREF = {
   "peoria-il-2012-marquette": "/book/2012-marquette",
   "peoria-il-2112-gale": "/book/2112-gale",
   "peoria-il-2309-malone": "/book/2309-malone",
+  "peoria-il-2313-wiswall": "/book/2313-wiswall",
   "peoria-il-404-republic": "/book/404-republic",
   "peoria-il-422-louisa": "/book/422-louisa",
   "peoria-il-601-alexander": "/book/601-alexander",

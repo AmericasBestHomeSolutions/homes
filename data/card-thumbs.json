@@ -1386,6 +1386,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/peoria-il-2313-wiswall.jpg": {
+      "fp": "224909:6c247e281d21f2f2caa4b2f605ff752c9d654e1b",
+      "h": 360,
+      "out": "images/cards/peoria-il-2313-wiswall-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/peoria-il-2511-madison.jpg": {
       "fp": "192900:5943f073244953ca1089c99f9cb55bf6fc543142",
       "h": 640,

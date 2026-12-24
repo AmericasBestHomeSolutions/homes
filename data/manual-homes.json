@@ -15,7 +15,7 @@
    "listed": "2026-12-23",
    "status": "Available",
    "duplex": true,
-   "text_to_tour": true,
+   "text_to_tour": false,
    "photos_link": ""
   },
   {
@@ -31,7 +31,7 @@
    "listed": "2026-12-23",
    "status": "Available",
    "duplex": true,
-   "text_to_tour": true,
+   "text_to_tour": false,
    "photos_link": ""
   },
   {
@@ -47,7 +47,7 @@
    "listed": "2026-12-23",
    "status": "Available",
    "duplex": true,
-   "text_to_tour": true,
+   "text_to_tour": false,
    "photos_link": ""
   },
   {
@@ -63,7 +63,7 @@
    "listed": "2026-12-23",
    "status": "Available",
    "duplex": true,
-   "text_to_tour": true,
+   "text_to_tour": false,
    "photos_link": ""
   },
   {
@@ -79,7 +79,7 @@
    "listed": "2026-12-23",
    "status": "Available",
    "duplex": false,
-   "text_to_tour": true,
+   "text_to_tour": false,
    "photos_link": ""
   },
   {
@@ -95,7 +95,7 @@
    "listed": "2026-12-23",
    "status": "Available",
    "duplex": false,
-   "text_to_tour": true,
+   "text_to_tour": false,
    "photos_link": ""
   },
   {
@@ -111,7 +111,7 @@
    "listed": "2026-12-23",
    "status": "Available",
    "duplex": false,
-   "text_to_tour": true,
+   "text_to_tour": false,
    "photos_link": ""
   },
   {
@@ -127,7 +127,7 @@
    "listed": "2026-12-23",
    "status": "Available",
    "duplex": false,
-   "text_to_tour": true,
+   "text_to_tour": false,
    "photos_link": ""
   },
   {
@@ -143,7 +143,7 @@
    "listed": "2026-12-23",
    "status": "Available",
    "duplex": false,
-   "text_to_tour": true,
+   "text_to_tour": false,
    "photos_link": ""
   },
   {
@@ -159,7 +159,7 @@
    "listed": "2026-12-23",
    "status": "Available",
    "duplex": false,
-   "text_to_tour": true,
+   "text_to_tour": false,
    "photos_link": ""
   },
   {
@@ -175,7 +175,7 @@
    "listed": "2026-12-23",
    "status": "Available",
    "duplex": false,
-   "text_to_tour": true,
+   "text_to_tour": false,
    "photos_link": ""
   }
  ]

@@ -161,5 +161,7 @@ const LISTED_ON = {
   "carbondale-il-615-almond": "2026-12-24",
   "eaststlouis-il-2120-st": "2026-12-24",
   "stlouis-mo-5461-hamilton": "2026-12-24",
-  "peoria-il-2313-wiswall": "2026-12-24"
+  "peoria-il-2313-wiswall": "2026-12-24",
+  "birmingham-al-4501-37th": "2026-12-24",
+  "stlouis-mo-1919-belt": "2026-12-24"
 };

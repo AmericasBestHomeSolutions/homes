@@ -1799,6 +1799,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/sv/birmingham-al-4501-37th.jpg": {
+      "fp": "100104:a2ca21b1b96564c8c499c48dd96ff01a56d62a20",
+      "h": 480,
+      "out": "images/cards/birmingham-al-4501-37th-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/sv/carbondale-il-615-almond.jpg": {
       "fp": "142103:5f837f96ad661e464c766597b5484161679c555b",
       "h": 480,
@@ -1964,6 +1971,13 @@
       "fp": "106210:30a280f8c98efce8d65d8e1203ddce39d2b10e21",
       "h": 480,
       "out": "images/cards/stlouis-mo-1801-engelholm-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/stlouis-mo-1919-belt.jpg": {
+      "fp": "75179:1c1c1d962a583f822f1dfe971c46f4b4dcce426c",
+      "h": 480,
+      "out": "images/cards/stlouis-mo-1919-belt-480.webp",
       "w": 480,
       "w320": 320
     },

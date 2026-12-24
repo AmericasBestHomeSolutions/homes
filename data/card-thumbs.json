@@ -42,6 +42,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/barling-ar-2207-k.jpg": {
+      "fp": "71569:cdd857767ae500f9a3f0e34b0180f5b962770965",
+      "h": 396,
+      "out": "images/cards/barling-ar-2207-k-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/belleville-il-304-revere.jpg": {
       "fp": "326698:c96a82872a1a41db930cc664a5f657e510e341e0",
       "h": 360,
@@ -1768,6 +1775,13 @@
       "fp": "157801:a83327b3f2e6e043ac632c6adb7b9442ade6e31b",
       "h": 360,
       "out": "images/cards/suffolk-va-541-wilson-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/carbondale-il-615-almond.jpg": {
+      "fp": "142103:5f837f96ad661e464c766597b5484161679c555b",
+      "h": 480,
+      "out": "images/cards/carbondale-il-615-almond-480.webp",
       "w": 480,
       "w320": 320
     },

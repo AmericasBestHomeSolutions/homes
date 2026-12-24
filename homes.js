@@ -13,7 +13,7 @@ const CONTACT = {
   makeWebhook: "https://hook.us2.make.com/h9jsckkipxxm4ngezfzldtflx4y2efo9",
 };
 
-/* --- the homes (289 live, rebuilt from master published 2026-12-06) --- */
+/* --- the homes (291 live, rebuilt from master published 2026-12-06) --- */
 const HOMES = [
   {
     id: "eaststlouis-il-2008-61st",
@@ -8368,6 +8368,63 @@ const HOMES = [
     cardHeight: 640,
     cardW320: 320,
   },
+  {
+    id: "barling-ar-2207-k",
+    address:     "2207 K St.",
+    zip:         "72923",
+    copy:        "$699 a month and $1,500 to move in. This 2-bedroom, 2-bath home in Barling, AR with about 955 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $75,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    city:  "Barling",
+    state: "AR",
+    beds:  2,
+    baths: 2,
+    sqft:  "955",
+    lat:   35.335681,
+    lng:   -94.318846,
+    geo:   "exact",
+    status: "Available",
+
+    monthlyPayment: 699,
+    moveIn:         1500,
+    lockedPrice:    75000,
+    termText:       "30-year owner financing (contract for deed)",
+
+    heroPhoto: "",
+    photos:    ["images/barling-ar-2207-k-1.jpg", "images/barling-ar-2207-k-2.jpg", "images/barling-ar-2207-k-3.jpg", "images/barling-ar-2207-k-4.jpg", "images/barling-ar-2207-k-5.jpg", "images/barling-ar-2207-k-6.jpg", "images/barling-ar-2207-k-7.jpg", "images/barling-ar-2207-k-8.jpg", "images/barling-ar-2207-k-9.jpg", "images/barling-ar-2207-k-10.jpg", "images/barling-ar-2207-k-11.jpg", "images/barling-ar-2207-k-12.jpg", "images/barling-ar-2207-k-13.jpg", "images/barling-ar-2207-k-14.jpg", "images/barling-ar-2207-k-15.jpg"],
+    hasPhoto: true,
+    photoCount: 16,
+    cardPhoto: "images/cards/barling-ar-2207-k-480.webp",
+    cardWidth: 480,
+    cardHeight: 396,
+    cardW320: 320,
+  },
+  {
+    id: "carbondale-il-615-almond",
+    address:     "615 N Almond St",
+    copy:        "$895 a month and $2,500 to move in. This 2-bedroom, 1-bath home in Carbondale, IL with about 900 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $82,500, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    city:  "Carbondale",
+    state: "IL",
+    beds:  2,
+    baths: 1,
+    sqft:  "900",
+    lat:   37.732758,
+    lng:   -89.224132,
+    geo:   "exact",
+    status: "Available",
+
+    monthlyPayment: 895,
+    moveIn:         2500,
+    lockedPrice:    82500,
+    termText:       "30-year owner financing (contract for deed)",
+
+    heroPhoto: "",
+    photos:    [],
+    hasPhoto: false,
+    photoCount: 0,
+    cardPhoto: "images/cards/carbondale-il-615-almond-480.webp",
+    cardWidth: 480,
+    cardHeight: 480,
+    cardW320: 320,
+  },
 ];
 
 /* --- just sold: city + month only, never an address --- */
@@ -8377,7 +8434,6 @@ const RECENTLY_SOLD = [{"city": "Flint", "state": "MI", "soldOn": "2026-10-17"},
 const SOLD_CARDS = [
   {"street": "West St", "city": "Alexandria", "state": "IN", "photo": "images/sold/qcbexnjufvefjruq.jpg"},
   {"street": "Anderson St", "city": "Alton", "state": "IL", "photo": "images/sold/duasjuezmfekyqds.jpg"},
-  {"street": "K St", "city": "Barling", "state": "AR", "soldOn": "2026-12-08", "photo": "images/sold/fghevypkakxkhkyb.jpg"},
   {"street": "11th St", "city": "Belleville", "state": "IL", "soldOn": "2026-12-15", "photo": "images/sold/wvxgqdztzjdtxxwf.jpg"},
   {"street": "Corbin St", "city": "Bethalto", "state": "IL", "soldOn": "2026-12-07", "photo": "images/sold/pypzptzuayevpsux.jpg"},
   {"street": "7th Street", "city": "Cahokia", "state": "IL", "soldOn": "2026-12-21", "photo": "images/sold/kvbgfgazvdqspmcp.jpg"},

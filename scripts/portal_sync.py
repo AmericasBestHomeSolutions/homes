@@ -124,6 +124,7 @@ STATUS_VALUES = {"available": "Available", "pending": "Pending", "sold": "Sold"}
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 STATUS_MAX_AGE_H = 36  # an older feed is not trusted
 MAX_FEED_CLOSE = 15    # a bad status feed must not empty the site
+MANUAL_HOMES = "data/manual-homes.json"
 DIRECT_STATUS = {"available": "Available", "pending": "Pending", "sold": "Sold", "withdrawn": "Not in portal"}
 
 SITES = {
@@ -427,6 +428,33 @@ def direct_rows(feed: list[dict] | None) -> list[dict]:
         if cond:
             row["Condition"] = cond
         out.append(row)
+    return out
+
+
+DUPLEX_NOTE = {True: ("This is a duplex with two units. The price and payment are for the whole property.",
+                      "Es un dúplex con dos unidades. El precio y el pago son por la propiedad completa.")}
+
+
+def manual_rows(root: Path, known_rows: list[dict]) -> list[dict]:
+    """data/manual-homes.json: homes staff gave us that no feed lists yet, as portal-shaped rows.
+
+    A portal, daily-list or direct row for the same house number, street, city and state takes over."""
+    try:
+        homes = json.loads((Path(root) / MANUAL_HOMES).read_text(encoding="utf-8"))["homes"]
+    except FileNotFoundError:
+        return []
+    known = {home_id(r["Address"], r["City"], r["State"]) for r in known_rows}
+    out = []
+    for h in homes:
+        if home_id(h["address"], h["city"], h["state"]) in known:
+            continue
+        note = DUPLEX_NOTE.get(bool(h.get("duplex")), ("", ""))
+        out.append({"Portal PROP id": "MANUAL", "Address": h["address"], "City": h["city"], "State": h["state"],
+                    "Zip": h.get("zip", ""), "Status": h.get("status", "Available"), "Beds": str(h.get("beds", "")),
+                    "Baths": str(h.get("baths", "")), "Sqft": str(h.get("sqft", "")), "Price": str(h.get("price", "")),
+                    "Down payment": str(h.get("down", "")), "Monthly payment": str(h.get("monthly", "")),
+                    "Date listed": h.get("listed", ""), "Portal photos": h.get("photos_link", ""),
+                    "Photo links": "", "Direct note": note[0], "Direct note es": note[1]})
     return out
 
 
@@ -1802,6 +1830,7 @@ def main(argv=None) -> int:
     # After the portal rows, so a home on both keeps the portal's row unless the direct row is
     # Available and the portal row is not. Two live portal rows are picked by date inside index_portal_rows.
     portal = portal + direct
+    portal = portal + manual_rows(a.site, portal)
     if a.status_json:
         status = read_status_feed(data=json.loads(Path(a.status_json).read_text(encoding="utf-8")))
     else:

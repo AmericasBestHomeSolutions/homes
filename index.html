@@ -1027,7 +1027,7 @@ body.page-search .z-sort,body.page-search .z-chips{margin:4px 16px 0}
 /* These files are not needed to paint the first cards. Load them after the
    load event so they do not delay the first photo. async=false keeps order. */
 window.addEventListener("load", function () {
-  var srcs = ["buyer-search.js","listed-dates.js","visitor-near.js","book-links.js","homes.js","sold-cards.js","homes-map.js","homes-cart.js","site-chrome.js"];
+  var srcs = ["buyer-search.js","listed-dates.js","visitor-near.js","book-links.js","homes.js","featured-homes.js","sold-cards.js","homes-map.js","homes-cart.js","site-chrome.js"];
   var left = srcs.length;
   srcs.forEach(function (src) {
     var s = document.createElement("script");
@@ -1139,7 +1139,9 @@ function startHomePage(){
       (h.sqft && Number(h.sqft)) ? `${Number(h.sqft).toLocaleString()} sqft` : ""
     ].filter(Boolean).join(" | ");
     const pending = isPending(h);
-    const tag = pending ? "" : ((opts && opts.featured && h.featured) ? "Featured" : featureTag(h));
+    const spot = !pending && window.featuredNow && featuredNow([h]).length > 0;
+    const duplex = spot && (FEATURED_HOMES.duplex || []).indexOf(h.id) !== -1;
+    const tag = pending ? "" : (spot || (opts && opts.featured && h.featured) ? "Featured" : featureTag(h));
     const where = [h.address, h.city, h.state].filter(Boolean).join(", ");
     // Same sizes string as CARD_SIZES in scripts/card_photos.py.
     const CARD_SIZES = "(max-width: 860px) calc(100vw - 20px), 480px";
@@ -1177,9 +1179,10 @@ function startHomePage(){
       </div>
       <div class="card-body">
         <div class="card-price"><span class="num">${money(h.monthlyPayment)}</span><span class="per">/mo</span></div>
-        ${h.lockedPrice ? `<div class="card-ask">${money(h.lockedPrice)} price</div>` : ""}
+        ${h.lockedPrice && !(opts && opts.spotRow) ? `<div class="card-ask">${money(h.lockedPrice)} price</div>` : ""}
         <div class="card-specs">${specs}</div>
         <div class="card-where">${where}</div>
+        ${duplex ? `<div class="card-specs">Duplex · whole property</div>` : ""}
         ${h.moveIn ? `<div class="card-down">${money(h.moveIn)} down</div>` : ""}
         <div class="card-avail">${pending ? "Pending · not open for tours" : "Available now"}</div>
         ${miles}
@@ -1261,7 +1264,7 @@ function startHomePage(){
   function rowHTML(title, id, homes){
     if (!homes.length) return "";
     const shown = homes.slice(0, 12);
-    const cards = shown.map((h, i) => cardHTML(h, {eager: i < 1 && id === "row-available"})).join("");
+    const cards = shown.map((h, i) => cardHTML(h, {eager: i < 1 && id === "row-available", spotRow: id === "row-featured"})).join("");
     const more = homes.length > 12 ? `<a class="card see-all" href="/#cities">See all ${homes.length} homes</a>` : "";
     const pendingEnd = id === "row-pending" ? `<a class="card see-all" href="/#listings">See available homes like these</a>` : "";
     return `<section class="home-row" id="${id}"><div class="row-head"><h2>${title}</h2><div class="row-nav"><button type="button" class="row-arrow" data-dir="-1" aria-label="Previous homes">‹</button><button type="button" class="row-arrow" data-dir="1" aria-label="Next homes">›</button></div></div><p class="row-hint">Swipe to see more homes.</p><div class="row-scroller" tabindex="0" aria-label="${title}">${cards}${more}${pendingEnd}</div></section>`;
@@ -1378,7 +1381,9 @@ function startHomePage(){
     if (!$("fQ").value.trim() && !$("fState").value && !$("fCity").value) {
       const available = shown.filter(h => !isPending(h));
       const pending = shown.filter(isPending);
+      const plain = !$("fState").value && !$("fCity").value && !$("fSort").value && !limits.downMin && !limits.downMax && !limits.payMin && !limits.payMax && !limits.bedsMin;
       paintRows([
+        plain && window.featuredNow ? rowHTML("Featured homes", "row-featured", featuredNow(shown)) : "",
         rowHTML("Available now", "row-available", available),
         rowHTML("Pending", "row-pending", pending)
       ]);

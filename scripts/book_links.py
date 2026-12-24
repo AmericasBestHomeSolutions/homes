@@ -28,6 +28,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import urllib.parse
 from pathlib import Path
 
 BOOKING = "https://owner.getownerfinancedhomes.com/book"
@@ -175,7 +176,58 @@ def _addr(rec: dict) -> str:
     return " ".join(line.split())[:120]
 
 
+TEXT_TOUR = {
+    "en": ("Tour {addr}", "Text us and we will set your tour time.", "Text us to book", "Call us",
+           "Hi, I would like to tour {addr}.", "Back to the home"),
+    "es": ("Visite {addr}", "Envíenos un texto y le damos la hora de su visita.", "Textear para agendar", "Llamarnos",
+           "Hola, quiero visitar {addr}.", "Volver a la casa"),
+}
+TEXT_NUMBER = "+15515509906"   # the public business number (CONTACT.phone in homes.js)
+
+
+def text_tour_keys(root: Path) -> set[tuple]:
+    """(address, city, state) of hand-entered homes the booking app does not know yet (data/manual-homes.json)."""
+    try:
+        homes = json.loads((Path(root) / "data" / "manual-homes.json").read_text(encoding="utf-8"))["homes"]
+    except FileNotFoundError:
+        return set()
+    return {(h["address"].lower(), h["city"].lower(), h["state"].lower()) for h in homes if h.get("text_to_tour")}
+
+
+def text_tour_page(lang: str, home_id: str, rec: dict) -> str:
+    title, line, text_us, call, message, back = TEXT_TOUR[lang]
+    addr = _addr(rec) or home_id
+    e = lambda s: html.escape(s, quote=True)  # noqa: E731
+    sms = f"sms:{TEXT_NUMBER}?&body={urllib.parse.quote(message.format(addr=addr))}"
+    button = "display:block;margin:12px 0;padding:14px;border-radius:12px;text-align:center;text-decoration:none;font-weight:700;"
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8"/>
+{MARK}{home_id} text -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>{e(title.format(addr=addr))} | Americas Best Home Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&amp;family=DM+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+</head>
+<body style="margin:0;background:#f4f7fc;color:#15315e;font-family:'DM Sans',system-ui,sans-serif">
+<main style="max-width:26rem;margin:0 auto;padding:32px 20px">
+<img src="/images/brand/logo-mark-480.png" alt="Americas Best Home Solutions" width="72" height="72"/>
+<h1 style="font-family:'Bricolage Grotesque',system-ui,sans-serif">{e(title.format(addr=addr))}</h1>
+<p>{e(line)}</p>
+<a style="{button}background:#e23b3b;color:#fff" href="{e(sms)}">{e(text_us)}</a>
+<a style="{button}border:2px solid #15315e;color:#15315e" href="tel:{TEXT_NUMBER}">{e(call)}</a>
+<p><a style="color:#15315e" href="/{e(home_id)}.html">{e(back)}</a></p>
+</main>
+</body>
+</html>
+"""
+
+
 def page_for(root: Path, home_id: str, rec: dict, lang: str, path: str) -> str:
+    if (rec.get("address", "").lower(), rec.get("city", "").lower(), rec.get("state", "").lower()) in text_tour_keys(root):
+        return text_tour_page(lang, home_id, rec)
     t = SITES[lang]
     target = booking_url(home_id, lang)
     addr = _addr(rec) or home_id

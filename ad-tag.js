@@ -15,5 +15,5 @@
     var href = a.getAttribute("href");
     if (href.indexOf(tail) !== -1) return;
     a.setAttribute("href", href.replace(/([?&]body=)([^&#]*)/, function (m, p, body) { return p + body + tail; }));
-  }, true);
+  });   /* after the link's own handlers: empty-help.js writes the text on click */
 })();

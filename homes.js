@@ -13,7 +13,7 @@ const CONTACT = {
   makeWebhook: "https://hook.us2.make.com/h9jsckkipxxm4ngezfzldtflx4y2efo9",
 };
 
-/* --- the homes (291 live, rebuilt from master published 2026-12-06) --- */
+/* --- the homes (293 live, rebuilt from master published 2026-12-06) --- */
 const HOMES = [
   {
     id: "eaststlouis-il-2008-61st",
@@ -8425,6 +8425,64 @@ const HOMES = [
     cardHeight: 480,
     cardW320: 320,
   },
+  {
+    id: "eaststlouis-il-2120-st",
+    address:     "2120 St. Louis Ave.",
+    zip:         "62205",
+    copy:        "$500 a month and $2,000 to move in. This 3-bedroom, 2-bath home in East Saint Louis, IL with about 704 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $50,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    city:  "East Saint Louis",
+    state: "IL",
+    beds:  3,
+    baths: 2,
+    sqft:  "704",
+    lat:   38.610453,
+    lng:   -90.137241,
+    geo:   "exact",
+    status: "Available",
+
+    monthlyPayment: 500,
+    moveIn:         2000,
+    lockedPrice:    50000,
+    termText:       "30-year owner financing (contract for deed)",
+
+    heroPhoto: "",
+    photos:    ["images/eaststlouis-il-2120-st-1.jpg", "images/eaststlouis-il-2120-st-2.jpg", "images/eaststlouis-il-2120-st-3.jpg", "images/eaststlouis-il-2120-st-4.jpg", "images/eaststlouis-il-2120-st-5.jpg", "images/eaststlouis-il-2120-st-6.jpg", "images/eaststlouis-il-2120-st-7.jpg", "images/eaststlouis-il-2120-st-8.jpg", "images/eaststlouis-il-2120-st-9.jpg", "images/eaststlouis-il-2120-st-10.jpg", "images/eaststlouis-il-2120-st-11.jpg", "images/eaststlouis-il-2120-st-12.jpg", "images/eaststlouis-il-2120-st-13.jpg", "images/eaststlouis-il-2120-st-14.jpg", "images/eaststlouis-il-2120-st-15.jpg"],
+    hasPhoto: true,
+    photoCount: 16,
+    cardPhoto: "images/cards/eaststlouis-il-2120-st-480.webp",
+    cardWidth: 480,
+    cardHeight: 640,
+    cardW320: 320,
+  },
+  {
+    id: "stlouis-mo-5461-hamilton",
+    address:     "5461 Hamilton Avenue",
+    zip:         "63136",
+    copy:        "$750 a month and $2,000 to move in. This 2-bedroom, 1-bath home in Saint Louis, MO with about 1,066 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $62,500, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    city:  "Saint Louis",
+    state: "MO",
+    beds:  2,
+    baths: 1,
+    sqft:  "1066",
+    lat:   38.708414,
+    lng:   -90.262737,
+    geo:   "exact",
+    status: "Available",
+
+    monthlyPayment: 750,
+    moveIn:         2000,
+    lockedPrice:    62500,
+    termText:       "30-year owner financing (contract for deed)",
+
+    heroPhoto: "",
+    photos:    ["images/stlouis-mo-5461-hamilton-1.jpg", "images/stlouis-mo-5461-hamilton-2.jpg", "images/stlouis-mo-5461-hamilton-3.jpg", "images/stlouis-mo-5461-hamilton-4.jpg", "images/stlouis-mo-5461-hamilton-5.jpg", "images/stlouis-mo-5461-hamilton-6.jpg", "images/stlouis-mo-5461-hamilton-7.jpg", "images/stlouis-mo-5461-hamilton-8.jpg"],
+    hasPhoto: true,
+    photoCount: 9,
+    cardPhoto: "images/cards/stlouis-mo-5461-hamilton-480.webp",
+    cardWidth: 480,
+    cardHeight: 215,
+    cardW320: 320,
+  },
 ];
 
 /* --- just sold: city + month only, never an address --- */
@@ -8492,7 +8550,6 @@ const SOLD_CARDS = [
   {"street": "Lillibridge Street", "city": "Detroit", "state": "MI", "soldOn": "2026-11-13", "photo": "images/sold/wupybkbqumzhdwrt.jpg"},
   {"street": "Littlefield Street", "city": "Detroit", "state": "MI", "photo": "images/sold/zqjsddmnjjcwvwnz.jpg"},
   {"street": "7th Street", "city": "East Saint Louis", "state": "IL", "photo": "images/sold/xpsqvnqujdhchmgv.jpg"},
-  {"street": "St. Louis Ave", "city": "East Saint Louis", "state": "IL", "soldOn": "2026-12-08", "photo": "images/sold/bcbjpkanyxwguwat.jpg"},
   {"street": "39th Street", "city": "East St. Louis", "state": "IL", "photo": "images/sold/kntzxgcytvycmpkc.jpg"},
   {"street": "82nd St", "city": "East St. Louis", "state": "IL", "soldOn": "2026-11-25", "photo": "images/sold/vnsehutcnupvqxxa.jpg"},
   {"street": "Avon Pl", "city": "East St. Louis", "state": "IL", "soldOn": "2026-12-16", "photo": "images/sold/urhrjuctbaazzxmu.jpg"},
@@ -8539,7 +8596,6 @@ const SOLD_CARDS = [
   {"street": "Connolly Dr", "city": "Saint Louis", "state": "MO", "soldOn": "2026-11-14", "photo": "images/sold/egcjeebhmvwgbcsa.jpg"},
   {"street": "Connolly Dr", "city": "Saint Louis", "state": "MO", "soldOn": "2026-12-07", "photo": "images/sold/susxtptxxkpndyge.jpg"},
   {"street": "Green Valley Dr", "city": "Saint Louis", "state": "MO", "soldOn": "2026-11-19", "photo": "images/sold/bekmcxcspdqgsrad.jpg"},
-  {"street": "Hamilton Avenue", "city": "Saint Louis", "state": "MO", "soldOn": "2026-12-08", "photo": "images/sold/tbgzdedbhbzbdmvx.jpg"},
   {"street": "Harvey Ave", "city": "Saint Louis", "state": "MO", "soldOn": "2026-12-07", "photo": "images/sold/ppassxyftehpdrfu.jpg"},
   {"street": "Helen Ave", "city": "Saint Louis", "state": "MO", "soldOn": "2026-12-07", "photo": "images/sold/vsrmcpntmyyhkved.jpg"},
   {"street": "Obear Ave", "city": "Saint Louis", "state": "MO", "soldOn": "2026-12-08", "photo": "images/sold/gjczhqxrttuqaeqc.jpg"},

@@ -1806,6 +1806,83 @@
       "w": 480,
       "w320": 320
     },
+    "images/sv/newportnews-va-1030-36th.jpg": {
+      "fp": "98054:79473f5846747de3cdbdfda4ced2d44eec675d70",
+      "h": 480,
+      "out": "images/cards/newportnews-va-1030-36th-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/newportnews-va-1031-37th.jpg": {
+      "fp": "117477:01c465cbb478e80ae4d6df076d4e108d6841cf7e",
+      "h": 480,
+      "out": "images/cards/newportnews-va-1031-37th-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/newportnews-va-1118-42nd.jpg": {
+      "fp": "95635:fdd1c94aba97cdc6244d6d862e6be03ba99406a3",
+      "h": 480,
+      "out": "images/cards/newportnews-va-1118-42nd-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/newportnews-va-1124-28th.jpg": {
+      "fp": "99314:8713b486c816631339ce43558ed5b3928d61104a",
+      "h": 480,
+      "out": "images/cards/newportnews-va-1124-28th-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/newportnews-va-1224-26th.jpg": {
+      "fp": "59379:12bec9a5d72a41888756f228031016b5b2d4e21e",
+      "h": 480,
+      "out": "images/cards/newportnews-va-1224-26th-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/newportnews-va-1248-26th.jpg": {
+      "fp": "107390:74d0d9f6cff87d1913a8c11821610d7b1b6df21e",
+      "h": 480,
+      "out": "images/cards/newportnews-va-1248-26th-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/newportnews-va-639-42nd.jpg": {
+      "fp": "116011:c90b4d87aa47fef323914bf1696a8ac6ffe7177a",
+      "h": 480,
+      "out": "images/cards/newportnews-va-639-42nd-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/newportnews-va-651-42nd.jpg": {
+      "fp": "113767:142be5aa39868e0d4179111d8d15fdbf73994902",
+      "h": 480,
+      "out": "images/cards/newportnews-va-651-42nd-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/newportnews-va-727-30th.jpg": {
+      "fp": "88271:dcaa1021bab7ece95fb75186ecd0e53c3c0e79d2",
+      "h": 480,
+      "out": "images/cards/newportnews-va-727-30th-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/newportnews-va-815-30th.jpg": {
+      "fp": "125043:2983646c29360a6d23b9b5bf027ff6d33f352353",
+      "h": 480,
+      "out": "images/cards/newportnews-va-815-30th-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/newportnews-va-918-28th.jpg": {
+      "fp": "124267:5d2dc2665d9f71eb047bf8051110f357c8b4c658",
+      "h": 480,
+      "out": "images/cards/newportnews-va-918-28th-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/sv/stlouis-mo-1526-linton.jpg": {
       "fp": "91133:57a93e7108d5006bdd65e01493b94dae7be77817",
       "h": 480,

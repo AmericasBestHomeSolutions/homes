@@ -260,7 +260,7 @@ class T(unittest.TestCase):
 
 class AdTag(unittest.TestCase):
     def test_text_to_book_page_loads_the_ad_tag(self):
-        page = book_links.text_tour_page("en", "x-va-1-a", {"address": "1 A St", "city": "X", "state": "VA"})
+        page = B.text_tour_page("en", "x-va-1-a", {"address": "1 A St", "city": "X", "state": "VA"})
         self.assertIn('<script src="/ad-tag.js"></script>', page)
         self.assertTrue((Path(__file__).resolve().parents[1] / "ad-tag.js").is_file())
 

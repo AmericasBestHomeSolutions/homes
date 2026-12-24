@@ -151,5 +151,10 @@ const LISTED_ON = {
   "newportnews-va-651-42nd": "2026-12-24",
   "newportnews-va-727-30th": "2026-12-24",
   "newportnews-va-815-30th": "2026-12-24",
-  "newportnews-va-918-28th": "2026-12-24"
+  "newportnews-va-918-28th": "2026-12-24",
+  "cahokia-il-1320-williams": "2026-12-24",
+  "cahokia-il-1613-parklane": "2026-12-24",
+  "eaststlouis-il-517-31st": "2026-12-24",
+  "stlouis-mo-127-elkan": "2026-12-24",
+  "stlouis-mo-5333-jennings": "2026-12-24"
 };

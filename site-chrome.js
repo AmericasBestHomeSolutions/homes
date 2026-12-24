@@ -1,6 +1,11 @@
 /* Header pieces shared by the English and Spanish sites: domain, EN/ES, account link,
    and the Menu button. Safe to load on any page that has the existing top bar. */
 (function () {
+  /* Ad code on texts: see ad-tag.js. */
+  if (!window.__adTagLoaded) {
+    window.__adTagLoaded = true;
+    var at = document.createElement("script"); at.src = "/ad-tag.js"; at.async = true; document.head.appendChild(at);
+  }
   const es = (document.documentElement.lang || "en").toLowerCase().startsWith("es");
 
   /* Pieces that must survive the Mac's page refresh, so they live here and not in index.html:

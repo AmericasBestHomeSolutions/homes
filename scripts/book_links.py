@@ -220,6 +220,7 @@ def text_tour_page(lang: str, home_id: str, rec: dict) -> str:
 <a style="{button}border:2px solid #15315e;color:#15315e" href="tel:{TEXT_NUMBER}">{e(call)}</a>
 <p><a style="color:#15315e" href="/{e(home_id)}.html">{e(back)}</a></p>
 </main>
+<script src="/ad-tag.js"></script>
 </body>
 </html>
 """

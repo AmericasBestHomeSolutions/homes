@@ -252,6 +252,7 @@ const BOOK_HREF = {
   "stlouis-mo-4025-beachwood": "/book/4025-beachwood",
   "stlouis-mo-4043-camellia": "/book/4043-camellia",
   "stlouis-mo-4221-dardenne": "/book/4221-dardenne",
+  "stlouis-mo-4323-obear": "/book/4323-obear",
   "stlouis-mo-4519-june": "/book/4519-june",
   "stlouis-mo-4521-oakwood": "/book/4521-oakwood",
   "stlouis-mo-4527-davison": "/book/4527-davison",

@@ -1603,6 +1603,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/stlouis-mo-4323-obear.jpg": {
+      "fp": "121367:8327f4414700f2859ea70bad93b4e31d9d52de98",
+      "h": 640,
+      "out": "images/cards/stlouis-mo-4323-obear-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/stlouis-mo-4521-oakwood.jpg": {
       "fp": "390534:56ed256778c9ee1f22909b6cdce636b4eadf3832",
       "h": 640,

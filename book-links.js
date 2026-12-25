@@ -286,7 +286,7 @@ const BOOK_HREF = {
   "woodriver-il-110-12th": "/book/110-12th",
   "woodriver-il-46-eckhard": "/book/46-eckhard"
 };
-const BOOK_CLOSED = ["decatur-il-305-maffit", "decatur-il-602-decatur", "detroit-mi-4510-fairview", "detroit-mi-8577-mark", "herrin-il-6-c", "nokomis-il-435-cedar", "peoria-il-1214-butler", "peoria-il-2107-wiswall", "peoria-il-2511-madison", "stlouis-mo-4627-maffitt"];
+const BOOK_CLOSED = ["decatur-il-602-decatur", "detroit-mi-4510-fairview", "herrin-il-6-c", "nokomis-il-435-cedar", "peoria-il-1214-butler", "peoria-il-2107-wiswall", "peoria-il-2511-madison", "stlouis-mo-4627-maffitt"];
 const BOOK_CRM = "https://owner.getownerfinancedhomes.com/book";
 function bookHref(homeId){
   if(BOOK_CLOSED.indexOf(homeId) !== -1) return encodeURIComponent(homeId) + '.html';

@@ -13,7 +13,7 @@ const CONTACT = {
   makeWebhook: "https://hook.us2.make.com/h9jsckkipxxm4ngezfzldtflx4y2efo9",
 };
 
-/* --- the homes (295 live, rebuilt from master published 2026-12-06) --- */
+/* --- the homes (293 live, rebuilt from master published 2026-12-06) --- */
 const HOMES = [
   {
     id: "eaststlouis-il-2008-61st",
@@ -4066,35 +4066,6 @@ const HOMES = [
     cardW320: 320,
   },
   {
-    id: "detroit-mi-8577-mark",
-    address:     "8577 Mark Twain",
-    zip:         "48228",
-    copy:        "$1,375 a month and $3,000 to move in. That's what stands between you and a Detroit home with your name on the paperwork. This two-bedroom, one-bath house gives you 736 square feet that answer to you, not a property manager. Your monthly payment is written into the agreement and stays the same, so there's no bracing for a surprise increase every time a lease comes due. You'll know exactly what you owe each month and exactly what it's building toward. The purchase price is $130,000, agreed on the day you sign, with owner financing and no bank anywhere in the picture. The home is sold as-is, and the best way to judge it is to walk through every room in person. If this one feels right, don't wait. Book a Tour now, and let's get you through the front door.",
-    city:  "Detroit",
-    state: "MI",
-    beds:  2,
-    baths: 1,
-    sqft:  "736",
-    lat:   42.356655,
-    lng:   -83.184804,
-    geo:   "exact",
-    status: "Pending",
-
-    monthlyPayment: 1375,
-    moveIn:         3000,
-    lockedPrice:    130000,
-    termText:       "30-year owner financing (contract for deed)",
-
-    heroPhoto: "",
-    photos:    ["images/detroit-mi-8577-mark-1.jpg", "images/detroit-mi-8577-mark-2.jpg", "images/detroit-mi-8577-mark-3.jpg", "images/detroit-mi-8577-mark-4.jpg", "images/detroit-mi-8577-mark-5.jpg", "images/detroit-mi-8577-mark-6.jpg", "images/detroit-mi-8577-mark-7.jpg", "images/detroit-mi-8577-mark-8.jpg", "images/detroit-mi-8577-mark-9.jpg", "images/detroit-mi-8577-mark-10.jpg", "images/detroit-mi-8577-mark-11.jpg", "images/detroit-mi-8577-mark-12.jpg", "images/detroit-mi-8577-mark-13.jpg", "images/detroit-mi-8577-mark-14.jpg", "images/detroit-mi-8577-mark-15.jpg", "images/detroit-mi-8577-mark-16.jpg", "images/detroit-mi-8577-mark-17.jpg", "images/detroit-mi-8577-mark-18.jpg"],
-    hasPhoto: true,
-    photoCount: 19,
-    cardPhoto: "images/cards/detroit-mi-8577-mark-480.webp",
-    cardWidth: 480,
-    cardHeight: 360,
-    cardW320: 320,
-  },
-  {
     id: "peoria-il-2012-marquette",
     address:     "2012 W Marquette S",
     zip:         "61605",
@@ -4995,34 +4966,6 @@ const HOMES = [
     cardPhoto: "images/cards/stlouis-mo-1801-engelholm-480.webp",
     cardWidth: 480,
     cardHeight: 480,
-    cardW320: 320,
-  },
-  {
-    id: "decatur-il-305-maffit",
-    address:     "305 S Maffit St",
-    copy:        "Four bedrooms, three baths, and 2,020 square feet in Decatur, all for $1,295 a month with $3,500 to move in. This is a lot of house, with room for everyone under one roof to spread out: enough bedrooms that nobody has to double up, enough bathrooms that mornings run smoother, and enough space that this could be the place where you unpack once and stay put. The purchase price is $125,000, agreed on in writing the day you sign, and there's no bank in the middle of it. This is owner financing, so a lender's \"no\" doesn't get the final word here. The home is sold as-is, so come walk through every room in person and judge it with your own eyes. Space like this at this payment won't wait around, so book a Tour now and let's get you through the front door.",
-    city:  "Decatur",
-    state: "IL",
-    beds:  4,
-    baths: 3,
-    sqft:  "2020",
-    lat:   39.839115,
-    lng:   -88.945046,
-    geo:   "exact",
-    status: "Pending",
-
-    monthlyPayment: 1295,
-    moveIn:         3500,
-    lockedPrice:    125000,
-    termText:       "30-year owner financing (contract for deed)",
-
-    heroPhoto: "",
-    photos:    ["images/decatur-il-305-maffit-1.jpg", "images/decatur-il-305-maffit-2.jpg", "images/decatur-il-305-maffit-3.jpg", "images/decatur-il-305-maffit-4.jpg", "images/decatur-il-305-maffit-5.jpg", "images/decatur-il-305-maffit-6.jpg", "images/decatur-il-305-maffit-7.jpg", "images/decatur-il-305-maffit-8.jpg", "images/decatur-il-305-maffit-9.jpg", "images/decatur-il-305-maffit-10.jpg", "images/decatur-il-305-maffit-11.jpg", "images/decatur-il-305-maffit-12.jpg", "images/decatur-il-305-maffit-13.jpg", "images/decatur-il-305-maffit-14.jpg", "images/decatur-il-305-maffit-15.jpg", "images/decatur-il-305-maffit-16.jpg", "images/decatur-il-305-maffit-17.jpg", "images/decatur-il-305-maffit-18.jpg", "images/decatur-il-305-maffit-19.jpg", "images/decatur-il-305-maffit-20.jpg", "images/decatur-il-305-maffit-21.jpg", "images/decatur-il-305-maffit-22.jpg", "images/decatur-il-305-maffit-23.jpg", "images/decatur-il-305-maffit-24.jpg"],
-    hasPhoto: true,
-    photoCount: 25,
-    cardPhoto: "images/cards/decatur-il-305-maffit-480.webp",
-    cardWidth: 480,
-    cardHeight: 360,
     cardW320: 320,
   },
   {
@@ -8585,6 +8528,7 @@ const SOLD_CARDS = [
   {"street": "King St", "city": "Decatur", "state": "IL", "soldOn": "2026-11-03", "photo": "images/sold/uuevcdpghuafcrvm.jpg"},
   {"street": "Lawrence St", "city": "Decatur", "state": "IL", "soldOn": "2026-10-30", "photo": "images/sold/afzhwzucrscznvsu.jpg"},
   {"street": "Maffit St", "city": "Decatur", "state": "IL", "soldOn": "2026-11-19", "photo": "images/sold/tqwwefkpepjzjjec.jpg"},
+  {"street": "Maffit St", "city": "Decatur", "state": "IL", "soldOn": "2026-12-25", "photo": "images/sold/ganpggdcbvffeeyg.jpg"},
   {"street": "Main Street", "city": "Decatur", "state": "IL", "soldOn": "2026-12-16", "photo": "images/sold/mmaemdhvfpchfbjh.jpg"},
   {"street": "Monroe", "city": "Decatur", "state": "IL", "photo": "images/sold/jvkmmxhsjqfymevk.jpg"},
   {"street": "Monroe St", "city": "Decatur", "state": "IL", "photo": "images/sold/jvkmmxhsjqfymevk.jpg"},
@@ -8607,6 +8551,7 @@ const SOLD_CARDS = [
   {"street": "Cedarlawn Street", "city": "Detroit", "state": "MI", "soldOn": "2026-11-19", "photo": "images/sold/nhuzqegbznzhatap.jpg"},
   {"street": "Lillibridge Street", "city": "Detroit", "state": "MI", "soldOn": "2026-11-13", "photo": "images/sold/wupybkbqumzhdwrt.jpg"},
   {"street": "Littlefield Street", "city": "Detroit", "state": "MI", "photo": "images/sold/zqjsddmnjjcwvwnz.jpg"},
+  {"street": "Mark Twain", "city": "Detroit", "state": "MI", "soldOn": "2026-12-25", "photo": "images/sold/bpmjbcxrrtjmbhkf.jpg"},
   {"street": "7th Street", "city": "East Saint Louis", "state": "IL", "photo": "images/sold/xpsqvnqujdhchmgv.jpg"},
   {"street": "39th Street", "city": "East St. Louis", "state": "IL", "photo": "images/sold/kntzxgcytvycmpkc.jpg"},
   {"street": "82nd St", "city": "East St. Louis", "state": "IL", "soldOn": "2026-11-25", "photo": "images/sold/vnsehutcnupvqxxa.jpg"},

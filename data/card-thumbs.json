@@ -427,13 +427,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/decatur-il-1578-union.jpg": {
-      "fp": "202776:5c5c39decf696692f41382e8ed85ccb4c8948d9e",
-      "h": 360,
-      "out": "images/cards/decatur-il-1578-union-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/decatur-il-1600-john.jpg": {
       "fp": "349243:2b755b3eb3f662c1fd4e45b412875951acb6b0ed",
       "h": 640,
@@ -2062,13 +2055,6 @@
       "fp": "325249:c41a91554aad61c7caa07eeb76bcdeb6488a3d6d",
       "h": 640,
       "out": "images/cards/woodriver-il-46-eckhard-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/zeigler-il-105-baggott.jpg": {
-      "fp": "220284:152d30a56c6fc9d2fd3cbd39eb5a6af348436d0c",
-      "h": 640,
-      "out": "images/cards/zeigler-il-105-baggott-480.webp",
       "w": 480,
       "w320": 320
     }

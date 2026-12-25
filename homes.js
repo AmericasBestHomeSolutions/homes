@@ -13,7 +13,7 @@ const CONTACT = {
   makeWebhook: "https://hook.us2.make.com/h9jsckkipxxm4ngezfzldtflx4y2efo9",
 };
 
-/* --- the homes (297 live, rebuilt from master published 2026-12-06) --- */
+/* --- the homes (295 live, rebuilt from master published 2026-12-06) --- */
 const HOMES = [
   {
     id: "eaststlouis-il-2008-61st",
@@ -250,7 +250,7 @@ const HOMES = [
   },
   {
     id: "peoria-il-422-louisa",
-    copy:        "$350 a month and $1,000 to move in. That's what stands between you and a home of your own in Peoria. This two-bedroom, one-bath house gives you 928 square feet to arrange however you like, with no landlord signing off on the paint color or the nail in the wall. Your monthly payment is written into the agreement and stays the same, so there's no bracing every spring for a rent hike you never saw coming. The purchase price is $22,000, settled on paper the day you sign, with owner financing and no bank anywhere in the picture. The home is sold as-is, and you're welcome to walk through every room in person before you decide. At this price, a home like this won't wait around. Book a Tour now to set up your visit.",
+    copy:        "$335 a month and $500 to move in. That's what stands between you and a home of your own in Peoria. This two-bedroom, one-bath house gives you 928 square feet to arrange however you like, with no landlord signing off on the paint color or the nail in the wall. Your monthly payment is written into the agreement and stays the same, so there's no bracing every spring for a rent hike you never saw coming. The purchase price is $22,000, settled on paper the day you sign, with owner financing and no bank anywhere in the picture. The home is sold as-is, and you're welcome to walk through every room in person before you decide. At this price, a home like this won't wait around. Book a Tour now to set up your visit.",
     address:     "422 S Louisa St.",
     zip:         "61605",
     description: "City notes exterior work needed, will disclose notice to buyer. Get an offer - it will be accepted. 928 sqft,Electrician/plumber special.. Needs some plumbing and electrical and water heater. Broken windows",
@@ -264,8 +264,8 @@ const HOMES = [
     geo:   "exact",
     status: "Available",
 
-    monthlyPayment: 350,
-    moveIn:         1000,
+    monthlyPayment: 335,
+    moveIn:         500,
     lockedPrice:    22000,
     termText:       "30-year owner financing (contract for deed)",
 
@@ -398,7 +398,7 @@ const HOMES = [
     address:     "1829 S Stanley St.",
     zip:         "61605",
     description: "800 sqft. Back door screwed shut. Front door access. Tenant just moved out",
-    copy:        "$630 a month. $1,000 to move in. Two bedrooms in Peoria, IL that start becoming yours from day one. This 800-square-foot home has two bedrooms and one bathroom, a manageable size you can arrange however you like without asking anyone's permission. Your monthly payment is written into the contract from the beginning, so there's no bracing each year to find out what someone else has decided you'll owe next. The purchase price is $51,000, agreed on the day you sign, with owner financing and no bank anywhere in the process. The home is sold as-is, so come walk through every room in person and make your own call. A home at this price won't wait around for long, so book a Tour now and let's get your showing on the calendar.",
+    copy:        "$615 a month. $1,000 to move in. Two bedrooms in Peoria, IL that start becoming yours from day one. This 800-square-foot home has two bedrooms and one bathroom, a manageable size you can arrange however you like without asking anyone's permission. Your monthly payment is written into the contract from the beginning, so there's no bracing each year to find out what someone else has decided you'll owe next. The purchase price is $51,000, agreed on the day you sign, with owner financing and no bank anywhere in the process. The home is sold as-is, so come walk through every room in person and make your own call. A home at this price won't wait around for long, so book a Tour now and let's get your showing on the calendar.",
     city:  "Peoria",
     state: "IL",
     beds:  2,
@@ -409,7 +409,7 @@ const HOMES = [
     geo:   "exact",
     status: "Available",
 
-    monthlyPayment: 630,
+    monthlyPayment: 615,
     moveIn:         1000,
     lockedPrice:    51000,
     termText:       "30-year owner financing (contract for deed)",
@@ -4078,7 +4078,7 @@ const HOMES = [
     lat:   42.356655,
     lng:   -83.184804,
     geo:   "exact",
-    status: "Available",
+    status: "Pending",
 
     monthlyPayment: 1375,
     moveIn:         3000,
@@ -4208,35 +4208,6 @@ const HOMES = [
     cardPhoto: "images/cards/winchester-in-542-wall-480.webp",
     cardWidth: 480,
     cardHeight: 357,
-    cardW320: 320,
-  },
-  {
-    id: "decatur-il-1578-union",
-    address:     "1578 N Union St.",
-    zip:         "62526",
-    copy:        "$650 a month and $1,000 to get started. That's what it takes to stop renting and start owning this two-bedroom, one-bath home in Decatur, Illinois. With 1,081 square feet, there's space to settle in and make the place your own, room by room. Your monthly payment is written into your agreement, so the number you see on day one is the number you plan around, not one a landlord gets to raise each spring. The purchase price is $78,000, agreed in writing when you sign, with owner financing and no bank anywhere in the process. No mortgage application, no waiting on an underwriter's verdict. The home is sold as-is, so come walk through it in person and decide if it feels right. Don't let someone else get here first. Book a Tour now to set up your showing.",
-    city:  "Decatur",
-    state: "IL",
-    beds:  2,
-    baths: 1,
-    sqft:  "1081",
-    lat:   39.858135,
-    lng:   -88.959133,
-    geo:   "exact",
-    status: "Available",
-
-    monthlyPayment: 650,
-    moveIn:         1000,
-    lockedPrice:    78000,
-    termText:       "30-year owner financing (contract for deed)",
-
-    heroPhoto: "",
-    photos:    ["images/decatur-il-1578-union-1.jpg", "images/decatur-il-1578-union-2.jpg", "images/decatur-il-1578-union-3.jpg", "images/decatur-il-1578-union-4.jpg", "images/decatur-il-1578-union-5.jpg", "images/decatur-il-1578-union-6.jpg", "images/decatur-il-1578-union-7.jpg", "images/decatur-il-1578-union-8.jpg", "images/decatur-il-1578-union-9.jpg", "images/decatur-il-1578-union-10.jpg", "images/decatur-il-1578-union-11.jpg", "images/decatur-il-1578-union-12.jpg", "images/decatur-il-1578-union-13.jpg", "images/decatur-il-1578-union-14.jpg", "images/decatur-il-1578-union-15.jpg", "images/decatur-il-1578-union-16.jpg", "images/decatur-il-1578-union-17.jpg", "images/decatur-il-1578-union-18.jpg", "images/decatur-il-1578-union-19.jpg", "images/decatur-il-1578-union-20.jpg", "images/decatur-il-1578-union-21.jpg", "images/decatur-il-1578-union-22.jpg", "images/decatur-il-1578-union-23.jpg", "images/decatur-il-1578-union-24.jpg"],
-    hasPhoto: true,
-    photoCount: 25,
-    cardPhoto: "images/cards/decatur-il-1578-union-480.webp",
-    cardWidth: 480,
-    cardHeight: 360,
     cardW320: 320,
   },
   {
@@ -5038,7 +5009,7 @@ const HOMES = [
     lat:   39.839115,
     lng:   -88.945046,
     geo:   "exact",
-    status: "Available",
+    status: "Pending",
 
     monthlyPayment: 1295,
     moveIn:         3500,
@@ -5813,34 +5784,6 @@ const HOMES = [
     cardW320: 320,
   },
   {
-    id: "zeigler-il-105-baggott",
-    address:     "105 Baggott Street",
-    copy:        "Three bedrooms in Zeigler, Illinois, at $899 a month, and $2,000 is all it takes to get the keys. This home gives you 1,218 square feet and a bathroom, with real space to spread out and settle in. After years of signing someone else's lease, this is the place where the moving boxes finally go into storage for good, because every room under this roof is yours to arrange however you like. The purchase price is $79,999, agreed on paper the day you sign, with owner financing and no bank standing between you and the front door. The home is sold as-is, so come walk through every room and judge it with your own eyes. A payment like this won't wait around long, so book a Tour now and claim your showing.",
-    city:  "Zeigler",
-    state: "IL",
-    beds:  3,
-    baths: 1,
-    sqft:  "1218",
-    lat:   37.896438,
-    lng:   -89.048846,
-    geo:   "exact",
-    status: "Pending",
-
-    monthlyPayment: 899,
-    moveIn:         2000,
-    lockedPrice:    79999,
-    termText:       "30-year owner financing (contract for deed)",
-
-    heroPhoto: "",
-    photos:    ["images/zeigler-il-105-baggott-1.jpg", "images/zeigler-il-105-baggott-2.jpg", "images/zeigler-il-105-baggott-3.jpg", "images/zeigler-il-105-baggott-4.jpg", "images/zeigler-il-105-baggott-5.jpg", "images/zeigler-il-105-baggott-6.jpg", "images/zeigler-il-105-baggott-7.jpg", "images/zeigler-il-105-baggott-8.jpg", "images/zeigler-il-105-baggott-9.jpg", "images/zeigler-il-105-baggott-10.jpg", "images/zeigler-il-105-baggott-11.jpg", "images/zeigler-il-105-baggott-12.jpg", "images/zeigler-il-105-baggott-13.jpg", "images/zeigler-il-105-baggott-14.jpg", "images/zeigler-il-105-baggott-15.jpg"],
-    hasPhoto: true,
-    photoCount: 16,
-    cardPhoto: "images/cards/zeigler-il-105-baggott-480.webp",
-    cardWidth: 480,
-    cardHeight: 640,
-    cardW320: 320,
-  },
-  {
     id: "galesburg-il-235-whitesboro",
     address:     "235 S Whitesboro St",
     copy:        "Three bedrooms in Galesburg, Illinois, at $695 a month, and $2,000 is what it takes to move in. This 3 bedroom, 1 bath home comes with owner financing, so there's no bank to convince and no mortgage application to fill out. Three bedrooms means every room gets a purpose you choose, and the boxes you unpack here stay unpacked, because the place you're settling into is the place you're buying. The purchase price is $69,000, fixed in writing when you sign, with no lender anywhere in the picture. The home is sold as-is, and the best way to judge it is to walk through it in person and see how it fits. Opportunities like this one don't wait around, so book a Tour now and let's get you on the schedule for a showing.",
@@ -6265,7 +6208,7 @@ const HOMES = [
   {
     id: "eaststlouis-il-431-21st",
     address:     "431 N 21st St",
-    copy:        "$900 a month and $3,000 to move in. This 2-bedroom, 1-bath home in East Saint Louis, IL with about 974 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $77,996, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    copy:        "$900 a month and $2,500 to move in. This 2-bedroom, 1-bath home in East Saint Louis, IL with about 974 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $77,996, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
     city:  "East Saint Louis",
     state: "IL",
     beds:  2,
@@ -6277,7 +6220,7 @@ const HOMES = [
     status: "Available",
 
     monthlyPayment: 900,
-    moveIn:         3000,
+    moveIn:         2500,
     lockedPrice:    77996,
     termText:       "30-year owner financing (contract for deed)",
 
@@ -6669,7 +6612,7 @@ const HOMES = [
     lat:   39.836621,
     lng:   -88.949419,
     geo:   "exact",
-    status: "Available",
+    status: "Pending",
 
     monthlyPayment: 1195,
     moveIn:         3000,
@@ -7440,7 +7383,7 @@ const HOMES = [
     lat:   37.79459,
     lng:   -89.033021,
     geo:   "exact",
-    status: "Available",
+    status: "Pending",
 
     monthlyPayment: 980,
     moveIn:         1900,
@@ -8653,6 +8596,7 @@ const SOLD_CARDS = [
   {"street": "Prairie St", "city": "Decatur", "state": "IL", "soldOn": "2026-11-25", "photo": "images/sold/tddcwsznzwepurkn.jpg"},
   {"street": "Sir Richard Ct", "city": "Decatur", "state": "IL", "soldOn": "2026-12-11", "photo": "images/sold/ppyncwzcsttyrnna.jpg"},
   {"street": "Union St", "city": "Decatur", "state": "IL", "soldOn": "2026-12-23", "photo": "images/sold/yuzchfcprvfjkawz.jpg"},
+  {"street": "Union St", "city": "Decatur", "state": "IL", "soldOn": "2026-12-25", "photo": "images/sold/ymkftteafcdjuuwp.jpg"},
   {"street": "Van Buren Ave", "city": "Decatur", "state": "IL", "soldOn": "2026-12-07", "photo": "images/sold/fjvchvwqybsdyjsa.jpg"},
   {"street": "Whitmer St", "city": "Decatur", "state": "IL", "soldOn": "2026-10-31", "photo": "images/sold/cmjvdrujqkbppmvq.jpg"},
   {"street": "Whitmer St", "city": "Decatur", "state": "IL", "photo": "images/sold/vjzkxgekdcrwkypv.jpg"},
@@ -8739,6 +8683,7 @@ const SOLD_CARDS = [
   {"street": "Ave", "city": "Toledo", "state": "OH", "soldOn": "2026-11-29", "photo": "images/sold/xvjnsrqpszadrchc.jpg"},
   {"street": "Country Squire Dr", "city": "Urbana", "state": "IL", "soldOn": "2026-12-16", "photo": "images/sold/nrzwqakbqjwyednq.jpg"},
   {"street": "2nd St", "city": "Witt", "state": "IL", "soldOn": "2026-12-23", "photo": "images/sold/abcnzdywvqhymxzg.jpg"},
+  {"street": "Baggott Street", "city": "Zeigler", "state": "IL", "soldOn": "2026-12-25", "photo": "images/sold/hfemxrfuuzmnnmdm.jpg"},
   {"street": "Revere Drive", "city": "Belleville", "state": "IL", "soldOn": "2026-11-25"},
   {"street": "Range Ln", "city": "Cahokia", "state": "IL", "soldOn": "2026-10-30"},
   {"street": "Edward St", "city": "Decatur", "state": "IL", "soldOn": "2026-12-21"},

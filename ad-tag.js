@@ -22,6 +22,6 @@
       a.setAttribute("href", base + (base.indexOf("?") < 0 ? "?" : "&") + "ad=" + code + hash);
     }
   }
-  /* after the link's own handlers (empty-help.js writes the text on click); the other two cover open-in-new-tab */
-  ["click", "auxclick", "contextmenu"].forEach(function (type) { document.addEventListener(type, tag); });
+  /* after the link's own handlers (empty-help.js writes the text on click); the others cover long-press and open-in-new-tab */
+  ["pointerdown", "click", "auxclick", "contextmenu"].forEach(function (type) { document.addEventListener(type, tag); });
 })();

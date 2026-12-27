@@ -77,7 +77,8 @@
       var title = meta("og:title") || document.title;
       var say = function (msg) { note.textContent = msg; setTimeout(function () { note.textContent = ""; }, 3500); };
       if (navigator.share) {
-        navigator.share({ title: title, text: T.lead + title, url: url }).then(function () { count("share"); }, function (e) {
+        /* One piece of text with the link inside. A separate url makes some texting apps (Quo) attach a stray file. */
+        navigator.share({ text: T.lead + title + "\n" + url }).then(function () { count("share"); }, function (e) {
           if (e && e.name === "AbortError") return;
           copy(url).then(function () { say(T.copied); count("copy"); }, function () { say(T.fail); });
         });

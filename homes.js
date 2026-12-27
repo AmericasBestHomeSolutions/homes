@@ -7194,7 +7194,7 @@ const HOMES = [
     termText:       "30-year owner financing (contract for deed)",
 
     heroPhoto: "",
-    photos:    ["images/eaststlouis-il-1403-54th-1.jpg", "images/eaststlouis-il-1403-54th-2.jpg", "images/eaststlouis-il-1403-54th-3.jpg", "images/eaststlouis-il-1403-54th-4.jpg", "images/eaststlouis-il-1403-54th-5.jpg", "images/eaststlouis-il-1403-54th-6.jpg", "images/eaststlouis-il-1403-54th-7.jpg", "images/eaststlouis-il-1403-54th-8.jpg", "images/eaststlouis-il-1403-54th-9.jpg", "images/eaststlouis-il-1403-54th-10.jpg", "images/eaststlouis-il-1403-54th-11.jpg", "images/eaststlouis-il-1403-54th-12.jpg", "images/eaststlouis-il-1403-54th-13.jpg", "images/eaststlouis-il-1403-54th-14.jpg", "images/eaststlouis-il-1403-54th-15.jpg"],
+    photos:    ["images/eaststlouis-il-1403-54th-1.jpg", "images/eaststlouis-il-1403-54th-2.jpg", "images/eaststlouis-il-1403-54th-3.jpg", "images/eaststlouis-il-1403-54th-4.jpg", "images/eaststlouis-il-1403-54th-5.jpg", "images/eaststlouis-il-1403-54th-6.jpg", "images/eaststlouis-il-1403-54th-7.jpg", "images/eaststlouis-il-1403-54th-8.jpg", "images/eaststlouis-il-1403-54th-9.jpg", "images/eaststlouis-il-1403-54th-10.jpg", "images/eaststlouis-il-1403-54th-11.jpg", "images/eaststlouis-il-1403-54th-12.jpg", "images/eaststlouis-il-1403-54th-13.jpg", "images/eaststlouis-il-1403-54th-14.jpg"],
     hasPhoto: true,
     photoCount: 16,
     cardPhoto: "images/cards/eaststlouis-il-1403-54th-480.webp",

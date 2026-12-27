@@ -373,7 +373,7 @@ const REVIEW = {
   $("shareBtn").addEventListener("click", async () => {
     const text = "I just got my home through Americas Best Home Solutions. If you've been wanting to own, take a look:";
     try {
-      if (navigator.share) await navigator.share({ title: "Americas Best Home Solutions", text, url: REVIEW.siteUrl });
+      if (navigator.share) await navigator.share({ text: `${text} ${REVIEW.siteUrl}` });
       else { await navigator.clipboard.writeText(`${text} ${REVIEW.siteUrl}`); $("shareBtn").textContent = "Link copied. Paste it to a friend."; }
     } catch(e){ /* user dismissed the share sheet */ }
   });

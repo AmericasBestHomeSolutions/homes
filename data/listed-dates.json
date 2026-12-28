@@ -102,7 +102,6 @@
   "cahokia-il-1106-st": null,
   "stlouis-mo-4521-oakwood": null,
   "stlouis-mo-4546-pope": null,
-  "stlouis-mo-4043-camellia": null,
   "cahokia-il-608-saint": null,
   "stlouis-mo-5645-hodiamont": null,
   "madison-il-1541-5th": null,
@@ -196,7 +195,6 @@
   "stlouis-mo-4025-beachwood": "2026-12-07",
   "galesburg-il-235-whitesboro": "2026-12-07",
   "eaststlouis-il-59-jarvis": "2026-12-07",
-  "danville-il-1217-franklin": "2026-12-07",
   "stlouis-mo-924-elias": "2026-12-07",
   "johnstown-pa-327-cooper": "2026-12-07",
   "danville-va-422-thomas": "2026-12-07",
@@ -284,12 +282,13 @@
   "eaststlouis-il-517-31st": "2026-12-24",
   "stlouis-mo-127-elkan": "2026-12-24",
   "stlouis-mo-5333-jennings": "2026-12-24",
-  "barling-ar-2207-k": "2026-12-24",
   "carbondale-il-615-almond": "2026-12-24",
   "eaststlouis-il-2120-st": "2026-12-24",
   "stlouis-mo-5461-hamilton": "2026-12-24",
   "peoria-il-2313-wiswall": "2026-12-24",
   "birmingham-al-4501-37th": "2026-12-24",
   "stlouis-mo-1919-belt": "2026-12-24",
-  "stlouis-mo-4323-obear": "2026-12-24"
+  "stlouis-mo-4323-obear": "2026-12-24",
+  "murphysboro-il-1916-hortense": "2026-12-28",
+  "stlouis-mo-811-hornsby": "2026-12-28"
 }

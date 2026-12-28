@@ -42,13 +42,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/barling-ar-2207-k.jpg": {
-      "fp": "71569:cdd857767ae500f9a3f0e34b0180f5b962770965",
-      "h": 396,
-      "out": "images/cards/barling-ar-2207-k-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/belleville-il-304-revere.jpg": {
       "fp": "326698:c96a82872a1a41db930cc664a5f657e510e341e0",
       "h": 360,
@@ -1575,13 +1568,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/stlouis-mo-4043-camellia.jpg": {
-      "fp": "302775:1d941cf3bfdd43fd60b610e68600e9814751b79b",
-      "h": 640,
-      "out": "images/cards/stlouis-mo-4043-camellia-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/stlouis-mo-4323-obear.jpg": {
       "fp": "121367:8327f4414700f2859ea70bad93b4e31d9d52de98",
       "h": 640,
@@ -1799,13 +1785,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/sv/danville-il-1217-franklin.jpg": {
-      "fp": "122448:1609646fa82bff0ea9a3c79d9d0d65f6fb6335b4",
-      "h": 480,
-      "out": "images/cards/danville-il-1217-franklin-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/sv/decatur-il-1523-morgan.jpg": {
       "fp": "101774:d47db4ef9cab3db2339a43f78f78f067ce8cf60e",
       "h": 480,
@@ -1866,6 +1845,13 @@
       "fp": "115955:0cb14e0d8e45e31653f02e5674bd8dd5de4089ae",
       "h": 480,
       "out": "images/cards/marion-in-1523-marion-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/murphysboro-il-1916-hortense.jpg": {
+      "fp": "105938:d2686c5d02890f3675461993f6aed669a704dc37",
+      "h": 480,
+      "out": "images/cards/murphysboro-il-1916-hortense-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1999,6 +1985,13 @@
       "fp": "92731:be2129ffa183a6bf75b9ac5b539c9751f824eb5d",
       "h": 480,
       "out": "images/cards/stlouis-mo-7316-park-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/stlouis-mo-811-hornsby.jpg": {
+      "fp": "72146:a05558de194e66c8676ea3d652dd5451d076bb39",
+      "h": 480,
+      "out": "images/cards/stlouis-mo-811-hornsby-480.webp",
       "w": 480,
       "w320": 320
     },

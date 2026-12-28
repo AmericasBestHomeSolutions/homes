@@ -6,7 +6,6 @@ const BOOK_HREF = {
   "augusta-ga-1903-heckle": "/book/1903-heckle",
   "augusta-ga-1947-ellis": "/book/1947-ellis",
   "augusta-ga-408-colorado": "/book/408-colorado",
-  "barling-ar-2207-k": "/book/2207-k",
   "belleville-il-304-revere": "/book/304-revere",
   "bethany-il-120-crowder": "/book/120-crowder",
   "birmingham-al-4501-37th": "/book/4501-37th",
@@ -31,7 +30,6 @@ const BOOK_HREF = {
   "centralia-il-1119-brookside": "/book/1119-brookside",
   "cleveland-oh-2847-98th": "/book/2847-98th",
   "cottagehills-il-66-franklin": "/book/66-franklin",
-  "danville-il-1217-franklin": "/book/1217-franklin",
   "danville-va-1240-myrtle": "/book/1240-myrtle",
   "danville-va-203-girard": "/book/203-girard",
   "danville-va-422-thomas": "/book/422-thomas",
@@ -169,7 +167,6 @@ const BOOK_HREF = {
   "hartford-il-503-market": "/book/503-market",
   "highlandpark-mi-19172-andover": "/book/19172-andover",
   "hillsdale-mo-2123-rosebud": "/book/2123-rosebud",
-  "hurst-il-211-seba": "/book/211-seba",
   "jackson-ms-2112-paden": "/book/2112-paden",
   "jackson-ms-35223524-martin": "/book/35223524-martin",
   "jackson-ms-4228-johnson": "/book/4228-johnson",
@@ -188,6 +185,7 @@ const BOOK_HREF = {
   "montgomery-al-298-broadway": "/book/298-broadway",
   "montgomery-al-801-patton": "/book/801-patton",
   "muncie-in-1630-elm": "/book/1630-elm",
+  "murphysboro-il-1916-hortense": "/book/1916-hortense",
   "newportnews-va-1030-36th": "/book/1030-36th",
   "newportnews-va-1031-37th": "/book/1031-37th",
   "newportnews-va-1118-42nd": "/book/1118-42nd",
@@ -200,7 +198,6 @@ const BOOK_HREF = {
   "newportnews-va-651-42nd": "/book/651-42nd",
   "newportnews-va-727-30th": "/book/727-30th",
   "newportnews-va-815-30th": "/book/815-30th",
-  "newportnews-va-918-28th": "/book/918-28th",
   "nokomis-il-304-spruce": "/book/304-spruce",
   "peoria-il-1205-sheridan": "/book/1205-sheridan",
   "peoria-il-1610-lydia": "/book/1610-lydia",
@@ -221,7 +218,6 @@ const BOOK_HREF = {
   "rossville-il-304-gilbert": "/book/304-gilbert",
   "saginaw-mi-1617-cedar": "/book/1617-cedar",
   "saginaw-mi-2128-fordney": "/book/2128-fordney",
-  "saginaw-mi-3115-harold": "/book/3115-harold",
   "saginaw-mi-505-yale": "/book/505-yale",
   "saginaw-mi-657-14th": "/book/657-14th",
   "springfield-il-1028-15th": "/book/1028-15th",
@@ -245,7 +241,6 @@ const BOOK_HREF = {
   "stlouis-mo-3742-melba": "/book/3742-melba",
   "stlouis-mo-4021-green": "/book/4021-green",
   "stlouis-mo-4025-beachwood": "/book/4025-beachwood",
-  "stlouis-mo-4043-camellia": "/book/4043-camellia",
   "stlouis-mo-4221-dardenne": "/book/4221-dardenne",
   "stlouis-mo-4323-obear": "/book/4323-obear",
   "stlouis-mo-4519-june": "/book/4519-june",
@@ -273,6 +268,7 @@ const BOOK_HREF = {
   "stlouis-mo-6211-bircher": "/book/6211-bircher",
   "stlouis-mo-6582-saint": "/book/6582-saint",
   "stlouis-mo-7316-park": "/book/7316-park",
+  "stlouis-mo-811-hornsby": "/book/811-hornsby",
   "stlouis-mo-8401-broadway": "/book/8401-broadway",
   "stlouis-mo-8521-clifton": "/book/8521-clifton",
   "stlouis-mo-924-elias": "/book/924-elias",
@@ -286,7 +282,7 @@ const BOOK_HREF = {
   "woodriver-il-110-12th": "/book/110-12th",
   "woodriver-il-46-eckhard": "/book/46-eckhard"
 };
-const BOOK_CLOSED = ["decatur-il-602-decatur", "detroit-mi-4510-fairview", "herrin-il-6-c", "nokomis-il-435-cedar", "peoria-il-1214-butler", "peoria-il-2107-wiswall", "peoria-il-2511-madison", "stlouis-mo-4627-maffitt"];
+const BOOK_CLOSED = ["decatur-il-602-decatur", "detroit-mi-4510-fairview", "herrin-il-6-c", "hurst-il-211-seba", "newportnews-va-918-28th", "nokomis-il-435-cedar", "peoria-il-1214-butler", "peoria-il-2107-wiswall", "peoria-il-2511-madison", "saginaw-mi-3115-harold", "stlouis-mo-4627-maffitt"];
 const BOOK_CRM = "https://owner.getownerfinancedhomes.com/book";
 function bookHref(homeId){
   if(BOOK_CLOSED.indexOf(homeId) !== -1) return encodeURIComponent(homeId) + '.html';

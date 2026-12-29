@@ -140,7 +140,6 @@ const LISTED_ON = {
   "newportnews-va-1031-37th": "2026-12-24",
   "newportnews-va-1118-42nd": "2026-12-24",
   "newportnews-va-1124-28th": "2026-12-24",
-  "newportnews-va-1224-26th": "2026-12-24",
   "newportnews-va-1248-26th": "2026-12-24",
   "newportnews-va-639-42nd": "2026-12-24",
   "newportnews-va-651-42nd": "2026-12-24",
@@ -160,5 +159,9 @@ const LISTED_ON = {
   "stlouis-mo-1919-belt": "2026-12-24",
   "stlouis-mo-4323-obear": "2026-12-24",
   "murphysboro-il-1916-hortense": "2026-12-28",
-  "stlouis-mo-811-hornsby": "2026-12-28"
+  "stlouis-mo-811-hornsby": "2026-12-28",
+  "decatur-il-1545-folk": "2026-12-29",
+  "decatur-il-1652-hickory": "2026-12-29",
+  "eaststlouis-il-1401-39th": "2026-12-29",
+  "stlouis-mo-2125-68th": "2026-12-29"
 };

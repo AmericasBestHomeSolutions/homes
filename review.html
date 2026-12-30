@@ -179,9 +179,12 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--pine);box-
         <p class="q-help">Change anything you like, or just type your own.</p>
         <textarea id="liked" maxlength="1500" rows="5" placeholder="Tap above and it shows up here."></textarea>
         <div class="tools">
+          <button type="button" class="tool" id="polishBtn" hidden>Make it sound better</button>
+          <button type="button" class="tool" id="undoBtn" hidden>Undo</button>
           <button type="button" class="tool" id="againBtn" hidden>Say it another way</button>
           <button type="button" class="tool" id="rebuildBtn" hidden>Start over from my taps</button>
         </div>
+        <p class="q-help" id="polishMsg" role="status" hidden></p>
       </div>
 
       <div class="q" data-rated hidden>
@@ -246,6 +249,8 @@ const REVIEW = {
   // Published CSV of the Deal Room `Status` tab ONLY (flags, no PII). Same one next-steps.html reads.
   statusUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRE4JY7Zz-hbT5eScrU5EP_WmdN4QyMF6ZnJg6rOoUIjggZLH30GQRDtVmWceEK8D-Ow6o5-u2yWW4u/pub?gid=815884279&single=true&output=csv",
   // The existing Google Form we submit into. Field ids were read from the live form 2026-10-07.
+  // The CRM door that tidies typed words (review_polish.py). Nothing is saved or posted by it.
+  polishUrl: "https://owner.getownerfinancedhomes.com/api/public/review-polish",
   formViewUrl: "https://docs.google.com/forms/d/e/1FAIpQLScjH4sn1KLvV25t7GAlA_CAaZPwewq7wJNS4JUp0WdnqmfLFA/viewform",
   formPostUrl: "https://docs.google.com/forms/d/e/1FAIpQLScjH4sn1KLvV25t7GAlA_CAaZPwewq7wJNS4JUp0WdnqmfLFA/formResponse",
   formEntries: {
@@ -359,12 +364,13 @@ const REVIEW = {
   }
   function addSentence(say){
     const t = say.charAt(0).toUpperCase() + say.slice(1) + (/[.!?]$/.test(say) ? "" : ".");
-    $("liked").value = ($("liked").value.trim() + " " + t).trim().slice(0, 1500);
+    $("liked").value = ($("liked").value.trim() + " " + t).trim().slice(0, 1800);
   }
   function refresh(){
     if (!typed) $("liked").value = compose();
     $("againBtn").hidden = typed || !picked().some(b => b.dataset.g === "1");
     $("rebuildBtn").hidden = !(typed && picked().length);
+    $("polishBtn").hidden = !(typed && $("liked").value.trim().length >= 15);
   }
   REVIEW.groups.forEach(([title, items], g) => {
     const box = document.createElement("div"); box.className = "group";
@@ -378,21 +384,49 @@ const REVIEW = {
         const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on);
         // Once they have written their own words, a new tap is added at the end; nothing they typed is replaced.
         if (on && typed) addSentence(b.dataset.say);
+        forgetUndo();
         refresh();
       });
       box.lastChild.appendChild(b);
     });
     chipsEl.appendChild(box);
   });
-  $("liked").addEventListener("input", () => { typed = true; refresh(); });
-  $("againBtn").addEventListener("click", () => { variant++; refresh(); });
-  $("rebuildBtn").addEventListener("click", () => { typed = false; refresh(); });
+  $("liked").addEventListener("input", () => { typed = true; forgetUndo(); refresh(); });
+  // "Make it sound better": only their own words go out, and the answer is theirs to keep or undo.
+  let before = null, sending = false;
+  function forgetUndo(){ before = null; $("undoBtn").hidden = true; $("polishMsg").hidden = true; }
+  function say(text){ $("polishMsg").textContent = text; $("polishMsg").hidden = false; }
+  $("polishBtn").addEventListener("click", async () => {
+    const btn = $("polishBtn"), mine = $("liked").value.trim();
+    if (mine.length < 15) return;
+    forgetUndo(); btn.disabled = true; btn.textContent = "Working on it...";
+    try {
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 25000);
+      // text/plain keeps this a simple request, so the browser does not send a preflight first.
+      const res = await fetch(REVIEW.polishUrl, { method:"POST", headers:{"Content-Type":"text/plain;charset=UTF-8"}, signal: stop.signal,
+        body: JSON.stringify({ home: homeId, deal: dealCode, text: mine }) });
+      clearTimeout(timer);
+      const text = res.ok ? (await res.json()).data.text : "";
+      if (!text) throw new Error("polish " + res.status);
+      if (sending || $("liked").value.trim() !== mine) return;   // they kept typing or pressed Send: theirs wins
+      before = $("liked").value; $("liked").value = text.slice(0, 1800); typed = true; refresh();
+      $("undoBtn").hidden = false; say("Here is a tidied version. Change anything, or tap Undo.");
+    } catch (err) {
+      say("We could not tidy it right now. Your words are good as they are.");
+    } finally {
+      btn.disabled = false; btn.textContent = "Make it sound better";
+    }
+  });
+  $("undoBtn").addEventListener("click", () => { if (before !== null) $("liked").value = before; forgetUndo(); refresh(); });
+  $("againBtn").addEventListener("click", () => { variant++; forgetUndo(); refresh(); });
+  $("rebuildBtn").addEventListener("click", () => { typed = false; forgetUndo(); refresh(); });
 
   // ── submit into the Google Form ────────────────────────────
   $("reviewForm").addEventListener("submit", async e => {
     e.preventDefault();
     if (!rating){ $("starErr").hidden = false; $("starErr").textContent = "Please tap a star rating first."; $("stars").scrollIntoView({block:"center",behavior:"smooth"}); return; }
     if (!$("shareName").value.trim()){ $("err").textContent = "Please add your first name."; $("err").hidden = false; $("shareName").focus(); return; }
+    sending = true;
     const btn = $("submitBtn"); btn.disabled = true; btn.textContent = "Sending...";
     const F = REVIEW.formEntries, body = new URLSearchParams();
     body.append(F.home, homeId); body.append(F.stars, String(rating));
@@ -410,7 +444,7 @@ const REVIEW = {
       await fetch(REVIEW.formPostUrl, { method:"POST", mode:"no-cors", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body: body.toString() });
       lastComment = $("liked").value.trim(); showThanks(rating);
     } catch (err){
-      btn.disabled = false; applyRating(rating);
+      sending = false; btn.disabled = false; applyRating(rating);
       $("err").textContent = "That didn't go through. Please try again, or use the simple form below."; $("err").hidden = false;
     }
   });

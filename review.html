@@ -91,6 +91,13 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--pine);box-
 .fine a{color:var(--pine);font-weight:600}
 [hidden]{display:none!important}
 
+.group{margin-top:14px}
+.group-title{font-size:14px;font-weight:700;color:var(--ink-soft);margin-bottom:8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tool{font:600 14px 'DM Sans',sans-serif;color:var(--pine);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer}
+.tool:hover{border-color:var(--pine)}
+.more summary{cursor:pointer;font-weight:600;color:var(--pine);min-height:44px;display:flex;align-items:center}
+
 /* thanks */
 .check{width:72px;height:72px;border-radius:50%;background:var(--go);color:#fff;display:flex;align-items:center;justify-content:center;margin:6px auto 14px;animation:pop .5s ease}
 .check svg{width:38px;height:38px}
@@ -143,7 +150,7 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--pine);box-
   <main id="formView" hidden>
     <p class="eyebrow">Welcome home</p>
     <h1>How did we do?</h1>
-    <p class="tagline">Your honest feedback helps the next family find us. It takes about 2 minutes.</p>
+    <p class="tagline">Your honest feedback helps the next family find us. It takes under a minute.</p>
     <div class="hero-card" id="propCard" hidden><div class="addr" id="propAddr"></div><p>You did it. Thank you for letting us be part of it.</p></div>
 
     <form class="card" id="reviewForm" novalidate style="margin-top:14px">
@@ -161,44 +168,52 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--pine);box-
         <p class="q-help" style="margin-top:6px">Only our team reads this. It is never shared or posted anywhere.</p>
       </div>
 
-      <div class="q" data-high>
-        <span class="q-label">What stood out?</span>
-        <p class="q-help">Tap any that apply.</p>
-        <div class="chips" id="chips"></div>
+      <!-- Joe, 2026-12-30: tap what was true and the review writes itself. Words come only from their taps or typing. -->
+      <div class="q" data-high data-rated hidden>
+        <p class="q-label">Tap what was true. Your review writes itself.</p>
+        <div id="chips"></div>
       </div>
 
-      <div class="q" data-high>
-        <label class="q-label" for="liked">What did you like most about working with us?</label>
-        <textarea id="liked" maxlength="1500"></textarea>
+      <div class="q" data-high data-rated hidden>
+        <label class="q-label" for="liked">Your review</label>
+        <p class="q-help">Change anything you like, or just type your own.</p>
+        <textarea id="liked" maxlength="1500" rows="5" placeholder="Tap above and it shows up here."></textarea>
+        <div class="tools">
+          <button type="button" class="tool" id="againBtn" hidden>Say it another way</button>
+          <button type="button" class="tool" id="rebuildBtn" hidden>Start over from my taps</button>
+        </div>
       </div>
 
-      <div class="q">
+      <div class="q" data-rated hidden>
         <label class="q-label" for="shareName">Your first name (and city, if you like)</label>
         <p class="q-help" data-high>Only our team sees this unless you check the box below.</p>
         <input type="text" id="shareName" maxlength="80" placeholder="Maria, Decatur" required>
       </div>
 
-      <div class="q" data-high>
+      <div class="q" data-high data-rated hidden>
         <label class="share"><input type="checkbox" id="canShare"><span>You may share my comment on your website<small>First name and city only. We never show your address.</small></span></label>
       </div>
 
-      <div class="q" data-high>
-        <label class="q-label" for="privateNote">Anything you'd like to tell us privately? For example, one thing we could do better.</label>
-        <p class="q-help">Optional. Only our team reads this. It is never shared or posted anywhere.</p>
-        <textarea id="privateNote" maxlength="1500"></textarea>
-      </div>
+      <details class="q more" data-high data-rated hidden>
+        <summary>Add a private note or refer a friend (optional)</summary>
+        <div class="q">
+          <label class="q-label" for="privateNote">Anything you'd like to tell us privately? For example, one thing we could do better.</label>
+          <p class="q-help">Only our team reads this. It is never shared or posted anywhere.</p>
+          <textarea id="privateNote" maxlength="1500"></textarea>
+        </div>
+        <div class="q">
+          <label class="q-label" for="referral">Know someone who could use our help?</label>
+          <p class="q-help">Share a name and number and we'll reach out kindly.</p>
+          <input type="text" id="referral" maxlength="160">
+        </div>
+      </details>
 
-      <div class="q" data-high>
-        <label class="q-label" for="referral">Know someone who could use our help?</label>
-        <p class="q-help">Optional. Share a name and number and we'll reach out kindly.</p>
-        <input type="text" id="referral" maxlength="160">
-      </div>
-
-      <div class="q">
+      <div class="q" data-rated hidden>
         <button class="btn btn-primary" id="submitBtn" type="submit">Send my review</button>
         <p class="err" id="err" hidden></p>
         <p class="fine">Trouble with this page? <a id="plainForm" href="#" target="_blank" rel="noopener">Use the simple form instead</a>.</p>
       </div>
+      <p class="err" id="starErr" hidden></p>
     </form>
   </main>
 
@@ -240,7 +255,9 @@ const REVIEW = {
     privateNote: "entry.1315471687"
   },
   shareValue: "Yes, you may share it (first name and city only)",
-  chips: ["Communication","Fast responses","Transparency","Always available","Every step of the process"],
+  // [button, words it adds, matching option in the Google Form (must match the form exactly)]
+  groups: [["Before you found us", [["The bank said no", "The bank had told me no."], ["I was renting", "I had been renting."], ["Didn't think I could", "I didn't think I could own a home yet."]]], ["What was good?", [["Explained everything", "they explained every step", "Transparency"], ["Answered fast", "they answered fast", "Fast responses"], ["Always available", "they were always available", "Always available"], ["Patient with me", "they were patient with my questions", "Communication"], ["Easy to see the home", "seeing the home was easy", "Every step of the process"], ["No bank needed", "I didn't need a bank"], ["Payment works for me", "the monthly payment works for me"]]], ["What does it mean to you?", [["A home for my kids", "This home is for my kids."], ["A fresh start", "This is a fresh start for me."], ["I'd recommend them", "I'd recommend them to anyone who wants to own."]]]],
+  leads: ["What stood out to me: ", "Working with them, ", "Through the whole process, "],
   words: ["","Poor","Fair","Good","Great","Excellent"]
 };
 
@@ -284,6 +301,10 @@ const REVIEW = {
   // Facebook ask only for 4-5 star reviews (Joe's call 2026-10-09). Lower ratings see only the thank-you.
   function showThanks(r){
     $("fbCard").hidden = !(r >= 4);
+    if (!lastComment){
+      $("fbCard").querySelector("p.tagline").textContent = "Tap below to leave us a recommendation on Facebook, in your own words.";
+      $("fbBtn").innerHTML = "Open our Facebook page &rarr;";
+    }
     if (isLow(r)){
       $("shareBtn").hidden = true;
       $("thanksTitle").textContent = "Thank you for telling us.";
@@ -295,7 +316,7 @@ const REVIEW = {
   function applyRating(r){
     const low = isLow(r);
     $("lowBox").hidden = !low;
-    document.querySelectorAll("#reviewForm [data-high]").forEach(el => el.hidden = low);
+    document.querySelectorAll("#reviewForm [data-rated]").forEach(el => el.hidden = !r || (low && el.hasAttribute("data-high")));
     $("submitBtn").textContent = low ? "Send my feedback" : "Send my review";
   }
 
@@ -315,7 +336,7 @@ const REVIEW = {
     rating = n; paint(n); applyRating(n);
     [...starsEl.children].forEach(s => { const on = Number(s.dataset.n) === n; s.setAttribute("aria-checked", on); s.tabIndex = on || (!n && s.dataset.n === "1") ? 0 : -1; });
     const el = starsEl.children[n-1]; if (el){ el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
-    $("err").hidden = true;
+    $("err").hidden = true; $("starErr").hidden = true;
   }
   starsEl.addEventListener("click", e => { const b = e.target.closest(".star"); if (b) setRating(Number(b.dataset.n)); });
   starsEl.addEventListener("mouseover", e => { const b = e.target.closest(".star"); if (b) paint(Number(b.dataset.n)); });
@@ -327,18 +348,41 @@ const REVIEW = {
     const n = Math.min(5, Math.max(1, (rating || 0) + d)); setRating(n); starsEl.children[n-1].focus();
   });
 
+  // ── taps write the review ──────────────────────────────────
   const chipsEl = $("chips");
-  REVIEW.chips.forEach(c => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "chip"; b.textContent = c; b.setAttribute("aria-pressed","false");
-    b.addEventListener("click", () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"));
-    chipsEl.appendChild(b);
+  let variant = 0, typed = false;
+  const picked = () => [...chipsEl.querySelectorAll('.chip[aria-pressed="true"]')];
+  function compose(){
+    const on = g => picked().filter(b => b.dataset.g === String(g)).map(b => b.dataset.say);
+    const good = on(1), join = a => a.length < 2 ? a.join("") : a.slice(0,-1).join(", ") + " and " + a[a.length-1];
+    return on(0).concat(good.length ? [REVIEW.leads[variant % REVIEW.leads.length] + join(good) + "."] : [], on(2)).join(" ");
+  }
+  function refresh(){
+    if (!typed) $("liked").value = compose();
+    $("againBtn").hidden = typed || !picked().some(b => b.dataset.g === "1");
+    $("rebuildBtn").hidden = !(typed && picked().length);
+  }
+  REVIEW.groups.forEach(([title, items], g) => {
+    const box = document.createElement("div"); box.className = "group";
+    box.innerHTML = '<p class="group-title"></p><div class="chips"></div>';
+    box.firstChild.textContent = title;
+    items.forEach(([label, say, formValue]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = label; b.setAttribute("aria-pressed","false");
+      b.dataset.g = g; b.dataset.say = say; if (formValue) b.dataset.v = formValue;
+      b.addEventListener("click", () => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); refresh(); });
+      box.lastChild.appendChild(b);
+    });
+    chipsEl.appendChild(box);
   });
+  $("liked").addEventListener("input", () => { typed = !!$("liked").value.trim(); refresh(); });
+  $("againBtn").addEventListener("click", () => { variant++; refresh(); });
+  $("rebuildBtn").addEventListener("click", () => { typed = false; refresh(); });
 
   // ── submit into the Google Form ────────────────────────────
   $("reviewForm").addEventListener("submit", async e => {
     e.preventDefault();
-    if (!rating){ $("err").textContent = "Please tap a star rating first."; $("err").hidden = false; $("stars").scrollIntoView({block:"center",behavior:"smooth"}); return; }
+    if (!rating){ $("starErr").hidden = false; $("starErr").textContent = "Please tap a star rating first."; $("stars").scrollIntoView({block:"center",behavior:"smooth"}); return; }
     const btn = $("submitBtn"); btn.disabled = true; btn.textContent = "Sending...";
     const F = REVIEW.formEntries, body = new URLSearchParams();
     body.append(F.home, homeId); body.append(F.stars, String(rating));
@@ -346,7 +390,7 @@ const REVIEW = {
     if (isLow(rating)){
       if ($("lowNote").value.trim()) body.append(F.privateNote, $("lowNote").value.trim());
     } else {
-      [...chipsEl.children].filter(b => b.getAttribute("aria-pressed") === "true").forEach(b => body.append(F.stood, b.textContent));
+      picked().filter(b => b.dataset.v).forEach(b => body.append(F.stood, b.dataset.v));
       if ($("liked").value.trim()) body.append(F.liked, $("liked").value.trim());
       if ($("canShare").checked) body.append(F.share, REVIEW.shareValue);
       if ($("privateNote").value.trim()) body.append(F.privateNote, $("privateNote").value.trim());
@@ -363,9 +407,10 @@ const REVIEW = {
 
   // ── Facebook: copy their words, open our recommendations tab ─
   $("fbBtn").addEventListener("click", async () => {
-    const text = lastComment || "I'm buying my home through Americas Best Home Solutions. They made it possible when the bank said no, and they were with me every step of the way. If you've been wanting to own, call them.";
-    try { await navigator.clipboard.writeText(text); } catch(e){ /* older browsers: they can type it */ }
-    $("fbAfter").hidden = false;
+    if (lastComment){
+      try { await navigator.clipboard.writeText(lastComment); } catch(e){ /* older browsers: they can type it */ }
+      $("fbAfter").hidden = false;
+    }
     window.open(REVIEW.fbReviewUrl, "_blank", "noopener");
   });
 

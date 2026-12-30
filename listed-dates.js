@@ -136,7 +136,6 @@ const LISTED_ON = {
   "ferguson-mo-342-dade": "2026-12-23",
   "newportnews-va-1030-36th": "2026-12-24",
   "newportnews-va-1031-37th": "2026-12-24",
-  "newportnews-va-1118-42nd": "2026-12-24",
   "newportnews-va-1124-28th": "2026-12-24",
   "newportnews-va-1248-26th": "2026-12-24",
   "newportnews-va-639-42nd": "2026-12-24",

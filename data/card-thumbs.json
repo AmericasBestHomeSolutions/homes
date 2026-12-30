@@ -938,13 +938,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/eaststlouis-il-6000-old.jpg": {
-      "fp": "294037:1292daaaa249be0a85cff6aadc451a2b8886934d",
-      "h": 640,
-      "out": "images/cards/eaststlouis-il-6000-old-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/eaststlouis-il-6401-church.jpg": {
       "fp": "106706:8e98a2a2fa9093154363c158d5f672ff891cd6e3",
       "h": 360,
@@ -1908,13 +1901,6 @@
       "fp": "117477:01c465cbb478e80ae4d6df076d4e108d6841cf7e",
       "h": 480,
       "out": "images/cards/newportnews-va-1031-37th-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/sv/newportnews-va-1118-42nd.jpg": {
-      "fp": "95635:fdd1c94aba97cdc6244d6d862e6be03ba99406a3",
-      "h": 480,
-      "out": "images/cards/newportnews-va-1118-42nd-480.webp",
       "w": 480,
       "w320": 320
     },

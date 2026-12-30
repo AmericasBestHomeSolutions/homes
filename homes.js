@@ -13,7 +13,7 @@ const CONTACT = {
   makeWebhook: "https://hook.us2.make.com/h9jsckkipxxm4ngezfzldtflx4y2efo9",
 };
 
-/* --- the homes (302 live, rebuilt from master published 2026-12-06) --- */
+/* --- the homes (300 live, rebuilt from master published 2026-12-06) --- */
 const HOMES = [
   {
     id: "eaststlouis-il-2008-61st",
@@ -2773,35 +2773,6 @@ const HOMES = [
     cardPhoto: "images/cards/eaststlouis-il-351-26th-480.webp",
     cardWidth: 480,
     cardHeight: 360,
-    cardW320: 320,
-  },
-  {
-    id: "eaststlouis-il-6000-old",
-    address:     "6000 Old Missouri Ave",
-    zip:         "62207",
-    copy:        "$625 a month and $1,700 at move-in is what it takes to start owning this two-bedroom, one-bath home in East St. Louis. With 1,064 square feet, there's room to settle in and set up each space the way you want it. Your payment is written into your agreement, so the first of the month brings the same figure every time, never a surprise from a landlord who decided rent should go up. The purchase price is $54,000, agreed on the day you sign, with owner financing and no bank anywhere in the picture. The home is sold as-is, and the best way to know if it's right for you is to come walk through it in person. A payment like this won't stay open forever, so book a Tour now and let's get you inside.",
-    city:  "East St. Louis",
-    state: "IL",
-    beds:  2,
-    baths: 1,
-    sqft:  "1064",
-    lat:   38.570112,
-    lng:   -90.103487,
-    geo:   "exact",
-    status: "Pending",
-
-    monthlyPayment: 625,
-    moveIn:         1700,
-    lockedPrice:    54000,
-    termText:       "30-year owner financing (contract for deed)",
-
-    heroPhoto: "",
-    photos:    ["images/eaststlouis-il-6000-old-1.jpg", "images/eaststlouis-il-6000-old-2.jpg", "images/eaststlouis-il-6000-old-3.jpg", "images/eaststlouis-il-6000-old-4.jpg", "images/eaststlouis-il-6000-old-5.jpg", "images/eaststlouis-il-6000-old-6.jpg", "images/eaststlouis-il-6000-old-7.jpg", "images/eaststlouis-il-6000-old-8.jpg", "images/eaststlouis-il-6000-old-9.jpg", "images/eaststlouis-il-6000-old-10.jpg", "images/eaststlouis-il-6000-old-11.jpg", "images/eaststlouis-il-6000-old-12.jpg", "images/eaststlouis-il-6000-old-13.jpg", "images/eaststlouis-il-6000-old-14.jpg", "images/eaststlouis-il-6000-old-15.jpg", "images/eaststlouis-il-6000-old-16.jpg", "images/eaststlouis-il-6000-old-17.jpg", "images/eaststlouis-il-6000-old-18.jpg", "images/eaststlouis-il-6000-old-19.jpg", "images/eaststlouis-il-6000-old-20.jpg", "images/eaststlouis-il-6000-old-21.jpg", "images/eaststlouis-il-6000-old-22.jpg", "images/eaststlouis-il-6000-old-23.jpg", "images/eaststlouis-il-6000-old-24.jpg", "images/eaststlouis-il-6000-old-25.jpg", "images/eaststlouis-il-6000-old-26.jpg", "images/eaststlouis-il-6000-old-27.jpg", "images/eaststlouis-il-6000-old-28.jpg", "images/eaststlouis-il-6000-old-29.jpg"],
-    hasPhoto: true,
-    photoCount: 30,
-    cardPhoto: "images/cards/eaststlouis-il-6000-old-480.webp",
-    cardWidth: 480,
-    cardHeight: 640,
     cardW320: 320,
   },
   {
@@ -7706,35 +7677,6 @@ const HOMES = [
     cardW320: 320,
   },
   {
-    id: "newportnews-va-1118-42nd",
-    address:     "1118 42nd St",
-    zip:         "23607",
-    copy:        "$1,295 a month and $4,500 to move in. This 4-bedroom, 2-bath home in Newport News, VA gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $132,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
-    city:  "Newport News",
-    state: "VA",
-    beds:  4,
-    baths: 2,
-    sqft:  "855",
-    lat:   36.997254,
-    lng:   -76.415225,
-    geo:   "exact",
-    status: "Pending",
-
-    monthlyPayment: 1295,
-    moveIn:         4500,
-    lockedPrice:    132000,
-    termText:       "30-year owner financing (contract for deed)",
-
-    heroPhoto: "",
-    photos:    [],
-    hasPhoto: false,
-    photoCount: 0,
-    cardPhoto: "images/cards/newportnews-va-1118-42nd-480.webp",
-    cardWidth: 480,
-    cardHeight: 480,
-    cardW320: 320,
-  },
-  {
     id: "newportnews-va-1124-28th",
     address:     "1124 28th St",
     zip:         "23607",
@@ -8805,6 +8747,7 @@ const SOLD_CARDS = [
   {"street": "7th Street", "city": "East Saint Louis", "state": "IL", "photo": "images/sold/xpsqvnqujdhchmgv.jpg"},
   {"street": "82nd St", "city": "East St. Louis", "state": "IL", "soldOn": "2026-11-25", "photo": "images/sold/vnsehutcnupvqxxa.jpg"},
   {"street": "Avon Pl", "city": "East St. Louis", "state": "IL", "soldOn": "2026-12-16", "photo": "images/sold/urhrjuctbaazzxmu.jpg"},
+  {"street": "Old Missouri Ave", "city": "East St. Louis", "state": "IL", "soldOn": "2026-12-30", "photo": "images/sold/sxrcdhgqhtrfxkbv.jpg"},
   {"street": "Cody St", "city": "Evansville", "state": "IN", "soldOn": "2026-11-13", "photo": "images/sold/ycxgwwrcpmfmwunq.jpg"},
   {"street": "6th St", "city": "Fairfield", "state": "IL", "photo": "images/sold/gwxddzcgheskkbcd.jpg"},
   {"street": "Birchcrest Dr", "city": "Flint", "state": "MI", "soldOn": "2026-11-13", "photo": "images/sold/gkbmbwpnssckpxmm.jpg"},
@@ -8896,6 +8839,7 @@ const SOLD_CARDS = [
   {"street": "Cox St", "city": "Johnstown", "state": "PA", "soldOn": "2026-12-11"},
   {"street": "Harrison St", "city": "Mount Vernon", "state": "IL", "soldOn": "2026-12-21"},
   {"street": "26th St", "city": "Newport News", "state": "VA", "soldOn": "2026-12-29"},
+  {"street": "42nd St", "city": "Newport News", "state": "VA", "soldOn": "2026-12-30"},
   {"street": "Marquett St", "city": "Peoria", "state": "IL", "soldOn": "2026-12-15"},
   {"street": "Fulton St", "city": "Saginaw", "state": "MI", "soldOn": "2026-12-21"},
   {"street": "Acme Ave", "city": "Saint Louis", "state": "MO", "soldOn": "2026-12-15"},

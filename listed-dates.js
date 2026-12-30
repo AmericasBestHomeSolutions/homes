@@ -20,7 +20,6 @@ const LISTED_ON = {
   "decatur-il-1553-hickory": "2026-11-11",
   "decatur-il-1665-union": "2026-11-11",
   "decatur-il-2448-wood": "2026-11-11",
-  "stlouis-mo-222-manning": "2026-11-13",
   "stlouis-mo-7316-park": "2026-11-13",
   "stlouis-mo-5657-park": "2026-11-13",
   "stlouis-mo-5359-maffit": "2026-11-13",
@@ -56,7 +55,6 @@ const LISTED_ON = {
   "flint-mi-1817-nebraska": "2026-11-29",
   "flint-mi-4306-berger": "2026-11-29",
   "jennings-mo-7150-garesche": "2026-11-29",
-  "nokomis-il-435-cedar": "2026-11-29",
   "peoria-il-1214-butler": "2026-11-29",
   "stlouis-mo-4221-dardenne": "2026-11-29",
   "flint-mi-1733-polly": "2026-12-07",
@@ -163,5 +161,15 @@ const LISTED_ON = {
   "decatur-il-1545-folk": "2026-12-29",
   "decatur-il-1652-hickory": "2026-12-29",
   "eaststlouis-il-1401-39th": "2026-12-29",
-  "stlouis-mo-2125-68th": "2026-12-29"
+  "stlouis-mo-2125-68th": "2026-12-29",
+  "decatur-il-1452-gulick": "2026-12-30",
+  "decatur-il-2550-main": "2026-12-30",
+  "decatur-il-868-center": "2026-12-30",
+  "dorchester-in-200-garrison": "2026-12-30",
+  "stdavid-il-501-lincoln": "2026-12-30",
+  "stlouis-mo-1420-linton": "2026-12-30",
+  "stlouis-mo-3217-kemp": "2026-12-30",
+  "stlouis-mo-6109-lillian": "2026-12-30",
+  "stlouis-mo-7014-greenway": "2026-12-30",
+  "stlouis-mo-717-beardsley": "2026-12-30"
 };

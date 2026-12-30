@@ -777,13 +777,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/eastalton-il-136-illinois.jpg": {
-      "fp": "257185:a6709ded6a725217be3afc3b65eec845e58bc56e",
-      "h": 640,
-      "out": "images/cards/eastalton-il-136-illinois-480.webp",
-      "w": 480,
-      "w320": 320
-    },
     "images/eastalton-il-336-goulding.jpg": {
       "fp": "237204:dc71879ab41d1741ecb3ab982fb92a970ba4c743",
       "h": 640,
@@ -1264,13 +1257,6 @@
       "fp": "350612:ff96fa6516075ebe801e3fd1209f96eff27be3c7",
       "h": 640,
       "out": "images/cards/nokomis-il-304-spruce-480.webp",
-      "w": 480,
-      "w320": 320
-    },
-    "images/nokomis-il-435-cedar.jpg": {
-      "fp": "138527:41815bbcdf17764ee522aac54c8671174e00fac2",
-      "h": 640,
-      "out": "images/cards/nokomis-il-435-cedar-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1792,6 +1778,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/sv/decatur-il-1452-gulick.jpg": {
+      "fp": "86969:dc1d0f7726997ac79213e82789a434126813c6ef",
+      "h": 480,
+      "out": "images/cards/decatur-il-1452-gulick-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/sv/decatur-il-1523-morgan.jpg": {
       "fp": "101774:d47db4ef9cab3db2339a43f78f78f067ce8cf60e",
       "h": 480,
@@ -1817,6 +1810,27 @@
       "fp": "100895:ba387ea974082963ae55ef3e1cad49e7011ba593",
       "h": 480,
       "out": "images/cards/decatur-il-1652-hickory-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/decatur-il-2550-main.jpg": {
+      "fp": "157056:17a1fa208c907bb8efa49ab10a8af8c51884da60",
+      "h": 480,
+      "out": "images/cards/decatur-il-2550-main-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/decatur-il-868-center.jpg": {
+      "fp": "107974:00ffd743cd0eaf829be3c81e631a8344ab1816df",
+      "h": 480,
+      "out": "images/cards/decatur-il-868-center-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/dorchester-in-200-garrison.jpg": {
+      "fp": "121012:aeb261ab6b9621cc1da553fa1499fa08b63ff654",
+      "h": 480,
+      "out": "images/cards/dorchester-in-200-garrison-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1953,6 +1967,20 @@
       "w": 480,
       "w320": 320
     },
+    "images/sv/stdavid-il-501-lincoln.jpg": {
+      "fp": "80053:5847f68d6fc53d2cac70079e7e4df128478c66af",
+      "h": 480,
+      "out": "images/cards/stdavid-il-501-lincoln-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/stlouis-mo-1420-linton.jpg": {
+      "fp": "89226:fa1b3e1a00adf526d81d31d15efdf411f552666a",
+      "h": 480,
+      "out": "images/cards/stlouis-mo-1420-linton-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/sv/stlouis-mo-1526-linton.jpg": {
       "fp": "91133:57a93e7108d5006bdd65e01493b94dae7be77817",
       "h": 480,
@@ -1974,10 +2002,10 @@
       "w": 480,
       "w320": 320
     },
-    "images/sv/stlouis-mo-222-manning.jpg": {
-      "fp": "131492:be6e78d0c5c11232ca3268b514bc39d077a1ec99",
+    "images/sv/stlouis-mo-3217-kemp.jpg": {
+      "fp": "107764:c76e71312ecadd6e323215019d9a3346d7e74d5f",
       "h": 480,
-      "out": "images/cards/stlouis-mo-222-manning-480.webp",
+      "out": "images/cards/stlouis-mo-3217-kemp-480.webp",
       "w": 480,
       "w320": 320
     },
@@ -1999,6 +2027,27 @@
       "fp": "87318:77eadb68728798879e5bb673914241ceee597c07",
       "h": 480,
       "out": "images/cards/stlouis-mo-4627-maffitt-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/stlouis-mo-6109-lillian.jpg": {
+      "fp": "84096:d146dcf0e94b26d466c3ccc59de27c3aecdaf6ea",
+      "h": 480,
+      "out": "images/cards/stlouis-mo-6109-lillian-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/stlouis-mo-7014-greenway.jpg": {
+      "fp": "86183:36aaaebc36dd9ad5bc228497a10efa7564e7bca4",
+      "h": 480,
+      "out": "images/cards/stlouis-mo-7014-greenway-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/stlouis-mo-717-beardsley.jpg": {
+      "fp": "125103:51570605fad87269121d8b3eaee162ff2e59d093",
+      "h": 480,
+      "out": "images/cards/stlouis-mo-717-beardsley-480.webp",
       "w": 480,
       "w320": 320
     },

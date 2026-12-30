@@ -14,8 +14,8 @@
 <!-- ═════════════════════════════════════════════════════════════════
      AMERICAS BEST HOME SOLUTIONS - REVIEW PAGE (branded front end)
      Hand-maintained. review.html?home=<id>&deal=<code>
-     Shows the form ONLY when this deal's `keys_delivered` flag is set in the
-     published Status CSV (same key logic as next-steps.html). Client-side gate:
+     Shows the form ONLY when this deal's `signed_notarized` or `keys_delivered` flag is
+     set in the published Status CSV (same key logic as next-steps.html). Client-side gate:
      it hides the form from casual visitors, it is NOT a hard lock (Phase C).
      Submits into the existing Google Form (no-cors) so answers land in the same
      Sheet. If reviews stop arriving, check REVIEW.formEntries / the form first.
@@ -134,8 +134,8 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--pine);box-
 
   <!-- LOCKED: not eligible yet / bad link / error. Never shows the form. -->
   <div class="card center" id="locked" hidden>
-    <h1 id="lockedTitle">This opens after you get your keys</h1>
-    <p class="tagline" id="lockedBody" style="margin:0 auto 18px">We'll text you the moment it's ready. Thank you for trusting us with your home.</p>
+    <h1 id="lockedTitle">This opens once your agreement is signed</h1>
+    <p class="tagline" id="lockedBody" style="margin:0 auto 18px">Please check back after you sign. Thank you for trusting us with your home.</p>
     <a class="btn btn-secondary" id="backRoadmap" href="#" hidden>Back to your roadmap</a>
   </div>
 
@@ -268,7 +268,8 @@ const REVIEW = {
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${homeId}|${dealCode}`));
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("").slice(0,16);
   }
-  async function keysDelivered(){
+  // Joe, 2026-12-30: a deal counts once everything is signed, so the review does not wait for keys.
+  async function reviewOpen(){
     const key = await dealKey();
     const sep = REVIEW.statusUrl.includes("?") ? "&" : "?";
     const res = await fetch(`${REVIEW.statusUrl}${sep}_=${Date.now()}`, { cache: "no-store" });
@@ -277,8 +278,7 @@ const REVIEW = {
     const head = rows[0] || [];
     const row = rows.slice(1).find(r => r[0] === key);
     if (!row) return false;
-    const i = head.indexOf("keys_delivered");
-    return i > 0 && row[i] === "1";
+    return ["signed_notarized","keys_delivered"].some(f => { const i = head.indexOf(f); return i > 0 && row[i] === "1"; });
   }
 
   // Facebook ask only for 4-5 star reviews (Joe's call 2026-10-09). Lower ratings see only the thank-you.
@@ -363,7 +363,7 @@ const REVIEW = {
 
   // ── Facebook: copy their words, open our recommendations tab ─
   $("fbBtn").addEventListener("click", async () => {
-    const text = lastComment || "I got my home through Americas Best Home Solutions. They made it possible when the bank said no, and they were with me every step of the way. If you've been wanting to own, call them.";
+    const text = lastComment || "I'm buying my home through Americas Best Home Solutions. They made it possible when the bank said no, and they were with me every step of the way. If you've been wanting to own, call them.";
     try { await navigator.clipboard.writeText(text); } catch(e){ /* older browsers: they can type it */ }
     $("fbAfter").hidden = false;
     window.open(REVIEW.fbReviewUrl, "_blank", "noopener");
@@ -371,18 +371,18 @@ const REVIEW = {
 
   // ── share with a friend (referral) ─────────────────────────
   $("shareBtn").addEventListener("click", async () => {
-    const text = "I just got my home through Americas Best Home Solutions. If you've been wanting to own, take a look:";
+    const text = "I'm buying my home through Americas Best Home Solutions. If you've been wanting to own, take a look:";
     try {
       if (navigator.share) await navigator.share({ text: `${text} ${REVIEW.siteUrl}` });
       else { await navigator.clipboard.writeText(`${text} ${REVIEW.siteUrl}`); $("shareBtn").textContent = "Link copied. Paste it to a friend."; }
     } catch(e){ /* user dismissed the share sheet */ }
   });
 
-  // ── boot: fail closed unless keys are recorded for THIS deal ─
+  // ── boot: fail closed unless signing or keys are recorded for THIS deal ─
   (async function(){
     if (!validHome || !dealCode) return lock("This review link is missing a piece", "Please open the link from your text again. If it still doesn't work, email admin@americasbesthomesolutions.com.");
     let ok = false;
-    try { ok = await keysDelivered(); }
+    try { ok = await reviewOpen(); }
     catch(e){ return lock("We couldn't load this just now", "Please try again in a moment."); }
     if (!ok) return lock();
     if (typeof HOMES !== "undefined"){

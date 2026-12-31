@@ -116,6 +116,7 @@ const BOOK_HREF = {
   "decatur-il-945-packard": "/book/945-packard",
   "decatur-il-957-view": "/book/957-view",
   "decatur-il-989-packard": "/book/989-packard",
+  "decatur-va-1230-olive": "/book/1230-olive",
   "detroit-mi-15871-fairmount": "/book/15871-fairmount",
   "detroit-mi-19171-hanna": "/book/19171-hanna",
   "dorchester-in-200-garrison": "/book/200-garrison",
@@ -283,6 +284,7 @@ const BOOK_HREF = {
   "suffolk-va-541-wilson": "/book/541-wilson",
   "toledo-oh-2-riverside": "/book/2-riverside",
   "washingtonpark-il-5617-warren": "/book/5617-warren",
+  "westfrankfort-il-210-elm": "/book/210-elm",
   "winchester-in-542-wall": "/book/542-wall",
   "woodriver-il-110-12th": "/book/110-12th",
   "woodriver-il-46-eckhard": "/book/46-eckhard"

@@ -1820,6 +1820,13 @@
       "w": 480,
       "w320": 320
     },
+    "images/sv/decatur-va-1230-olive.jpg": {
+      "fp": "152268:e2b44afd3c57482ce0a03baa38b793d250420041",
+      "h": 480,
+      "out": "images/cards/decatur-va-1230-olive-480.webp",
+      "w": 480,
+      "w320": 320
+    },
     "images/sv/dorchester-in-200-garrison.jpg": {
       "fp": "121012:aeb261ab6b9621cc1da553fa1499fa08b63ff654",
       "h": 480,
@@ -2055,6 +2062,13 @@
       "fp": "65870:ef9a8e75285826c51ccdcd83c26919801889b0a6",
       "h": 480,
       "out": "images/cards/suffolk-va-312-hollywood-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/westfrankfort-il-210-elm.jpg": {
+      "fp": "74377:0b9b7cc2c69123a0cda3bd324fd3b22017695f5b",
+      "h": 480,
+      "out": "images/cards/westfrankfort-il-210-elm-480.webp",
       "w": 480,
       "w320": 320
     },

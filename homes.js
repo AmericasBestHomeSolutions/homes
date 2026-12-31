@@ -13,7 +13,7 @@ const CONTACT = {
   makeWebhook: "https://hook.us2.make.com/h9jsckkipxxm4ngezfzldtflx4y2efo9",
 };
 
-/* --- the homes (300 live, rebuilt from master published 2026-12-06) --- */
+/* --- the homes (302 live, rebuilt from master published 2026-12-06) --- */
 const HOMES = [
   {
     id: "eaststlouis-il-2008-61st",
@@ -8669,6 +8669,62 @@ const HOMES = [
     hasPhoto: false,
     photoCount: 0,
     cardPhoto: "images/cards/stlouis-mo-717-beardsley-480.webp",
+    cardWidth: 480,
+    cardHeight: 480,
+    cardW320: 320,
+  },
+  {
+    id: "decatur-va-1230-olive",
+    address:     "1230 E Olive St",
+    copy:        "$860 a month and $1,500 to move in. This 2-bedroom, 1-bath home in Decatur, VA with about 780 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $79,001, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    city:  "Decatur",
+    state: "VA",
+    beds:  2,
+    baths: 1,
+    sqft:  "780",
+    lat:   39.860399,
+    lng:   -88.940394,
+    geo:   "exact",
+    status: "Available",
+
+    monthlyPayment: 860,
+    moveIn:         1500,
+    lockedPrice:    79001,
+    termText:       "30-year owner financing (contract for deed)",
+
+    heroPhoto: "",
+    photos:    [],
+    hasPhoto: false,
+    photoCount: 0,
+    cardPhoto: "images/cards/decatur-va-1230-olive-480.webp",
+    cardWidth: 480,
+    cardHeight: 480,
+    cardW320: 320,
+  },
+  {
+    id: "westfrankfort-il-210-elm",
+    address:     "210 W Elm Street",
+    copy:        "$695 a month and $1,500 to move in. This 2-bedroom, 1-bath home in West Frankfort, IL with about 1,000 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $69,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    city:  "West Frankfort",
+    state: "IL",
+    beds:  2,
+    baths: 1,
+    sqft:  "1000",
+    lat:   37.896147,
+    lng:   -88.930105,
+    geo:   "exact",
+    status: "Available",
+
+    monthlyPayment: 695,
+    moveIn:         1500,
+    lockedPrice:    69000,
+    termText:       "30-year owner financing (contract for deed)",
+
+    heroPhoto: "",
+    photos:    [],
+    hasPhoto: false,
+    photoCount: 0,
+    cardPhoto: "images/cards/westfrankfort-il-210-elm-480.webp",
     cardWidth: 480,
     cardHeight: 480,
     cardW320: 320,

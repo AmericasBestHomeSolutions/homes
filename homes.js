@@ -917,7 +917,7 @@ const HOMES = [
     lat:   39.829734,
     lng:   -88.93907,
     geo:   "exact",
-    status: "Available",
+    status: "Pending",
     featured: "top",
 
     monthlyPayment: 750,
@@ -1000,7 +1000,7 @@ const HOMES = [
     address:     "304 Gilbert St.",
     zip:         "60963",
     description: "2 bed, 1 bath home offering approximately 950 sq. ft. The home features vinyl siding, a newer metal roof, and is in excellent exterior condition",
-    copy:        "$875 a month and $1,500 to move in. That's what stands between you and a home of your own in Rossville, IL. This 2 bedroom, 1 bath home offers about 950 square feet, wrapped in vinyl siding and topped with a newer metal roof, and the outside is in excellent condition. Your monthly payment is written into the agreement from the start, so there's no wondering what next year will cost and no one raising it on a whim. The purchase price is $69,000, agreed the day you sign, with owner financing and no bank anywhere in the process. The home is sold as-is, so come walk through every room and judge it with your own eyes. A good home at a price like this rarely waits around. Book a Tour now and let's get you through the front door.",
+    copy:        "$875 a month and $1,000 to move in. That's what stands between you and a home of your own in Rossville, IL. This 2 bedroom, 1 bath home offers about 950 square feet, wrapped in vinyl siding and topped with a newer metal roof, and the outside is in excellent condition. Your monthly payment is written into the agreement from the start, so there's no wondering what next year will cost and no one raising it on a whim. The purchase price is $60,000, agreed the day you sign, with owner financing and no bank anywhere in the process. The home is sold as-is, so come walk through every room and judge it with your own eyes. A good home at a price like this rarely waits around. Book a Tour now and let's get you through the front door.",
     city:  "Rossville",
     state: "IL",
     beds:  2,
@@ -1012,8 +1012,8 @@ const HOMES = [
     status: "Available",
 
     monthlyPayment: 875,
-    moveIn:         1500,
-    lockedPrice:    69000,
+    moveIn:         1000,
+    lockedPrice:    60000,
     termText:       "30-year owner financing (contract for deed)",
 
     heroPhoto: "",
@@ -1882,36 +1882,6 @@ const HOMES = [
     cardPhoto: "images/cards/decatur-il-1435-woodford-480.webp",
     cardWidth: 480,
     cardHeight: 270,
-    cardW320: 320,
-  },
-  {
-    id: "decatur-il-1353-morgan",
-    address:     "1353 N. Morgan",
-    zip:         "62526",
-    description: "2 bed. 1 bath. 804 sqft/.. Highlight:. New water heater",
-    copy:        "Two bedrooms in Decatur at $700 a month, and $2,000 puts the keys in your hand. This 804-square-foot home has one bathroom and a brand-new water heater, so hot showers are already handled before you unpack a single box. The amount you pay each month is written into your agreement and stays put, so no landlord gets to decide next spring that your rent is going up. That kind of steady footing changes how every month feels. The purchase price is $69,000, fixed in writing once you sign, with owner financing and no bank anywhere in the picture. The home is sold as-is, so come walk through the rooms in person and size them up with your own eyes. Homes at this payment tend not to wait around for long. Book a Tour now and pick a time to come by.",
-    city:  "Decatur",
-    state: "IL",
-    beds:  2,
-    baths: 1,
-    sqft:  "804",
-    lat:   39.855479,
-    lng:   -88.948449,
-    geo:   "exact",
-    status: "Available",
-
-    monthlyPayment: 700,
-    moveIn:         2000,
-    lockedPrice:    69000,
-    termText:       "30-year owner financing (contract for deed)",
-
-    heroPhoto: "",
-    photos:    ["images/decatur-il-1353-morgan-1.jpg", "images/decatur-il-1353-morgan-2.jpg", "images/decatur-il-1353-morgan-3.jpg", "images/decatur-il-1353-morgan-4.jpg", "images/decatur-il-1353-morgan-5.jpg", "images/decatur-il-1353-morgan-6.jpg", "images/decatur-il-1353-morgan-7.jpg", "images/decatur-il-1353-morgan-8.jpg", "images/decatur-il-1353-morgan-9.jpg", "images/decatur-il-1353-morgan-10.jpg", "images/decatur-il-1353-morgan-11.jpg", "images/decatur-il-1353-morgan-12.jpg", "images/decatur-il-1353-morgan-13.jpg", "images/decatur-il-1353-morgan-14.jpg", "images/decatur-il-1353-morgan-15.jpg", "images/decatur-il-1353-morgan-16.jpg", "images/decatur-il-1353-morgan-17.jpg"],
-    hasPhoto: true,
-    photoCount: 18,
-    cardPhoto: "images/cards/decatur-il-1353-morgan-480.webp",
-    cardWidth: 478,
-    cardHeight: 640,
     cardW320: 320,
   },
   {
@@ -3416,7 +3386,7 @@ const HOMES = [
     lat:   38.721415,
     lng:   -90.262324,
     geo:   "exact",
-    status: "Available",
+    status: "Pending",
 
     monthlyPayment: 675,
     moveIn:         1500,
@@ -3772,7 +3742,7 @@ const HOMES = [
   {
     id: "decatur-il-1112-main",
     address:     "1112 E Main St",
-    copy:        "Three bedrooms, two baths, and an $850 monthly payment, with $2,000 to move in. This Decatur home fits 804 square feet into a layout with a door to close for everyone under its roof, and two bathrooms ease the morning rush. The real difference is what happens after you carry the boxes in: you stay. No landlord deciding next year's rent, no packing up again when a lease runs out. You put things where they belong because this is where they'll live. The purchase price is $89,000, written into your contract the day you sign, with owner financing and no bank in the picture. The home is sold as-is, so come walk through every room in person and judge it with your own eyes. Homes at this payment don't sit long. Book a Tour now to set up a showing.",
+    copy:        "Three bedrooms, two baths, and an $825 monthly payment, with $1,800 to move in. This Decatur home fits 804 square feet into a layout with a door to close for everyone under its roof, and two bathrooms ease the morning rush. The real difference is what happens after you carry the boxes in: you stay. No landlord deciding next year's rent, no packing up again when a lease runs out. You put things where they belong because this is where they'll live. The purchase price is $89,000, written into your contract the day you sign, with owner financing and no bank in the picture. The home is sold as-is, so come walk through every room in person and judge it with your own eyes. Homes at this payment don't sit long. Book a Tour now to set up a showing.",
     city:  "Decatur",
     state: "IL",
     beds:  3,
@@ -3783,8 +3753,8 @@ const HOMES = [
     geo:   "exact",
     status: "Available",
 
-    monthlyPayment: 850,
-    moveIn:         2000,
+    monthlyPayment: 825,
+    moveIn:         1800,
     lockedPrice:    89000,
     termText:       "30-year owner financing (contract for deed)",
 
@@ -3802,7 +3772,7 @@ const HOMES = [
     address:     "1825 N Church St",
     zip:         "62526",
     description: "Seller has their own paperwprk. 3 bedroom. 2 bathroom 1 car garage Highlight: 9 new windows New bathroom subfloor, toilet and vanity Water heater and furnace in good shape, electrical in tact Needs flooring in some parts of the house",
-    copy:        "$795 a month and $2,000 at the door. That's what stands between you and a three-bedroom, two-bath home in Decatur. Some of the big-ticket work is already done: nine new windows, a bathroom redone from the subfloor up with a new toilet and vanity, and a water heater and furnace in good shape. A one-car garage and off-street parking round it out. With three bedrooms, this is the kind of place where you hang pictures on the walls and stop wondering where you'll be moving next year. The purchase price is $90,000, fixed the day you sign, with owner financing and no bank in the picture. The home sells as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't stay open long. Book a Tour now and let's get you inside.",
+    copy:        "$795 a month and $1,800 at the door. That's what stands between you and a three-bedroom, two-bath home in Decatur. Some of the big-ticket work is already done: nine new windows, a bathroom redone from the subfloor up with a new toilet and vanity, and a water heater and furnace in good shape. A one-car garage and off-street parking round it out. With three bedrooms, this is the kind of place where you hang pictures on the walls and stop wondering where you'll be moving next year. The purchase price is $85,000, fixed the day you sign, with owner financing and no bank in the picture. The home sells as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't stay open long. Book a Tour now and let's get you inside.",
     city:  "Decatur",
     state: "IL",
     beds:  3,
@@ -3814,8 +3784,8 @@ const HOMES = [
     status: "Available",
 
     monthlyPayment: 795,
-    moveIn:         2000,
-    lockedPrice:    90000,
+    moveIn:         1800,
+    lockedPrice:    85000,
     termText:       "30-year owner financing (contract for deed)",
 
     features: { garage: "yes", off_street_parking: "yes" },
@@ -4780,7 +4750,7 @@ const HOMES = [
     lat:   41.670005,
     lng:   -83.508221,
     geo:   "exact",
-    status: "Available",
+    status: "Pending",
 
     monthlyPayment: 949,
     moveIn:         3000,
@@ -5023,7 +4993,7 @@ const HOMES = [
   {
     id: "decatur-il-1314-maple",
     address:     "1314 N Maple Ave",
-    copy:        "$815 a month and $1,500 to move in. That's what stands between you and a home in Decatur with your name on the paperwork. This two-bedroom, one-bath house offers 776 square feet, simple and manageable, the kind of space where every room gets used. Your monthly payment is written into the agreement from the start, so there's no bracing for a landlord's new number each year. You'll know exactly what's coming and can plan your life around it. The purchase price is $79,000, fixed when you sign, with owner financing and no bank in the middle of it. The home is sold as-is, so come walk every room in person and decide with your own eyes. Don't let this one slip by. Book a Tour now and let's get you through the front door this week.",
+    copy:        "$795 a month and $1,500 to move in. That's what stands between you and a home in Decatur with your name on the paperwork. This two-bedroom, one-bath house offers 776 square feet, simple and manageable, the kind of space where every room gets used. Your monthly payment is written into the agreement from the start, so there's no bracing for a landlord's new number each year. You'll know exactly what's coming and can plan your life around it. The purchase price is $79,000, fixed when you sign, with owner financing and no bank in the middle of it. The home is sold as-is, so come walk every room in person and decide with your own eyes. Don't let this one slip by. Book a Tour now and let's get you through the front door this week.",
     city:  "Decatur",
     state: "IL",
     beds:  2,
@@ -5034,7 +5004,7 @@ const HOMES = [
     geo:   "exact",
     status: "Available",
 
-    monthlyPayment: 815,
+    monthlyPayment: 795,
     moveIn:         1500,
     lockedPrice:    79000,
     termText:       "30-year owner financing (contract for deed)",
@@ -5051,7 +5021,7 @@ const HOMES = [
   {
     id: "decatur-il-810-franklin",
     address:     "810 S Franklin St",
-    copy:        "$425 a month and $1,500 to move in. That's what it takes to start owning this two-bedroom, one-bath home in Decatur, Illinois. At 872 square feet, it's a manageable size, and the walls are finally yours to decide about. Your monthly payment is written into your contract from the first day, so you'll always know exactly what's due, with no landlord quietly raising it next year. The purchase price is $49,995, agreed in writing when you sign, and no bank stands between you and the front door. This is owner financing, plain and simple. The home is sold as-is, so come walk through every room in person and judge it with your own eyes. A payment like this tends to get noticed fast. Book a Tour now and let's get you a time to come through.",
+    copy:        "$405 a month and $1,000 to move in. That's what it takes to start owning this two-bedroom, one-bath home in Decatur, Illinois. At 872 square feet, it's a manageable size, and the walls are finally yours to decide about. Your monthly payment is written into your contract from the first day, so you'll always know exactly what's due, with no landlord quietly raising it next year. The purchase price is $49,995, agreed in writing when you sign, and no bank stands between you and the front door. This is owner financing, plain and simple. The home is sold as-is, so come walk through every room in person and judge it with your own eyes. A payment like this tends to get noticed fast. Book a Tour now and let's get you a time to come through.",
     city:  "Decatur",
     state: "IL",
     beds:  2,
@@ -5062,8 +5032,8 @@ const HOMES = [
     geo:   "exact",
     status: "Available",
 
-    monthlyPayment: 425,
-    moveIn:         1500,
+    monthlyPayment: 405,
+    moveIn:         1000,
     lockedPrice:    49995,
     termText:       "30-year owner financing (contract for deed)",
 
@@ -5613,7 +5583,7 @@ const HOMES = [
   {
     id: "eaststlouis-il-59-jarvis",
     address:     "59 Jarvis Pl.",
-    copy:        "$925 a month and $2,500 at move-in: that's what stands between you and the keys to this East St. Louis home. Two bedrooms, one bath, and 780 square feet that you get to call your own instead of renting from someone else. The payment is fixed and written into your contract, so there's no bracing for a jump every time a lease comes up. You'll know exactly what you owe each month, and every payment goes toward a place with your name on it. The purchase price is $99,000, settled in writing when you sign, with owner financing and no bank in the middle. The home is sold as-is, so come walk through it and judge every room with your own eyes. Don't let someone else get here first. Book a Tour now and grab a showing time.",
+    copy:        "$925 a month and $2,500 at move-in: that's what stands between you and the keys to this East St. Louis home. Two bedrooms, one bath, and 780 square feet that you get to call your own instead of renting from someone else. The payment is fixed and written into your contract, so there's no bracing for a jump every time a lease comes up. You'll know exactly what you owe each month, and every payment goes toward a place with your name on it. The purchase price is $89,500, settled in writing when you sign, with owner financing and no bank in the middle. The home is sold as-is, so come walk through it and judge every room with your own eyes. Don't let someone else get here first. Book a Tour now and grab a showing time.",
     city:  "East St. Louis",
     state: "IL",
     beds:  2,
@@ -5626,7 +5596,7 @@ const HOMES = [
 
     monthlyPayment: 925,
     moveIn:         2500,
-    lockedPrice:    99000,
+    lockedPrice:    89500,
     termText:       "30-year owner financing (contract for deed)",
 
     heroPhoto: "",
@@ -5706,7 +5676,7 @@ const HOMES = [
     lat:   36.598951,
     lng:   -79.389754,
     geo:   "exact",
-    status: "Available",
+    status: "Pending",
 
     monthlyPayment: 1250,
     moveIn:         2500,
@@ -5960,7 +5930,7 @@ const HOMES = [
     lat:   39.851623,
     lng:   -88.966628,
     geo:   "exact",
-    status: "Available",
+    status: "Pending",
 
     monthlyPayment: 995,
     moveIn:         3000,
@@ -6615,7 +6585,7 @@ const HOMES = [
   {
     id: "peoria-il-404-republic",
     address:     "404 E Republic St",
-    copy:        "$1,350 a month and $3,000 to move in. This 3-bedroom, 1-bath home in Peoria, IL with about 1,192 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $95,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    copy:        "$1,250 a month and $2,250 to move in. This 3-bedroom, 1-bath home in Peoria, IL with about 1,192 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $95,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
     city:  "Peoria",
     state: "IL",
     beds:  3,
@@ -6623,8 +6593,8 @@ const HOMES = [
     sqft:  "1192",
     status: "Available",
 
-    monthlyPayment: 1350,
-    moveIn:         3000,
+    monthlyPayment: 1250,
+    moveIn:         2250,
     lockedPrice:    95000,
     termText:       "30-year owner financing (contract for deed)",
 
@@ -6677,7 +6647,7 @@ const HOMES = [
     lat:   39.862154,
     lng:   -88.95076,
     geo:   "exact",
-    status: "Available",
+    status: "Pending",
 
     monthlyPayment: 795,
     moveIn:         2500,
@@ -6724,7 +6694,7 @@ const HOMES = [
   {
     id: "flint-mi-738-york",
     address:     "738 E York Ave",
-    copy:        "$875 a month and $2,500 to move in. This 2-bedroom, 1-bath home in Flint, MI with about 680 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $89,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    copy:        "$875 a month and $2,000 to move in. This 2-bedroom, 1-bath home in Flint, MI with about 680 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $89,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
     city:  "Flint",
     state: "MI",
     beds:  2,
@@ -6736,7 +6706,7 @@ const HOMES = [
     status: "Available",
 
     monthlyPayment: 875,
-    moveIn:         2500,
+    moveIn:         2000,
     lockedPrice:    89000,
     termText:       "30-year owner financing (contract for deed)",
 
@@ -6874,7 +6844,7 @@ const HOMES = [
     lat:   40.544945,
     lng:   -90.032134,
     geo:   "exact",
-    status: "Available",
+    status: "Pending",
 
     monthlyPayment: 975,
     moveIn:         3000,
@@ -8368,7 +8338,7 @@ const HOMES = [
     id: "stlouis-mo-2125-68th",
     address:     "2125 68th",
     zip:         "63121",
-    copy:        "$775 a month and $1,900 to move in. This 2-bedroom, 1-bath home in Saint Louis, MO gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $75,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    copy:        "$765 a month and $1,700 to move in. This 2-bedroom, 1-bath home in Saint Louis, MO gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $75,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
     city:  "Saint Louis",
     state: "MO",
     beds:  2,
@@ -8379,8 +8349,8 @@ const HOMES = [
     geo:   "exact",
     status: "Available",
 
-    monthlyPayment: 775,
-    moveIn:         1900,
+    monthlyPayment: 765,
+    moveIn:         1700,
     lockedPrice:    75000,
     termText:       "30-year owner financing (contract for deed)",
 
@@ -8729,6 +8699,34 @@ const HOMES = [
     cardHeight: 480,
     cardW320: 320,
   },
+  {
+    id: "dorchester-il-200-garrison",
+    address:     "200 E Garrison Street",
+    copy:        "$1,100 a month and $2,500 to move in. This 4-bedroom, 1.5-bath home in Dorchester, IL with about 4,000 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $119,900, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    city:  "Dorchester",
+    state: "IL",
+    beds:  4,
+    baths: 1.5,
+    sqft:  "4000",
+    lat:   39.085649,
+    lng:   -89.883647,
+    geo:   "exact",
+    status: "Available",
+
+    monthlyPayment: 1100,
+    moveIn:         2500,
+    lockedPrice:    119900,
+    termText:       "30-year owner financing (contract for deed)",
+
+    heroPhoto: "",
+    photos:    [],
+    hasPhoto: false,
+    photoCount: 0,
+    cardPhoto: "images/cards/dorchester-il-200-garrison-480.webp",
+    cardWidth: 480,
+    cardHeight: 480,
+    cardW320: 320,
+  },
 ];
 
 /* --- just sold: city + month only, never an address --- */
@@ -8780,6 +8778,7 @@ const SOLD_CARDS = [
   {"street": "Monroe", "city": "Decatur", "state": "IL", "photo": "images/sold/jvkmmxhsjqfymevk.jpg"},
   {"street": "Monroe St", "city": "Decatur", "state": "IL", "photo": "images/sold/jvkmmxhsjqfymevk.jpg"},
   {"street": "Monroe Street", "city": "Decatur", "state": "IL", "soldOn": "2026-11-13", "photo": "images/sold/jgnegbgrmmhnrcru.jpg"},
+  {"street": "Morgan", "city": "Decatur", "state": "IL", "soldOn": "2027-01-01", "photo": "images/sold/pyhcsbgpcvygdmmn.jpg"},
   {"street": "Morgan St", "city": "Decatur", "state": "IL", "soldOn": "2026-12-18", "photo": "images/sold/pdkxfmbaqtgxndhy.jpg"},
   {"street": "Mueller Ave", "city": "Decatur", "state": "IL", "photo": "images/sold/guvqevepcvmhykpz.jpg"},
   {"street": "Packard St", "city": "Decatur", "state": "IL", "photo": "images/sold/rpkszcdytrynqvtb.jpg"},

@@ -172,5 +172,6 @@ const LISTED_ON = {
   "stlouis-mo-7014-greenway": "2026-12-30",
   "stlouis-mo-717-beardsley": "2026-12-30",
   "decatur-va-1230-olive": "2026-12-31",
-  "westfrankfort-il-210-elm": "2026-12-31"
+  "westfrankfort-il-210-elm": "2026-12-31",
+  "dorchester-il-200-garrison": "2027-01-01"
 };

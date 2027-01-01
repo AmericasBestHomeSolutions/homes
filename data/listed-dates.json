@@ -63,7 +63,6 @@
   "eaststlouis-il-826-82nd": null,
   "detroit-mi-15871-fairmount": null,
   "decatur-il-1435-woodford": null,
-  "decatur-il-1353-morgan": null,
   "decatur-il-2055-church": null,
   "stlouis-mo-4021-green": null,
   "stlouis-mo-5556-floy": null,
@@ -300,5 +299,6 @@
   "stlouis-mo-7014-greenway": "2026-12-30",
   "stlouis-mo-717-beardsley": "2026-12-30",
   "decatur-va-1230-olive": "2026-12-31",
-  "westfrankfort-il-210-elm": "2026-12-31"
+  "westfrankfort-il-210-elm": "2026-12-31",
+  "dorchester-il-200-garrison": "2027-01-01"
 }

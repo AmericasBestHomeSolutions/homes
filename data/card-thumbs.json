@@ -343,13 +343,6 @@
       "w": 480,
       "w320": 320
     },
-    "images/decatur-il-1353-morgan.jpg": {
-      "fp": "66462:39ef07c623049b4c0ba8c6d83c548140e091d2f1",
-      "h": 640,
-      "out": "images/cards/decatur-il-1353-morgan-480.webp",
-      "w": 478,
-      "w320": 320
-    },
     "images/decatur-il-1365-walnut.jpg": {
       "fp": "262109:792a32a9395c99248c94d8c06bd7c0af18de967d",
       "h": 626,
@@ -1824,6 +1817,13 @@
       "fp": "152268:e2b44afd3c57482ce0a03baa38b793d250420041",
       "h": 480,
       "out": "images/cards/decatur-va-1230-olive-480.webp",
+      "w": 480,
+      "w320": 320
+    },
+    "images/sv/dorchester-il-200-garrison.jpg": {
+      "fp": "121011:14fc692809648029fa44c837cff596909a5a94fc",
+      "h": 480,
+      "out": "images/cards/dorchester-il-200-garrison-480.webp",
       "w": 480,
       "w320": 320
     },

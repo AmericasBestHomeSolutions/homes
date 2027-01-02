@@ -13,7 +13,7 @@ const CONTACT = {
   makeWebhook: "https://hook.us2.make.com/h9jsckkipxxm4ngezfzldtflx4y2efo9",
 };
 
-/* --- the homes (302 live, rebuilt from master published 2026-12-06) --- */
+/* --- the homes (303 live, rebuilt from master published 2026-12-06) --- */
 const HOMES = [
   {
     id: "eaststlouis-il-2008-61st",
@@ -8723,6 +8723,31 @@ const HOMES = [
     hasPhoto: false,
     photoCount: 0,
     cardPhoto: "images/cards/dorchester-il-200-garrison-480.webp",
+    cardWidth: 480,
+    cardHeight: 480,
+    cardW320: 320,
+  },
+  {
+    id: "stlouis-mo-70-reasor",
+    address:     "70 Reasor Dr",
+    copy:        "$1,100 a month and $5,000 to move in. This 2-bedroom, 1-bath home in Saint Louis, MO with about 944 square feet gives you room to spread out and a place that's truly yours, with no landlord deciding whether you stay. The purchase price is $130,000, fixed in writing when you sign, with owner financing and no bank in the middle. It's sold as-is, so come walk through every room and judge it with your own eyes. Homes at this payment don't sit long, so book a Tour and claim a showing time.",
+    city:  "Saint Louis",
+    state: "MO",
+    beds:  2,
+    baths: 1,
+    sqft:  "944",
+    status: "Available",
+
+    monthlyPayment: 1100,
+    moveIn:         5000,
+    lockedPrice:    130000,
+    termText:       "30-year owner financing (contract for deed)",
+
+    heroPhoto: "",
+    photos:    [],
+    hasPhoto: false,
+    photoCount: 0,
+    cardPhoto: "images/cards/stlouis-mo-70-reasor-480.webp",
     cardWidth: 480,
     cardHeight: 480,
     cardW320: 320,

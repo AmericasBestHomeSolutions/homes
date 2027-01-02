@@ -266,6 +266,7 @@ const BOOK_HREF = {
   "stlouis-mo-6109-lillian": "/book/6109-lillian",
   "stlouis-mo-6211-bircher": "/book/6211-bircher",
   "stlouis-mo-6582-saint": "/book/6582-saint",
+  "stlouis-mo-70-reasor": "/book/70-reasor",
   "stlouis-mo-7014-greenway": "/book/7014-greenway",
   "stlouis-mo-717-beardsley": "/book/717-beardsley",
   "stlouis-mo-7316-park": "/book/7316-park",
